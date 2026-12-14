@@ -1,0 +1,4200 @@
+<!doctype html>
+<html lang="tr" data-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+        <meta name="theme-color" content="#103e34">
+        <title>Kur’an-ı Kerim | Türkçe Meal Dinle</title>
+        <style>
+            :root {
+                color-scheme: light;
+                --bg: #f5f4ee;
+                --panel: #fffefa;
+                --text: #15392f;
+                --muted: #64756d;
+                --line: #e3e5db;
+                --green: #14634e;
+                --green2: #0d4538;
+                --soft: #e7f0e8;
+                --gold: #b58b4a;
+                --goldlight: #f3e9d5;
+                --shadow: 0 12px 36px #173b2c0b;
+                --radius: 22px;
+            }
+
+            html[data-theme=dark] {
+                color-scheme: dark;
+                --bg: #101e1b;
+                --panel: #182b26;
+                --text: #edf3e9;
+                --muted: #a8bcb1;
+                --line: #30473e;
+                --green: #a4d6b8;
+                --green2: #85c8a4;
+                --soft: #243f33;
+                --gold: #d6b57a;
+                --goldlight: #403827;
+                --shadow: 0 12px 36px #0003;
+            }
+
+            * {
+                box-sizing: border-box;
+            }
+
+            html {
+                scroll-behavior: smooth;
+            }
+
+            body {
+                margin: 0;
+                background: var(--bg);
+                color: var(--text);
+                font: 14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;
+            }
+
+            button,input,select {
+                font: inherit;
+                color: inherit;
+            }
+
+            button {
+                cursor: pointer;
+                touch-action: manipulation;
+            }
+
+            button:disabled {
+                opacity: .42;
+                cursor: not-allowed;
+            }
+
+            button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible {
+                outline: 2px solid var(--gold);
+                outline-offset: 3px;
+            }
+
+            a {
+                color: var(--green);
+                text-underline-offset: 3px;
+            }
+
+            button {
+                border: 0;
+                background: none;
+            }
+
+            h1,h2,h3,p {
+                margin: 0;
+            }
+
+            svg {
+                width: 22px;
+                height: 22px;
+                display: inline-block;
+                vertical-align: middle;
+                flex: none;
+            }
+
+            svg.icon {
+                fill: none;
+                stroke: currentColor;
+                stroke-width: 1.7;
+                stroke-linecap: round;
+                stroke-linejoin: round;
+            }
+
+            button .icon {
+                pointer-events: none;
+            }
+
+            .wrap {
+                max-width: 1310px;
+                margin: auto;
+                padding: 0 32px;
+            }
+
+            .header {
+                background: var(--panel);
+                border-bottom: 1px solid var(--line);
+            }
+
+            .header-inner {
+                min-height: 82px;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 20px;
+            }
+
+            .brand {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+            }
+
+            .logo {
+                width: 46px;
+                height: 46px;
+                border-radius: 14px;
+                background: #123f34;
+                color: #e8cc91;
+                display: grid;
+                place-items: center;
+                box-shadow: inset 0 0 0 1px #dabb7640;
+            }
+
+            .logo svg {
+                width: 28px;
+                height: 28px;
+            }
+
+            .brand strong {
+                display: block;
+                font-family: Georgia,"Times New Roman",serif;
+                font-size: 22px;
+                line-height: 1.15;
+                font-weight: 600;
+            }
+
+            .brand small {
+                font-size: 11px;
+                color: var(--muted);
+                letter-spacing: .1em;
+            }
+
+            .header-actions {
+                display: flex;
+                gap: 10px;
+                align-items: center;
+            }
+
+            .header-note {
+                font-size: 12px;
+                font-weight: 600;
+                color: var(--muted);
+                display: flex;
+                align-items: center;
+                gap: 7px;
+            }
+
+            .icon-btn {
+                width: 43px;
+                height: 43px;
+                border: 1px solid var(--line);
+                border-radius: 12px;
+                display: grid;
+                place-items: center;
+                color: var(--muted);
+                background: var(--panel);
+                transition: .15s;
+            }
+
+            .icon-btn:hover {
+                color: var(--green);
+                border-color: var(--green);
+            }
+
+            .hero {
+                position: relative;
+                isolation: isolate;
+                overflow: hidden;
+                margin: 25px 0 24px;
+                border-radius: 26px;
+                min-height: 274px;
+                display: grid;
+                grid-template-columns: minmax(0,1.4fr) minmax(0,1fr);
+                align-items: center;
+                background: radial-gradient(ellipse at 83% 35%,#2b6851 0%,#164b3c 37%,#0d332a 81%);
+                color: #fff9e9;
+                box-shadow: 0 18px 40px #143f3220;
+            }
+
+            .hero::before {
+                content: "";
+                position: absolute;
+                inset: 0;
+                z-index: -1;
+                opacity: .13;
+                background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke='%23e6c98b' stroke-width='.7'%3E%3Cpath d='M50 0 62 29 91 9 71 38 100 50 71 62 91 91 62 71 50 100 38 71 9 91 29 62 0 50 29 38 9 9 38 29Z'/%3E%3Cpath d='M50 20 80 50 50 80 20 50Z'/%3E%3C/g%3E%3C/svg%3E");
+                mask-image: linear-gradient(90deg,transparent 15%,#000 100%);
+            }
+
+            .hero-copy {
+                padding: 36px 0 36px 43px;
+                position: relative;
+                z-index: 2;
+            }
+
+            .kicker {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                font-size: 11px;
+                font-weight: 750;
+                letter-spacing: .16em;
+                text-transform: uppercase;
+                color: #e6cb92;
+            }
+
+            .kicker:before {
+                content: "";
+                width: 22px;
+                height: 1px;
+                background: currentColor;
+            }
+
+            .hero h1 {
+                font: 500 clamp(34px,4.1vw,55px)/1.08 Georgia,"Times New Roman",serif;
+                letter-spacing: -.035em;
+                margin: 13px 0 14px;
+            }
+
+            .hero p {
+                color: #d1e0d5;
+                max-width: 450px;
+                font-size: 14px;
+                line-height: 1.7;
+            }
+
+            .hero-actions {
+                display: flex;
+                align-items: center;
+                gap: 15px;
+                margin-top: 24px;
+                flex-wrap: wrap;
+            }
+
+            .primary,.secondary {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 8px;
+                border-radius: 12px;
+                padding: 12px 17px;
+                min-height: 44px;
+                font-weight: 700;
+                transition: .15s;
+            }
+
+            .primary {
+                background: #ead3a3;
+                color: #183e32;
+                box-shadow: 0 5px 16px #0002;
+            }
+
+            .primary:hover {
+                background: #f4e2b7;
+            }
+
+            .primary svg,.secondary svg {
+                width: 18px;
+                height: 18px;
+            }
+
+            .hero-meta {
+                font-size: 12px;
+                color: #e2dbbd;
+            }
+
+            .hero-art {
+                width: 100%;
+                height: 100%;
+                min-height: 260px;
+                display: grid;
+                place-items: center;
+                position: relative;
+                overflow: hidden;
+            }
+
+            .hero-art>svg {
+                width: min(100%,470px);
+                height: auto;
+                max-height: 300px;
+                filter: drop-shadow(0 10px 18px #0003);
+            }
+
+            .main-grid {
+                display: grid;
+                grid-template-columns: minmax(0,1.5fr) minmax(340px,1fr);
+                gap: 24px;
+                align-items: start;
+            }
+
+            .panel {
+                background: var(--panel);
+                border: 1px solid var(--line);
+                border-radius: var(--radius);
+                box-shadow: var(--shadow);
+                min-width: 0;
+            }
+
+            .library {
+                padding: 24px;
+            }
+
+            .section-top {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 14px;
+                margin-bottom: 20px;
+            }
+
+            .section-top h2 {
+                font: 600 26px/1.2 Georgia,"Times New Roman",serif;
+                letter-spacing: -.025em;
+            }
+
+            .section-top p {
+                color: var(--muted);
+                font-size: 12px;
+                margin-top: 4px;
+            }
+
+            .count {
+                padding: 6px 11px;
+                border-radius: 8px;
+                background: var(--soft);
+                color: var(--green);
+                font-size: 12px;
+                font-weight: 700;
+                white-space: nowrap;
+            }
+
+            .search {
+                position: relative;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                padding: 0 13px;
+                background: var(--bg);
+                border: 1px solid var(--line);
+                border-radius: 12px;
+            }
+
+            .search svg {
+                color: var(--muted);
+                width: 19px;
+                height: 19px;
+            }
+
+            .search input {
+                height: 46px;
+                min-width: 0;
+                flex: 1;
+                border: 0;
+                background: none;
+                outline: 0;
+            }
+
+            .search:focus-within {
+                border-color: var(--gold);
+            }
+
+            .search input:focus-visible {
+                outline: 0;
+            }
+
+            .search button {
+                padding: 4px;
+                display: grid;
+                place-items: center;
+            }
+
+            .tabs {
+                display: flex;
+                gap: 6px;
+                margin: 13px 0 15px;
+                flex-wrap: wrap;
+            }
+
+            .tab {
+                min-height: 36px;
+                padding: 7px 12px;
+                border: 1px solid transparent;
+                border-radius: 9px;
+                color: var(--muted);
+                font-size: 12px;
+                font-weight: 650;
+                display: inline-flex;
+                gap: 6px;
+                align-items: center;
+            }
+
+            .tab svg {
+                width: 15px;
+                height: 15px;
+            }
+
+            .tab[aria-pressed=true] {
+                background: var(--soft);
+                color: var(--green);
+                border-color: var(--line);
+            }
+
+            .tab:hover {
+                color: var(--green);
+            }
+
+            .list-label {
+                display: flex;
+                justify-content: space-between;
+                color: var(--muted);
+                font-size: 11px;
+                letter-spacing: .05em;
+                padding: 0 8px 8px;
+            }
+
+            /* Tamamlanan surelerin tarih sutunu. */
+            .library {
+                --completion-width: 136px;
+            }
+
+            .completion-heading {
+                display: none;
+            }
+
+            .completed-list .list-label {
+                display: flex;
+                align-items: center;
+                justify-content: initial;
+                gap: 13px;
+                padding-right: 13px;
+            }
+
+            .completed-list .list-label>span:first-child {
+                flex: 1;
+                min-width: 0;
+            }
+
+            .completed-list .completion-heading,
+            .completed-list .completion-date {
+                flex: 0 0 var(--completion-width);
+                width: var(--completion-width);
+                text-align: center;
+            }
+
+            .completed-list .completion-heading {
+                display: block;
+                font-size: 10px;
+            }
+
+            .completed-list .list-label>span:last-child {
+                flex: 0 0 69px;
+                min-width: 0;
+                font-size: 10px;
+                text-align: right;
+                white-space: nowrap;
+            }
+
+            .completion-date {
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                color: var(--muted);
+                font-size: 11px;
+                line-height: 1.45;
+                font-variant-numeric: tabular-nums;
+            }
+
+            .completion-date strong {
+                font-weight: 650;
+                color: var(--text);
+            }
+
+            .completion-date small {
+                font-size: 11px;
+            }
+
+            @media(max-width:1100px) {
+                .library {
+                    --completion-width: 100px;
+                }
+            }
+
+            @media(max-width:850px) {
+                .library {
+                    --completion-width: 88px;
+                }
+
+                .completed-list .list-label {
+                    gap: 8px;
+                    padding-right: 9px;
+                }
+
+                .completed-list .list-label>span:last-child {
+                    flex-basis: 64px;
+                    min-width: auto;
+                    font-size: 10px;
+                }
+
+                .completed-list .completion-heading {
+                    letter-spacing: 0;
+                    line-height: 1.2;
+                }
+
+                .completed-list .number {
+                    width: 31px;
+                    height: 31px;
+                }
+
+                .completed-list .surah-name {
+                    overflow-wrap: anywhere;
+                }
+            }
+
+            @media(max-width:400px) {
+                .library {
+                    --completion-width: 76px;
+                }
+
+                .completed-list .surah-main {
+                    gap: 5px;
+                }
+
+                .completed-list .surah-name strong {
+                    font-size: 13px;
+                }
+
+                .completed-list .completion-heading {
+                    font-size: 9px;
+                }
+
+                .completed-list .completion-date,
+                .completed-list .completion-date small {
+                    font-size: 10px;
+                }
+            }
+
+            .surahs {
+                max-height: 495px;
+                overflow-y: auto;
+                scrollbar-width: thin;
+                scrollbar-color: var(--line) transparent;
+                padding-right: 4px;
+                overscroll-behavior: contain;
+            }
+
+            .surah {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                border: 1px solid transparent;
+                border-bottom-color: var(--line);
+                border-radius: 10px;
+                padding: 5px 8px;
+                min-height: 64px;
+                transition: .12s;
+            }
+
+            .surah:hover {
+                background: var(--bg);
+            }
+
+            .surah.active {
+                background: var(--soft);
+                border-color: var(--line);
+            }
+
+            .surah-main {
+                display: flex;
+                align-items: center;
+                gap: 13px;
+                flex: 1;
+                min-width: 0;
+                text-align: left;
+                padding: 6px 0;
+            }
+
+            .number {
+                width: 40px;
+                height: 40px;
+                flex: none;
+                display: grid;
+                place-items: center;
+                position: relative;
+                color: var(--green);
+                font-size: 13px;
+                font-weight: 750;
+                isolation: isolate;
+            }
+
+            .number:before {
+                content: "";
+                position: absolute;
+                inset: 5px;
+                border: 1px solid var(--gold);
+                transform: rotate(45deg);
+                border-radius: 6px;
+                z-index: -1;
+                opacity: .7;
+            }
+
+            .surah-name {
+                min-width: 0;
+                flex: 1;
+            }
+
+            .surah-name strong {
+                display: block;
+                font-size: 15px;
+                font-weight: 700;
+            }
+
+            .surah-name small {
+                display: block;
+                color: var(--muted);
+                font-size: 11px;
+                margin-top: 1px;
+            }
+
+            .surah-main .row-play {
+                width: 33px;
+                height: 33px;
+                border-radius: 50%;
+                background: var(--panel);
+                color: var(--green);
+                border: 1px solid var(--line);
+                display: grid;
+                place-items: center;
+                flex: none;
+            }
+
+            .row-play svg {
+                width: 15px;
+                height: 15px;
+            }
+
+            .surah.active .row-play {
+                background: #155b47;
+                color: #fff;
+                border-color: #155b47;
+            }
+
+            .surah .fav {
+                color: var(--muted);
+                padding: 8px 4px;
+                border-radius: 9px;
+                flex: none;
+            }
+
+            .surah .fav svg {
+                width: 18px;
+                height: 18px;
+            }
+
+            .fav.on {
+                color: var(--gold);
+            }
+
+            .fav.on svg {
+                fill: currentColor;
+            }
+
+            .complete {
+                color: var(--green);
+                font-size: 11px;
+            }
+
+            .empty {
+                padding: 38px 12px;
+                text-align: center;
+                color: var(--muted);
+            }
+
+            .empty svg {
+                width: 35px;
+                height: 35px;
+                display: block;
+                margin: 0 auto 12px;
+                color: var(--gold);
+            }
+
+            .right {
+                display: grid;
+                gap: 16px;
+                position: sticky;
+                top: 16px;
+            }
+
+            .player {
+                padding: 22px;
+            }
+
+            .player-head {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 10px;
+            }
+
+            .player-head .eyebrow {
+                font-size: 11px;
+                font-weight: 750;
+                letter-spacing: .12em;
+                color: var(--muted);
+                text-transform: uppercase;
+            }
+
+            .status-dot {
+                width: 7px;
+                height: 7px;
+                border-radius: 50%;
+                display: inline-block;
+                background: var(--gold);
+                margin-right: 5px;
+            }
+
+            .playing .status-dot {
+                background: #42b97f;
+                box-shadow: 0 0 0 3px #42b97f20;
+            }
+
+            .player-fav {
+                width: 36px;
+                height: 36px;
+                border-radius: 11px;
+                display: grid;
+                place-items: center;
+                border: 1px solid var(--line);
+                color: var(--muted);
+            }
+
+            .player-fav svg {
+                width: 18px;
+                height: 18px;
+            }
+
+            .album {
+                margin: 15px 0 17px;
+                background: radial-gradient(ellipse at 50% 15%,#32634e,#123d31 65%,#0e3229);
+                border: 1px solid #bc9a5b60;
+                border-radius: 16px;
+                position: relative;
+                isolation: isolate;
+                overflow: hidden;
+                min-height: 150px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                text-align: center;
+                color: #f7e8c6;
+                padding: 14px;
+            }
+
+            .album:before,.album:after {
+                content: "";
+                position: absolute;
+                width: 160px;
+                height: 160px;
+                border: 1px solid #e6c88c33;
+                transform: rotate(45deg);
+                border-radius: 24px;
+                z-index: -1;
+            }
+
+            .album:before {
+                left: -100px;
+                top: -85px;
+            }
+
+            .album:after {
+                right: -100px;
+                bottom: -85px;
+            }
+
+            .album .medallion {
+                height: 64px;
+                width: 64px;
+                margin: 0 auto 8px;
+                border: 1px solid #cfb47a;
+                border-radius: 22px 22px 6px 6px;
+                display: grid;
+                place-items: center;
+                box-shadow: inset 0 0 0 4px #ddc49112;
+            }
+
+            .album .medallion svg {
+                width: 37px;
+                height: 37px;
+            }
+
+            .album strong {
+                display: block;
+                font: 500 20px Georgia,serif;
+            }
+
+            .album small {
+                display: block;
+                color: #d4c5a0;
+                font-size: 10px;
+                letter-spacing: .13em;
+                margin-top: 5px;
+            }
+
+            .track h2 {
+                font: 600 28px/1.2 Georgia,"Times New Roman",serif;
+                letter-spacing: -.025em;
+            }
+
+            .track p {
+                font-size: 12px;
+                color: var(--muted);
+                margin-top: 4px;
+            }
+
+            .status {
+                color: var(--muted);
+                font-size: 12px;
+                min-height: 19px;
+                margin: 11px 0 7px;
+                overflow-wrap: anywhere;
+            }
+
+            .status.error {
+                color: #aa4c36;
+            }
+
+            html[data-theme=dark] .status.error {
+                color: #efaf97;
+            }
+
+            .range {
+                width: 100%;
+                height: 18px;
+                margin: 0;
+                appearance: none;
+                -webkit-appearance: none;
+                background: transparent;
+                cursor: pointer;
+                accent-color: var(--green);
+            }
+
+            .range::-webkit-slider-runnable-track {
+                height: 5px;
+                border-radius: 99px;
+                background: linear-gradient(to right,var(--green) 0 var(--p,0%),var(--line) var(--p,0%) 100%);
+            }
+
+            .range::-moz-range-track {
+                height: 5px;
+                border-radius: 99px;
+                background: var(--line);
+            }
+
+            .range::-moz-range-progress {
+                height: 5px;
+                border-radius: 99px;
+                background: var(--green);
+            }
+
+            .range::-webkit-slider-thumb {
+                appearance: none;
+                -webkit-appearance: none;
+                height: 13px;
+                width: 13px;
+                margin-top: -4px;
+                border-radius: 50%;
+                background: var(--green);
+                border: 0;
+            }
+
+            .range::-moz-range-thumb {
+                height: 13px;
+                width: 13px;
+                border: 0;
+                border-radius: 50%;
+                background: var(--green);
+            }
+
+            .range:disabled {
+                opacity: .45;
+                cursor: not-allowed;
+            }
+
+            .time-row {
+                display: flex;
+                justify-content: space-between;
+                color: var(--muted);
+                font-size: 11px;
+                font-variant-numeric: tabular-nums;
+            }
+
+            .controls {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: clamp(8px,1.6vw,22px);
+                margin: 19px 0 18px;
+            }
+
+            .transport {
+                height: 40px;
+                width: 40px;
+                display: grid;
+                place-items: center;
+                color: var(--muted);
+                padding: 0;
+                position: relative;
+                border-radius: 12px;
+            }
+
+            .transport:hover {
+                color: var(--green);
+                background: var(--soft);
+            }
+
+            .transport svg {
+                width: 23px;
+                height: 23px;
+            }
+
+            .transport small {
+                font-size: 9px;
+                font-weight: 700;
+                position: absolute;
+                top: 16px;
+            }
+
+            .transport.skip svg {
+                width: 32px;
+                height: 32px;
+            }
+
+            .bigplay {
+                width: 64px;
+                height: 64px;
+                display: grid;
+                place-items: center;
+                border-radius: 50%;
+                color: #fff9e9;
+                background: #16634d;
+                box-shadow: 0 8px 20px #155b4730;
+                flex: none;
+            }
+
+            .bigplay:hover {
+                background: #0d4d3b;
+            }
+
+            .bigplay svg {
+                width: 29px;
+                height: 29px;
+                fill: currentColor;
+                stroke-width: 1.2;
+            }
+
+            .player-options {
+                padding-top: 15px;
+                border-top: 1px solid var(--line);
+                display: flex;
+                align-items: center;
+                gap: 13px;
+                flex-wrap: wrap;
+            }
+
+            .volume {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                flex: 1;
+                min-width: 90px;
+                color: var(--muted);
+            }
+
+            .volume .icon {
+                width: 19px;
+                height: 19px;
+            }
+
+            .volume button {
+                padding: 0;
+                display: grid;
+                place-items: center;
+            }
+
+            .volume input {
+                max-width: 108px;
+            }
+
+            .setting-select {
+                border: 1px solid var(--line);
+                border-radius: 9px;
+                background: var(--panel);
+                padding: 7px 8px;
+                max-width: 125px;
+                font-size: 12px;
+                cursor: pointer;
+            }
+
+            .switch-row {
+                margin-top: 14px;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 8px;
+                font-size: 12px;
+                color: var(--muted);
+            }
+
+            .switch {
+                position: relative;
+                display: inline-block;
+                width: 38px;
+                height: 22px;
+                flex: none;
+            }
+
+            .switch input {
+                opacity: 0;
+                position: absolute;
+                inset: 0;
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                cursor: pointer;
+            }
+
+            .switch span {
+                display: block;
+                width: 100%;
+                height: 100%;
+                background: var(--line);
+                border-radius: 99px;
+                pointer-events: none;
+            }
+
+            .switch span:after {
+                content: "";
+                position: absolute;
+                left: 3px;
+                top: 3px;
+                width: 16px;
+                height: 16px;
+                border-radius: 50%;
+                background: #fff;
+                box-shadow: 0 1px 3px #0002;
+                transition: .15s;
+            }
+
+            .switch input:checked+span {
+                background: #17654e;
+            }
+
+            .switch input:checked+span:after {
+                transform: translateX(16px);
+            }
+
+            .switch input:focus-visible+span {
+                outline: 2px solid var(--gold);
+                outline-offset: 3px;
+            }
+
+            .player-extras {
+                display: flex;
+                gap: 8px;
+                margin-top: 14px;
+            }
+
+            .secondary {
+                border: 1px solid var(--line);
+                color: var(--green);
+                background: var(--panel);
+                font-size: 12px;
+                min-height: 37px;
+                padding: 7px 10px;
+                flex: 1;
+            }
+
+            .secondary:hover {
+                background: var(--soft);
+            }
+
+            .secondary svg {
+                width: 16px;
+                height: 16px;
+            }
+
+            .error-tools {
+                background: var(--goldlight);
+                border-radius: 10px;
+                padding: 10px 12px;
+                font-size: 12px;
+                margin-top: 8px;
+                color: var(--text);
+            }
+
+            .error-tools a {
+                display: inline-block;
+                margin: 6px 10px 0 0;
+            }
+
+            .resume-card {
+                padding: 18px 20px;
+                display: flex;
+                gap: 13px;
+                align-items: center;
+            }
+
+            .resume-icon {
+                width: 42px;
+                height: 42px;
+                display: grid;
+                place-items: center;
+                background: var(--goldlight);
+                color: var(--gold);
+                border-radius: 12px;
+                flex: none;
+            }
+
+            .resume-icon svg {
+                width: 22px;
+                height: 22px;
+            }
+
+            .resume-copy {
+                flex: 1;
+                min-width: 0;
+            }
+
+            .resume-copy small {
+                display: block;
+                font-size: 11px;
+                color: var(--muted);
+            }
+
+            .resume-copy strong {
+                display: block;
+                font-size: 14px;
+                margin-top: 2px;
+            }
+
+            .resume-go {
+                width: 36px;
+                height: 36px;
+                color: var(--green);
+                display: grid;
+                place-items: center;
+                border-radius: 10px;
+                background: var(--soft);
+                flex: none;
+            }
+
+            .progresscard {
+                padding: 17px 20px;
+            }
+
+            .progress-title {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                font-size: 12px;
+                font-weight: 650;
+                color: var(--muted);
+                gap: 8px;
+            }
+
+            .progress-title strong {
+                color: var(--green);
+                font-size: 13px;
+            }
+
+            .progressbar {
+                height: 6px;
+                background: var(--line);
+                border-radius: 99px;
+                overflow: hidden;
+                margin: 10px 0 7px;
+            }
+
+            .progressbar span {
+                display: block;
+                height: 100%;
+                background: var(--green);
+                border-radius: 99px;
+                transition: .2s;
+            }
+
+            .progresscard p {
+                font-size: 11px;
+                color: var(--muted);
+            }
+
+            .footer {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 10px;
+                margin: 23px 0 28px;
+                color: var(--muted);
+                font-size: 11px;
+                flex-wrap: wrap;
+            }
+
+            .footer button {
+                padding: 3px;
+                color: var(--green);
+                font-size: 11px;
+                text-decoration: underline;
+                text-underline-offset: 3px;
+            }
+
+            .toast {
+                position: fixed;
+                bottom: 20px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: #103e34;
+                color: #fff9e9;
+                padding: 11px 17px;
+                border-radius: 12px;
+                font-size: 13px;
+                box-shadow: 0 8px 30px #0003;
+                z-index: 10;
+                max-width: 90%;
+                text-align: center;
+            }
+
+            .dialog {
+                border: 1px solid var(--line);
+                color: var(--text);
+                background: var(--panel);
+                border-radius: 18px;
+                width: min(510px,calc(100% - 30px));
+                padding: 25px;
+                box-shadow: 0 20px 80px #0003;
+            }
+
+            .dialog::backdrop {
+                background: #061b15a0;
+                backdrop-filter: blur(3px);
+            }
+
+            .dialog h2 {
+                font: 600 25px Georgia,serif;
+                margin-bottom: 14px;
+            }
+
+            .dialog p {
+                font-size: 13px;
+                line-height: 1.7;
+                margin: 10px 0;
+                color: var(--muted);
+            }
+
+            .dialog .primary {
+                margin-top: 12px;
+            }
+
+            .reset-actions {
+                display: flex;
+                align-items: center;
+                justify-content: flex-end;
+                gap: 10px;
+                flex-wrap: wrap;
+                margin-top: 18px;
+            }
+
+            .reset-actions .secondary,
+            .reset-actions .primary {
+                flex: initial;
+                margin-top: 0;
+                min-height: 44px;
+                font-size: 13px;
+                padding: 10px 16px;
+            }
+
+            .hide,[hidden] {
+                display: none!important;
+            }
+
+            .marks {
+                margin-top: 12px;
+                border-top: 1px solid var(--line);
+                padding-top: 11px;
+            }
+
+            .mark-row {
+                display: flex;
+                gap: 8px;
+                align-items: center;
+                padding: 7px 0;
+                border-bottom: 1px solid var(--line);
+                font-size: 12px;
+            }
+
+            .mark-row button:first-child {
+                flex: 1;
+                min-width: 0;
+                text-align: left;
+                color: var(--green);
+                padding: 4px 0;
+            }
+
+            .mark-row button:last-child {
+                color: var(--muted);
+                padding: 4px;
+            }
+
+            .mark-row small {
+                display: block;
+                color: var(--muted);
+            }
+
+            .mark-row .mark-description {
+                display: block;
+                margin-top: 4px;
+                color: var(--text);
+                font-size: 12px;
+                line-height: 1.5;
+                white-space: pre-wrap;
+                overflow-wrap: anywhere;
+            }
+
+            #bookmarkDialog label {
+                display: block;
+                margin: 16px 0 6px;
+                font-weight: 600;
+                font-size: 13px;
+            }
+
+            #bookmarkDialog label small {
+                color: var(--muted);
+                font-weight: 400;
+            }
+
+            #bookmarkPoint {
+                padding: 10px 13px;
+                border-radius: 10px;
+                background: var(--soft);
+                color: var(--green);
+                font-weight: 600;
+            }
+
+            #bookmarkDescription {
+                display: block;
+                width: 100%;
+                min-height: 94px;
+                padding: 11px 13px;
+                border: 1px solid var(--line);
+                border-radius: 10px;
+                background: var(--bg);
+                color: var(--text);
+                font: inherit;
+                resize: vertical;
+            }
+
+            #bookmarkDescription:focus-visible {
+                outline: 2px solid var(--gold);
+                outline-offset: 3px;
+            }
+
+            #bookmarkDialog .bookmark-hint {
+                margin: 6px 0 0;
+                font-size: 11px;
+            }
+
+            .mark-row svg {
+                width: 16px;
+                height: 16px;
+            }
+
+            .marks p {
+                font-size: 12px;
+                color: var(--muted);
+                margin: 9px 0;
+            }
+
+            .marks h3 {
+                font-size: 13px;
+            }
+
+            .offline-note {
+                font-size: 12px;
+                color: var(--muted);
+                padding: 8px 10px;
+                background: var(--goldlight);
+                border-radius: 9px;
+                margin: 10px 0;
+            }
+
+            .mobile-player-link {
+                display: none;
+            }
+
+            @media(max-width:850px) {
+                .wrap {
+                    padding: 0 18px;
+                }
+                .main-grid {
+                    grid-template-columns: minmax(0,1fr) minmax(300px,.95fr);
+                    gap: 14px;
+                }
+                .library,.player {
+                    padding: 17px;
+                }
+                .hero-copy {
+                    padding-left: 28px;
+                }
+                .header-inner {
+                    min-height: 72px;
+                }
+                .hero {
+                    min-height: 235px;
+                }
+                .hero-art {
+                    min-height: 230px;
+                }
+                .surah-main {
+                    gap: 8px;
+                }
+                .surah {
+                    gap: 5px;
+                    padding-inline: 4px;
+                }
+                .controls {
+                    gap: 10px;
+                }
+            }
+
+            @media(max-width:680px) {
+                .wrap {
+                    padding: 0 12px;
+                }
+                .header-inner {
+                    min-height: 67px;
+                }
+                .brand strong {
+                    font-size: 19px;
+                }
+                .brand small {
+                    font-size: 9px;
+                }
+                .logo {
+                    width: 39px;
+                    height: 39px;
+                    border-radius: 11px;
+                }
+                .logo svg {
+                    width: 24px;
+                    height: 24px;
+                }
+                .header-note {
+                    display: none;
+                }
+                .header-actions {
+                    gap: 5px;
+                }
+                .icon-btn {
+                    width: 37px;
+                    height: 37px;
+                }
+                .hero {
+                    margin: 14px 0 15px;
+                    border-radius: 20px;
+                    grid-template-columns: minmax(0,1fr) minmax(0,.58fr);
+                    min-height: 230px;
+                }
+                .hero-copy {
+                    padding: 22px 0 22px 18px;
+                }
+                .hero h1 {
+                    font-size: clamp(28px,7vw,39px);
+                    margin: 10px 0;
+                }
+                .kicker {
+                    font-size: 9px;
+                    letter-spacing: .09em;
+                }
+                .hero p {
+                    font-size: 12px;
+                    line-height: 1.5;
+                }
+                .hero-actions {
+                    gap: 9px;
+                    margin-top: 14px;
+                }
+                .hero-actions .primary {
+                    font-size: 12px;
+                    padding: 9px 10px;
+                    min-height: 38px;
+                }
+                .hero-meta {
+                    font-size: 10px;
+                }
+                .hero-art {
+                    min-height: 0;
+                }
+                .hero-art>svg {
+                    width: 145%;
+                    max-width: 310px;
+                    transform: translateX(-2%);
+                }
+                .main-grid {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 14px;
+                }
+                .right {
+                    position: static;
+                    order: -1;
+                    display: grid;
+                    grid-template-columns: 1fr 1fr;
+                    width: 100%;
+                    gap: 10px;
+                }
+                .player {
+                    grid-column: 1/-1;
+                }
+                .library {
+                    width: 100%;
+                }
+                .album {
+                    min-height: 120px;
+                    margin: 11px 0;
+                }
+                .album .medallion {
+                    width: 47px;
+                    height: 47px;
+                    margin-bottom: 6px;
+                }
+                .album .medallion svg {
+                    width: 29px;
+                    height: 29px;
+                }
+                .album strong {
+                    font-size: 17px;
+                }
+                .track h2 {
+                    font-size: 25px;
+                }
+                .controls {
+                    gap: 20px;
+                    margin: 14px 0;
+                }
+                .bigplay {
+                    width: 58px;
+                    height: 58px;
+                }
+                .resume-card,.progresscard {
+                    padding: 12px;
+                }
+                .resume-card {
+                    gap: 7px;
+                }
+                .resume-icon {
+                    width: 32px;
+                    height: 32px;
+                }
+                .resume-icon svg {
+                    width: 17px;
+                    height: 17px;
+                }
+                .resume-copy strong {
+                    font-size: 12px;
+                }
+                .resume-go {
+                    width: 28px;
+                    height: 28px;
+                }
+                .progress-title {
+                    font-size: 11px;
+                    gap: 4px;
+                }
+                .progress-title strong {
+                    font-size: 11px;
+                }
+                .surahs {
+                    max-height: 570px;
+                }
+                .section-top h2 {
+                    font-size: 23px;
+                }
+                .section-top {
+                    margin-bottom: 13px;
+                }
+                .footer {
+                    margin: 16px 0 24px;
+                }
+                .mobile-player-link {
+                    display: inline-flex;
+                }
+                .player-extras .secondary {
+                    font-size: 11px;
+                }
+            }
+
+            @media(max-width:350px) {
+                .hero {
+                    grid-template-columns: 1fr;
+                }
+                .hero-copy {
+                    padding: 20px;
+                }
+                .hero-art {
+                    display: none;
+                }
+                .right {
+                    grid-template-columns: 1fr;
+                }
+                .controls {
+                    gap: 9px;
+                }
+                .tab {
+                    padding: 6px 8px;
+                }
+                .header-actions .info-button {
+                    display: none;
+                }
+            }
+
+            @media(prefers-reduced-motion:reduce) {
+                * {
+                    scroll-behavior: auto!important;
+                    transition: none!important;
+                }
+            }
+            /* Kullanici secimi: mevcut baslik ve renklerle uyumlu. */
+            .profile-button {
+                width: auto;
+                min-width: 43px;
+                max-width: 205px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 7px;
+                padding: 0 10px;
+                color: var(--green);
+                font-size: 12px;
+                font-weight: 700;
+                flex: 0 1 auto;
+            }
+            .profile-button svg { width: 18px; height: 18px; }
+            .profile-button span {
+                min-width: 0;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+            .profile-list {
+                display: grid;
+                gap: 8px;
+                max-height: 230px;
+                overflow-y: auto;
+                margin: 14px 0;
+            }
+            .profile-choice {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                text-align: left;
+                width: 100%;
+                padding: 11px 13px;
+                border: 1px solid var(--line);
+                border-radius: 12px;
+                color: var(--green);
+                background: var(--bg);
+                font-weight: 650;
+            }
+            .profile-choice:hover, .profile-choice[aria-pressed=true] {
+                background: var(--soft);
+                border-color: var(--green);
+            }
+            .profile-choice span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+            .profile-choice small { color: var(--muted); font-size: 11px; flex: none; }
+            .profile-row {
+                display: flex;
+                align-items: stretch;
+                gap: 7px;
+                min-width: 0;
+            }
+            .profile-row .profile-choice { flex: 1; min-width: 0; }
+            /* Keep keyboard focus inside the button, without a clipped outer gold outline. */
+            .profile-row > button:focus-visible {
+                outline: none;
+                border-color: currentColor;
+                box-shadow: inset 0 0 0 1px currentColor;
+            }
+            .profile-delete {
+                width: 44px;
+                flex: 0 0 44px;
+                display: grid;
+                place-items: center;
+                border: 1px solid var(--line);
+                border-radius: 12px;
+                color: #aa4c36;
+                background: var(--panel);
+            }
+            .profile-delete:hover { border-color: currentColor; background: var(--goldlight); }
+            .profile-delete svg { width: 18px; height: 18px; }
+            html[data-theme=dark] .profile-delete, html[data-theme=dark] #deleteProfileError { color: #efaf97; }
+            #deleteProfileError { color: #aa4c36; }
+            #confirmDeleteProfile { background: #a74332; color: #fff; }
+            #confirmDeleteProfile:hover { background: #893528; }
+            #deleteProfileName { overflow-wrap: anywhere; }
+            #profileForm { border-top: 1px solid var(--line); padding-top: 13px; margin-top: 15px; }
+            #profileForm label { display: block; font-weight: 650; font-size: 13px; margin-bottom: 7px; }
+            #profileInput {
+                width: 100%;
+                padding: 11px 13px;
+                border: 1px solid var(--line);
+                border-radius: 10px;
+                background: var(--bg);
+                color: var(--text);
+            }
+            #profileForm .primary { width: 100%; }
+            #profileError { color: #aa4c36; font-size: 12px; margin: 6px 0 0; }
+            html[data-theme=dark] #profileError { color: #efaf97; }
+            #guestChoice { margin-top: 14px; }
+            #profileCancel { width: 100%; margin-top: 10px; }
+            @media(max-width:850px) {
+                .header-note { display: none; }
+                .profile-button { max-width: 160px; }
+            }
+            @media(max-width:560px) {
+                .header-inner { flex-wrap: wrap; gap: 9px; padding-top: 10px; padding-bottom: 10px; }
+                .header-actions { width: 100%; justify-content: flex-end; }
+                .profile-button { max-width: 205px; }
+                .header-actions .info-button { display: grid; }
+            }
+
+            /* Android/mobile: touch targets, safe areas, keyboard and narrow screens. */
+            html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+            body { min-width: 0; }
+            .wrap { padding-left: max(32px, env(safe-area-inset-left)); padding-right: max(32px, env(safe-area-inset-right)); }
+            .header { padding-top: env(safe-area-inset-top, 0px); }
+            .footer { overflow-wrap: anywhere; }
+            .brand, .brand > div:last-child, .header-actions, .resume-copy { min-width: 0; }
+            .logo { flex: none; }
+            .hero-copy, .right, .player, .track { min-width: 0; }
+            .surah-name, .resume-copy, .progress-title, .track, .dialog { overflow-wrap: anywhere; }
+            .profile-list { min-height: 0; }
+            .dialog { margin: auto; max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); overflow-y: auto; overscroll-behavior: contain; }
+            .dialog[open] { max-height: var(--dialog-height, calc(100vh - 24px)); }
+            .dialog h2 { scroll-margin-top: 12px; }
+            /* Keep initial mobile focus on the heading without a visible outline. */
+            #profileTitle:focus { outline: none; }
+            .dialog textarea, .dialog input, .dialog button { max-width: 100%; }
+            .toast { bottom: calc(20px + env(safe-area-inset-bottom, 0px)); pointer-events: none; }
+            .mini-player { display: none; }
+            @media (max-width: 850px) {
+                .wrap { padding-left: max(18px, env(safe-area-inset-left)); padding-right: max(18px, env(safe-area-inset-right)); }
+            }
+            @media (max-width: 680px), (max-width: 950px) and (pointer: coarse) {
+                .wrap { padding-left: max(12px, env(safe-area-inset-left)); padding-right: max(12px, env(safe-area-inset-right)); }
+                body { font-size: 15px; }
+                .header-inner { min-height: 0; padding-top: 10px; padding-bottom: 10px; gap: 8px; flex-wrap: wrap; }
+                .header-note { display: none; }
+                .brand { flex: 1 1 195px; gap: 9px; }
+                .brand strong { font-size: 20px; }
+                .header-actions { flex: 1 1 auto; width: auto; justify-content: flex-end; gap: 5px; }
+                .icon-btn { width: 48px; height: 48px; flex: 0 0 48px; }
+                .header-actions .info-button { display: grid; }
+                .profile-button { width: auto; min-width: 48px; max-width: 190px; flex: 1 1 auto; }
+                .hero { grid-template-columns: minmax(0,1fr); min-height: 0; margin: 12px 0; border-radius: 20px; }
+                .hero-copy { padding: 18px 18px 16px; }
+                .hero h1 { font-size: clamp(27px, 6.9vw, 39px); margin: 8px 0; }
+                .hero p { font-size: 13px; line-height: 1.55; }
+                .kicker { font-size: 10px; }
+                .hero-art { display: grid; position: absolute; inset: 0 0 0 auto; width: 46%; min-height: 0; height: 100%; opacity: .16; pointer-events: none; z-index: 0; }
+                .hero-art > svg { width: 100%; max-width: none; max-height: 100%; transform: none; filter: none; }
+                .hero-actions { gap: 8px 12px; margin-top: 12px; }
+                .hero-actions .primary { min-height: 48px; font-size: 13px; padding: 9px 12px; }
+                .hero-meta { display: inline-flex; align-items: center; min-height: 48px; font-size: 13px; }
+                .main-grid { display: flex; flex-direction: column; gap: 12px; }
+                .right { position: static; order: -1; width: 100%; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 8px; }
+                .player { grid-column: 1/-1; }
+                .library, .player { width: 100%; padding: 14px; border-radius: 18px; }
+                .player-head .eyebrow { font-size: 11px; }
+                .player-fav, .resume-go { width: 48px; height: 48px; flex: none; }
+                .album { min-height: 0; padding: 10px; margin: 7px 0 10px; }
+                .album > div { display: grid; grid-template-columns: auto minmax(0,1fr); align-items: center; column-gap: 10px; text-align: left; }
+                .album .medallion { grid-row: 1/3; width: 42px; height: 42px; margin: 0; }
+                .album .medallion svg { width: 27px; height: 27px; }
+                .album strong { font-size: 17px; align-self: end; }
+                .album small { font-size: 10px; margin: 2px 0 0; align-self: start; }
+                .track h2 { font-size: 25px; }
+                .track p, .status, .switch-row, .progresscard p { font-size: 13px; }
+                .status { margin: 7px 0 2px; }
+                .range { height: 44px; }
+                .range::-webkit-slider-runnable-track { height: 6px; }
+                .range::-webkit-slider-thumb { height: 22px; width: 22px; margin-top: -8px; }
+                .range::-moz-range-thumb { height: 22px; width: 22px; }
+                .time-row { font-size: 12px; }
+                .controls { display: grid; grid-template-columns: repeat(2,minmax(48px,1fr)) minmax(58px,1.15fr) repeat(2,minmax(48px,1fr)); gap: 4px; justify-items: center; margin: 8px 0 12px; }
+                .transport { width: 48px; height: 48px; }
+                .transport small { top: 20px; }
+                .bigplay { width: 58px; height: 58px; }
+                .player-options { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 8px; padding-top: 10px; }
+                .volume { grid-column: 1/-1; min-width: 0; }
+                .volume button { width: 48px; height: 48px; flex: none; }
+                .volume input { max-width: none; min-width: 0; }
+                .setting-select { width: 100%; min-width: 0; max-width: none; min-height: 48px; font-size: 16px; }
+                .switch-row { margin-top: 8px; }
+                .switch { width: 48px; height: 48px; display: grid; place-items: center; }
+                .switch span { width: 38px; height: 22px; position: relative; }
+                .switch input { z-index: 1; }
+                .player-extras { gap: 8px; margin-top: 8px; }
+                .secondary, .player-extras .secondary { min-height: 48px; min-width: 0; font-size: 13px; padding: 8px; white-space: normal; }
+                .player-extras .secondary svg { flex: none; }
+                .resume-card, .progresscard { min-width: 0; padding: 12px; }
+                .resume-card { gap: 7px; }
+                .resume-icon { display: none; }
+                .resume-copy strong { font-size: 13px; }
+                .progress-title { flex-wrap: wrap; font-size: 12px; }
+                .progress-title strong { font-size: 13px; }
+                .section-top { margin-bottom: 12px; gap: 6px; }
+                .section-top p { font-size: 13px; }
+                .search { padding: 0 8px; gap: 6px; }
+                .search input { font-size: 16px; min-height: 48px; width: 0; }
+                .search button { width: 48px; height: 48px; padding: 0; flex: none; }
+                .search input::-webkit-search-cancel-button { -webkit-appearance: none; }
+                .tabs { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; }
+                .tab { min-height: 48px; font-size: 13px; justify-content: center; padding: 6px 8px; border-color: var(--line); }
+                .tab:last-child { grid-column: 1/-1; }
+                .surahs { max-height: none; overflow: visible; padding: 0; overscroll-behavior: auto; }
+                .surah { min-height: 64px; padding: 4px 0; gap: 4px; }
+                .surah-main { min-height: 48px; gap: 6px; }
+                .number { width: 34px; height: 34px; }
+                .surah-name strong { font-size: 14px; }
+                .surah-name small { font-size: 12px; }
+                .surah-main .row-play { width: 34px; height: 34px; }
+                .surah .fav { width: 48px; height: 48px; padding: 0; display: grid; place-items: center; }
+                .list-label { padding: 0 3px 8px; }
+                .completed-list .list-label { display: flex; justify-content: space-between; padding-right: 3px; }
+                .completed-list .completion-heading { display: none; }
+                .completed-list .list-label > span:last-child { flex: none; font-size: 11px; }
+                .completed-list .surah-main { display: grid; grid-template-columns: 34px minmax(0,1fr) 34px; gap: 1px 6px; padding: 8px 0; }
+                .completed-list .number { grid-column: 1; grid-row: 1/3; width: 34px; height: 34px; }
+                .completed-list .surah-name { grid-column: 2; grid-row: 1; }
+                .completed-list .surah-name strong { font-size: 14px; }
+                .completed-list .completion-date { grid-column: 2; grid-row: 2; display: flex; flex-direction: row; align-items: baseline; justify-content: flex-start; flex-wrap: wrap; gap: 4px; width: auto; text-align: left; font-size: 11px; }
+                .completed-list .completion-date small { font-size: 11px; }
+                .completed-list .completion-date::before { content: 'Tarih:'; }
+                .completed-list .row-play { grid-column: 3; grid-row: 1/3; }
+                .mark-row button { min-height: 48px; }
+                .mark-row button:last-child { width: 48px; flex: none; }
+                .footer button, .error-tools a { display: inline-flex; align-items: center; min-height: 48px; }
+                .dialog { width: calc(100% - 24px); max-width: 510px; padding: 16px; border-radius: 16px; }
+                .dialog p { font-size: 14px; }
+                .dialog input, .dialog textarea, #profileInput, #bookmarkDescription { font-size: 16px; }
+                .dialog input { min-height: 48px; }
+                .dialog .primary, .dialog .secondary, .profile-choice { min-height: 48px; }
+                .profile-delete { width: 48px; flex-basis: 48px; }
+                .profile-list { max-height: 180px; }
+                .reset-actions { gap: 8px; }
+                .reset-actions .secondary, .reset-actions .primary { min-height: 48px; padding: 10px 12px; }
+                #player, #library { scroll-margin-top: 8px; }
+                html.mini-enabled { scroll-padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+                html.mini-enabled body { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+                .mini-player:not([hidden]) { display: flex; position: fixed; bottom: 0; left: 0; right: 0; align-items: center; gap: 7px; background: var(--panel); color: var(--text); border-top: 1px solid var(--line); box-shadow: 0 -4px 18px #173b2c18; z-index: 8; padding: 8px max(12px, env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left)); }
+                .mini-player .mini-title { min-width: 0; flex: 1; text-align: left; padding: 3px 0; min-height: 48px; }
+                .mini-title strong, .mini-title small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+                .mini-title strong { font-size: 14px; }
+                .mini-title small { font-size: 11px; color: var(--muted); }
+                .mini-player .mini-action { width: 48px; height: 48px; flex: 0 0 48px; display: grid; place-items: center; border-radius: 12px; background: var(--soft); color: var(--green); }
+                #miniPlay { background: #16634d; color: #fff9e9; }
+                #miniPlay svg { fill: currentColor; }
+                html.mini-enabled .toast { bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
+                html.keyboard-open .mini-player { display: none; }
+                html.keyboard-open .toast { bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
+            }
+            @media (max-width: 380px) {
+                .right { grid-template-columns: minmax(0,1fr); }
+                .resume-icon { display: grid; }
+                .progress-title { flex-wrap: nowrap; }
+                .library,.player { padding: 12px; }
+                .controls { gap: 2px; }
+                .profile-button { max-width: 155px; }
+                .dialog .reset-actions > button { flex: 1 1 100%; }
+            }
+            /* Sure sirasi ayarlari: mevcut profil ve dialog tasarimini kullanir. */
+            #settingsButton { flex-shrink: 0; }
+            #settingsDialog .settings-order-list { max-height: none; overflow: visible; }
+            #settingsDialog .profile-choice { min-height: 54px; }
+            #settingsDialog .profile-choice small { display: block; margin-top: 3px; font-weight: 400; }
+            #settingsDialog .profile-choice:not([aria-pressed=true]) .order-check { visibility: hidden; }
+            #settingsDialog #orderStorageNote { font-size: 12px; }
+            @media (hover: none) { .surah:hover { background: transparent; } .surah.active:hover { background: var(--soft); } }
+            /* Her sure icin temaya uyumlu dinleme ilerlemesi. */
+            .surah-list-progress {
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                width: 100%;
+                max-width: 155px;
+                min-width: 0;
+                margin-top: 5px;
+                line-height: 1;
+            }
+            .surah-progress-track {
+                flex: 1 1 0;
+                min-width: 0;
+                height: 5px;
+                overflow: hidden;
+                border-radius: 99px;
+                background: var(--line);
+            }
+            .surah-progress-fill {
+                display: block;
+                height: 100%;
+                border-radius: inherit;
+                background: var(--green);
+                transition: width .2s linear;
+            }
+            .surah-progress-label {
+                flex: none;
+                color: var(--muted);
+                font-size: 10px;
+                white-space: nowrap;
+                font-variant-numeric: tabular-nums;
+            }
+            @media (max-width: 680px), (max-width: 950px) and (pointer: coarse) {
+                .surah-progress-track { height: 6px; }
+                .surah-progress-label { font-size: 11px; }
+            }
+
+            /* Dinleme ozeti: tam genislik, okunabilir istatistikler ve filtre kisayollari. */
+            .progresscard { padding: 18px 20px; min-width: 0; }
+            .progress-title { display: block; color: var(--text); overflow-wrap: normal; }
+            .progress-title h2 { font-size: 17px; line-height: 1.3; font-weight: 750; }
+            .progress-title p { margin-top: 3px; font-size: 12px; font-weight: 400; }
+            .progress-overview { display: flex; align-items: center; gap: clamp(12px, 3vw, 22px); margin: 15px 0 16px; }
+            .progress-ring { width: 94px; height: 94px; flex: 0 0 94px; position: relative; display: grid; place-items: center; }
+            .progress-ring svg { width: 100%; height: 100%; position: absolute; inset: 0; transform: rotate(-90deg); }
+            .progress-ring circle { fill: none; stroke-width: 7; }
+            .progress-ring-bg { stroke: var(--line); }
+            .progress-ring-value { stroke: var(--green); stroke-linecap: round; transition: stroke-dasharray .25s ease; }
+            .progress-ring-text { position: relative; display: grid; text-align: center; line-height: 1.25; }
+            .progress-ring-text strong { color: var(--green); font-size: 22px; font-weight: 750; font-variant-numeric: tabular-nums; }
+            .progress-ring-text small { color: var(--muted); font-size: 10px; }
+            .progress-summary { flex: 1; min-width: 0; }
+            .progress-summary strong { display: block; color: var(--text); font-size: clamp(24px, 4.5vw, 32px); line-height: 1.2; font-weight: 750; font-variant-numeric: tabular-nums; }
+            .progress-summary p { margin-top: 4px; font-size: 13px; }
+            .progress-summary .progress-remaining { color: var(--green); font-size: 12px; font-weight: 650; margin-top: 4px; }
+            .progresscard .progressbar { display: flex; height: 9px; margin: 0 0 12px; background: var(--line); }
+            .progresscard .progressbar span { flex: 0 0 auto; height: 100%; border-radius: 0; transition: width .25s ease; }
+            .progresscard .progressbar .progress-partial { background: var(--gold); }
+            .progress-stats { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; }
+            .progress-stat { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; min-height: 68px; text-align: left; border: 1px solid var(--line); border-radius: 11px; padding: 9px 7px; background: var(--bg); }
+            .progress-stat:hover { border-color: var(--green); }
+            .progress-stat:focus-visible { outline-offset: 2px; }
+            .progress-stat strong { color: var(--text); font-size: 21px; line-height: 1.15; font-variant-numeric: tabular-nums; }
+            .progress-stat-label { display: flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 650; color: var(--muted); line-height: 1.3; overflow-wrap: anywhere; }
+            .progress-stat-label::before { content: ''; flex: 0 0 7px; width: 7px; height: 7px; border-radius: 50%; background: var(--line); border: 1px solid var(--muted); }
+            .progress-stat[data-progress-filter=completed] .progress-stat-label::before { background: var(--green); border-color: var(--green); }
+            .progress-stat[data-progress-filter=inprogress] .progress-stat-label::before { background: var(--gold); border-color: var(--gold); }
+            .progress-stat[data-progress-filter=completed] strong { color: var(--green); }
+            .progresscard .progress-hint { margin-top: 8px; font-size: 11px; }
+            .progress-latest { border-top: 1px solid var(--line); padding-top: 11px; margin-top: 12px; display: flex; align-items: center; gap: 9px; }
+            .progress-latest > svg { width: 17px; height: 17px; color: var(--green); }
+            .progress-latest > div { min-width: 0; flex: 1; }
+            .progress-latest small { display: block; font-size: 11px; color: var(--muted); }
+            .progress-latest strong { display: block; font-size: 13px; overflow-wrap: anywhere; }
+            .progress-latest time { display: block; color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+            @media (max-width: 680px), (max-width: 950px) and (pointer: coarse) {
+                .right { grid-template-columns: minmax(0,1fr); }
+                .resume-card, .progresscard { grid-column: 1/-1; }
+                .resume-card { gap: 11px; padding: 12px 14px; }
+                .resume-icon { display: grid; width: 38px; height: 38px; }
+                .progresscard { padding: 15px; border-radius: 18px; }
+                .progress-title h2 { font-size: 17px; }
+                .progress-overview { gap: 16px; margin: 13px 0 15px; }
+                .progress-ring { width: 90px; height: 90px; flex-basis: 90px; }
+                .progress-summary strong { font-size: 29px; }
+                .progress-stat { min-height: 73px; padding: 9px 7px; }
+                .progress-stat-label { font-size: 11px; }
+                .progresscard .progress-hint { font-size: 11px; }
+                .tabs .tab:last-child { grid-column: auto; }
+                .tabs .tab:first-child { grid-column: 1/-1; }
+            }
+            @media (max-width: 350px) {
+                .progresscard { padding: 12px; }
+                .progress-overview { gap: 12px; }
+                .progress-ring { width: 82px; height: 82px; flex-basis: 82px; }
+                .progress-ring-text strong { font-size: 20px; }
+                .progress-summary strong { font-size: 26px; }
+                .progress-stat { padding: 8px 5px; }
+                .progress-stat-label { font-size: 10px; }
+            }
+
+            /* Sure sec: devam et dugmesiyle ayni gorunum ve mobil dokunma alani. */
+            .hero-actions .hero-select { text-decoration: none; }
+            .hero-actions .primary { max-width: 100%; min-width: 0; text-align: center; }
+            @media (max-width: 680px), (max-width: 950px) and (pointer: coarse) {
+                .hero-actions { align-items: stretch; gap: 8px; }
+                .hero-actions .primary { min-height: 48px; }
+            }
+            @media (max-width: 360px) {
+                .hero-actions .primary { width: 100%; }
+            }
+            /* Yedekleme: yalnizca ayarlar penceresindeki yeni bolum. */
+            #settingsDialog .backup-section { border-top: 1px solid var(--line); padding-top: 15px; margin-top: 16px; }
+            #settingsDialog .backup-buttons { display: grid; gap: 8px; margin: 12px 0; }
+            #settingsDialog .backup-buttons .profile-choice { min-height: 54px; }
+            #settingsDialog .backup-buttons .profile-choice > svg { width: 20px; height: 20px; }
+            #settingsDialog .backup-preview { border: 1px solid var(--gold); border-radius: 12px; background: var(--goldlight); padding: 12px; margin-top: 12px; }
+            #settingsDialog .backup-preview p { margin: 6px 0; color: var(--text); }
+            #settingsDialog #backupStatus { margin: 8px 0 0; min-height: 0; }
+            #settingsDialog #backupSummary { overflow-wrap: anywhere; }
+        </style>
+    </head>
+    <body>
+        <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+            <symbol id="i-book" viewBox="0 0 24 24">
+                <path d="M12 6C8 3 4 4 2.5 5v14c3-1.6 6.5-1.4 9.5 1 3-2.4 6.5-2.6 9.5-1V5C20 4 16 3 12 6Z"/>
+                <path d="M12 6v14M5.5 8.5c1.4-.2 2.9.2 4 1M5.5 12c1.4-.2 2.9.2 4 1M14.5 9.5c1.1-.8 2.6-1.2 4-1M14.5 13c1.1-.8 2.6-1.2 4-1"/>
+            </symbol>
+            <symbol id="i-play" viewBox="0 0 24 24">
+                <path d="m8 5 13 7-13 7Z" fill="currentColor"/>
+            </symbol>
+            <symbol id="i-pause" viewBox="0 0 24 24">
+                <path d="M8 5v14M16 5v14" stroke-width="3.2"/>
+            </symbol>
+            <symbol id="i-prev" viewBox="0 0 24 24">
+                <path d="M5 5v14M19 5 8 12l11 7Z" fill="currentColor"/>
+            </symbol>
+            <symbol id="i-next" viewBox="0 0 24 24">
+                <path d="M19 5v14M5 5l11 7-11 7Z" fill="currentColor"/>
+            </symbol>
+            <symbol id="i-back" viewBox="0 0 24 24">
+                <path d="M5 8a8 8 0 1 1-1 8M5 3v5h5"/>
+            </symbol>
+            <symbol id="i-forward" viewBox="0 0 24 24">
+                <path d="M19 8a8 8 0 1 0 1 8M19 3v5h-5"/>
+            </symbol>
+            <symbol id="i-heart" viewBox="0 0 24 24">
+                <path d="M20.8 8.6c0 4.3-8.8 9.9-8.8 9.9S3.2 12.9 3.2 8.6a4.6 4.6 0 0 1 8.8-2 4.6 4.6 0 0 1 8.8 2Z"/>
+            </symbol>
+            <symbol id="i-search" viewBox="0 0 24 24">
+                <circle cx="10.8" cy="10.8" r="6.5"/>
+                <path d="m16 16 4.4 4.4"/>
+            </symbol>
+            <symbol id="i-close" viewBox="0 0 24 24">
+                <path d="m6 6 12 12M18 6 6 18"/>
+            </symbol>
+            <symbol id="i-moon" viewBox="0 0 24 24">
+                <path d="M20.4 15.4A8.9 8.9 0 0 1 8.6 3.6a9 9 0 1 0 11.8 11.8Z"/>
+                <path d="M17 2v6M14 5h6"/>
+            </symbol>
+            <symbol id="i-sun" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="4.2"/>
+                <path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/>
+            </symbol>
+            <symbol id="i-reset" viewBox="0 0 24 24">
+                <path d="M3 11a9 9 0 1 1 2.6 7.1M3 4v7h7"/>
+            </symbol>
+            <symbol id="i-settings" viewBox="0 0 24 24">
+                <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.38a2 2 0 0 0-.73-2.73l-.15-.09a2 2 0 0 1-1-1.74v-.51a2 2 0 0 1 1-1.72l.15-.1a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
+                <circle cx="12" cy="12" r="3"/>
+            </symbol>
+            <symbol id="i-info" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 11v5M12 7.5h.01" stroke-width="2"/>
+            </symbol>
+            <symbol id="i-trash" viewBox="0 0 24 24">
+                <path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/>
+            </symbol>
+            <symbol id="i-user" viewBox="0 0 24 24">
+                <circle cx="12" cy="8" r="3.5"/>
+                <path d="M4.5 20v-1.5a7.5 7.5 0 0 1 15 0V20Z"/>
+            </symbol>
+            <symbol id="i-headphones" viewBox="0 0 24 24">
+                <path d="M3 14v-3a9 9 0 0 1 18 0v3M3 13h3a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Zm18 0h-3a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2Z"/>
+            </symbol>
+            <symbol id="i-clock" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 6v6l4 2"/>
+            </symbol>
+            <symbol id="i-volume" viewBox="0 0 24 24">
+                <path d="M3 9v6h4l5 4V5L7 9ZM16 9c2 1.5 2 4.5 0 6m2-8c3.5 3 3.5 7 0 10"/>
+            </symbol>
+            <symbol id="i-muted" viewBox="0 0 24 24">
+                <path d="M3 9v6h4l5 4V5L7 9Zm13 0 5 6m0-6-5 6"/>
+            </symbol>
+            <symbol id="i-bookmark" viewBox="0 0 24 24">
+                <path d="M6 4h12v16l-6-4-6 4Z"/>
+            </symbol>
+            <symbol id="i-check" viewBox="0 0 24 24">
+                <path d="m5 12 4 4L19 6"/>
+            </symbol>
+            <symbol id="i-list" viewBox="0 0 24 24">
+                <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>
+            </symbol>
+            <symbol id="i-download" viewBox="0 0 24 24">
+                <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>
+            </symbol>
+            <symbol id="i-upload" viewBox="0 0 24 24">
+                <path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/>
+            </symbol>
+            <symbol id="i-repeat" viewBox="0 0 24 24">
+                <path d="m17 2 4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4m14-1v2a3 3 0 0 1-3 3H3"/>
+            </symbol>
+        </svg>
+        <header class="header">
+            <div class="wrap header-inner">
+                <div class="brand">
+                    <div class="logo">
+                        <svg class="icon">
+                            <use href="#i-book"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <strong>Kur’an-ı Kerim</strong>
+                        <small> TÜRKÇE SESLİ MEAL </small>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <span class="header-note"><svg class="icon" style="width:17px;height:17px"><use href="#i-headphones"/></svg> Dinleme kütüphanesi</span>
+                    <button class="icon-btn" id="theme" title="Gece modu" aria-label="Gece modu"><svg class="icon"><use href="#i-moon"/></svg></button>
+                    <button class="icon-btn" id="resetSettings" title="Ayarları sıfırla" aria-label="Ayarları sıfırla"><svg class="icon"><use href="#i-reset"/></svg></button>
+                    <button class="icon-btn profile-button" id="profileButton" title="Kullanıcı seç" aria-label="Kullanıcı seç"><svg class="icon"><use href="#i-user"/></svg><span id="profileName">Kullanıcı seç</span></button>
+                    <button class="icon-btn" id="settingsButton" title="Ayarlar" aria-label="Ayarlar" aria-haspopup="dialog" aria-controls="settingsDialog"><svg class="icon"><use href="#i-settings"/></svg></button>
+                    <button class="icon-btn info-button" id="info" title="Kaynak ve kullanım bilgisi" aria-label="Kaynak ve kullanım bilgisi"><svg class="icon"><use href="#i-info"/></svg></button>
+                </div>
+            </div>
+        </header>
+        <main class="wrap">
+            <section class="hero">
+                <div class="hero-copy">
+                    <div class="kicker">114 sure • Türkçe meal</div>
+                    <h1>Kur’an-ı Kerim<br>Türkçe Meal Dinle</h1>
+                    <p>Kur’an-ı Kerim’in anlamını sure sure, Türkçe seslendirme ile dinleyin. Dilediğiniz sureden başlayın, kaldığınız yerden devam edin.</p>
+                    <div class="hero-actions">
+                        <button class="primary" id="heroStart"><svg class="icon"><use href="#i-play"/></svg><span>Dinlemeye başla</span></button>
+                        <a class="primary hero-select" href="#library"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg><span>Sure seç</span></a>
+                    </div>
+                </div>
+                <div class="hero-art" aria-hidden="true">
+                    <svg viewBox="0 0 460 300" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="arch" x1="0" y1="0" x2="0" y2="1">
+                                <stop stop-color="#e6c88d"/>
+                                <stop offset="1" stop-color="#b58d4c" stop-opacity=".15"/>
+                            </linearGradient>
+                            <linearGradient id="pageL" x1="0" y1="0" x2="1" y2=".2">
+                                <stop stop-color="#f5e4b9"/>
+                                <stop offset=".85" stop-color="#fff4d4"/>
+                                <stop offset="1" stop-color="#c9a96f"/>
+                            </linearGradient>
+                            <linearGradient id="pageR" x1="0" y1=".1" x2="1" y2="0">
+                                <stop stop-color="#c8a56c"/>
+                                <stop offset=".17" stop-color="#fff4d4"/>
+                                <stop offset="1" stop-color="#f0deb0"/>
+                            </linearGradient>
+                            <linearGradient id="wood" x1="0" y1="0" x2=".7" y2="1">
+                                <stop stop-color="#ba9a5e"/>
+                                <stop offset="1" stop-color="#75532c"/>
+                            </linearGradient>
+                            <radialGradient id="glow">
+                                <stop stop-color="#eacc86" stop-opacity=".3"/>
+                                <stop offset="1" stop-color="#eacc86" stop-opacity="0"/>
+                            </radialGradient>
+                            <pattern id="ornament" width="23" height="23" patternUnits="userSpaceOnUse">
+                                <path d="M11.5 0 23 11.5 11.5 23 0 11.5Z M0 0 23 23M23 0 0 23" fill="none" stroke="#d8b978" stroke-width=".6" opacity=".38"/>
+                            </pattern>
+                        </defs>
+                        <ellipse cx="230" cy="152" rx="190" ry="142" fill="url(#glow)"/>
+                        <g fill="none" stroke="url(#arch)">
+                            <path d="M72 270V124Q72 83 112 61Q176 41 230 2Q284 41 348 61Q388 83 388 124V270" stroke-width="2"/>
+                            <path d="M86 270V126Q86 92 120 74Q180 54 230 17Q280 54 340 74Q374 92 374 126V270" stroke-width=".8"/>
+                            <path d="M100 270V132Q100 101 132 87Q182 68 230 33Q278 68 328 87Q360 101 360 132V270" stroke-width=".6" stroke-dasharray="2 4"/>
+                        </g>
+                        <g fill="#e6cc92" opacity=".85">
+                            <path d="m230 39 3 9 9 3-9 3-3 9-3-9-9-3 9-3Z"/>
+                            <path d="m123 95 2.5 6.5 6.5 2.5-6.5 2.5-2.5 6.5-2.5-6.5-6.5-2.5 6.5-2.5ZM337 95l2.5 6.5 6.5 2.5-6.5 2.5-2.5 6.5-2.5-6.5-6.5-2.5 6.5-2.5Z"/>
+                            <circle cx="158" cy="74" r="1.4"/>
+                            <circle cx="302" cy="74" r="1.4"/>
+                        </g>
+                        <g opacity=".72" fill="none" stroke="#d7b77a">
+                            <path d="M112 73v62m236-62v62"/>
+                            <path d="M105 135h14l4 10-4 21h-14l-4-21ZM341 135h14l4 10-4 21h-14l-4-21Z" fill="#c9a76b" fill-opacity=".12"/>
+                            <path d="M105 145h14m-7-10v31m229-21h14m-7-10v31"/>
+                            <path d="M99 170h26m210 0h26" opacity=".7"/>
+                        </g>
+                        <ellipse cx="230" cy="266" rx="143" ry="16" fill="#051c15" opacity=".42"/>
+                        <!-- carved wooden rehal -->
+                        <path d="M122 228l42-16 169 51-39 15Z" fill="url(#wood)" stroke="#e0c185" stroke-width="1.1"/>
+                        <path d="m122 228 172 50v8l-172-50Z" fill="#684725"/>
+                        <path d="M338 228l-42-16-169 51 39 15Z" fill="url(#wood)" stroke="#e0c185" stroke-width="1.1"/>
+                        <path d="m338 228-172 50v8l172-50Z" fill="#76532c"/>
+                        <path d="M140 229l24-9 150 44-19 8M320 229l-24-9-150 44 19 8" stroke="#f0d59b" fill="none" opacity=".6"/>
+                        <!-- open Quran, gilded cover and page borders -->
+                        <path d="M96 131Q166 109 230 153Q294 109 364 131L388 214Q308 209 230 253Q152 209 72 214Z" fill="#102f27" stroke="#d1ad63" stroke-width="2.6"/>
+                        <path d="M100 125Q169 107 230 149Q291 107 360 125L380 208Q308 203 230 246Q152 203 80 208Z" fill="#d7bf88" stroke="#f0dbad" stroke-width="1.3"/>
+                        <path d="M101 120Q173 101 230 146V241Q153 198 83 204Z" fill="url(#pageL)" stroke="#a98b53" stroke-width="1"/>
+                        <path d="M359 120Q287 101 230 146V241Q307 198 377 204Z" fill="url(#pageR)" stroke="#a98b53" stroke-width="1"/>
+                        <path d="M112 132Q170 118 219 152V222Q157 190 97 194Z" fill="none" stroke="#a58448" stroke-width="1.6"/>
+                        <path d="M348 132Q290 118 241 152V222Q303 190 363 194Z" fill="none" stroke="#a58448" stroke-width="1.6"/>
+                        <path d="M118 138Q168 127 213 156V212Q157 184 104 187Z M342 138Q292 127 247 156V212Q303 184 356 187Z" fill="none" stroke="#bba065" stroke-width=".6"/>
+                        <g fill="#a78649" opacity=".82">
+                            <path d="m166 141 9 9-5 11-10-3-6-11Zm128 0-9 9 5 11 10-3 6-11Z"/>
+                            <circle cx="166" cy="151" r="3" fill="#f8e8bd"/>
+                            <circle cx="294" cy="151" r="3" fill="#f8e8bd"/>
+                        </g>
+                        <g fill="none" stroke="#a88c56" opacity=".65" stroke-width="1.2">
+                            <path d="M117 161Q167 157 207 181M114 169Q165 165 207 190M111 177Q161 174 207 198M343 161Q293 157 253 181M346 169Q295 165 253 190M349 177Q299 174 253 198"/>
+                        </g>
+                        <path d="M230 147v94" stroke="#9e7b44" stroke-width="1.8"/>
+                        <path d="M227 242q3 3 6 0l-2 28-4 5Z" fill="#a33e34"/>
+                        <g fill="none" stroke="#d7b77a" opacity=".35">
+                            <path d="M57 284h346M85 290h290"/>
+                            <path d="M24 270l14-14 14 14-14 14ZM408 270l14-14 14 14-14 14Z"/>
+                        </g>
+                    </svg>
+                </div>
+            </section>
+            <div class="main-grid">
+                <section class="panel library" id="library" aria-label="Sure kütüphanesi">
+                    <div class="section-top">
+                        <div>
+                            <h2>Sureler</h2>
+                            <p>Dinlemek istediğiniz sureyi seçin.</p>
+                        </div>
+                        <span class="count" id="count">114 sure</span>
+                    </div>
+                    <div class="search">
+                        <svg class="icon">
+                            <use href="#i-search"/>
+                        </svg>
+                        <input type="search" id="search" enterkeyhint="search" placeholder="Sure adı veya numarası ara…" aria-label="Sure adı veya numarası ara" autocomplete="off">
+                        <button id="clearSearch" aria-label="Aramayı temizle" hidden><svg class="icon"><use href="#i-close"/></svg></button>
+                    </div>
+                    <div class="tabs" aria-label="Sure filtreleri">
+                        <button class="tab" data-filter="all" aria-pressed="true"><svg class="icon"><use href="#i-list"/></svg>Tüm sureler</button>
+                        <button class="tab" data-filter="favorites" aria-pressed="false"><svg class="icon"><use href="#i-heart"/></svg>Favoriler</button>
+                        <button class="tab" data-filter="completed" aria-pressed="false"><svg class="icon"><use href="#i-check"/></svg>Tamamlananlar</button>
+                        <button class="tab" data-filter="inprogress" aria-pressed="false"><svg class="icon"><use href="#i-clock"/></svg>Yarım kalanlar</button>
+                        <button class="tab" data-filter="notstarted" aria-pressed="false"><svg class="icon"><use href="#i-book"/></svg>Başlanmayanlar</button>
+                    </div>
+                    <div class="list-label">
+                        <span id="orderHeading">NO. &nbsp; SURE ADI</span>
+                        <span class="completion-heading">TAMAMLANMA TARİHİ</span>
+                        <span> DİNLE &nbsp; FAVORİ </span>
+                    </div>
+                    <div id="surahs" class="surahs"></div>
+                </section>
+                <aside class="right" aria-label="Ses oynatıcı ve dinleme ilerlemesi">
+                    <section class="panel player" id="player">
+                        <div class="player-head">
+                            <div class="eyebrow" id="playerHeading"><span class="status-dot"></span>Şu an seçili</div>
+                            <button id="trackFav" class="player-fav fav" aria-label="Favoriye ekle" title="Favoriye ekle"><svg class="icon"><use href="#i-heart"/></svg></button>
+                        </div>
+                        <div class="album">
+                            <div>
+                                <div class="medallion">
+                                    <svg class="icon">
+                                        <use href="#i-book"/>
+                                    </svg>
+                                </div>
+                                <strong>Kur’an-ı Kerim</strong>
+                                <small>TÜRKÇE MEAL · SESLİ KAYIT</small>
+                            </div>
+                        </div>
+                        <div class="track">
+                            <h2 id="trackTitle">Fâtiha Suresi</h2>
+                            <p id="trackSubtitle">1. sure · 7 ayet</p>
+                            <p>Meal: Prof. Dr. Hamdi Döndüren · Ses: Ahmet Deniz</p>
+                        </div>
+                        <div id="status" class="status" role="status" aria-live="polite">Dinlemek için oynat düğmesine basın.</div>
+                        <div id="errorTools" class="error-tools" hidden>Çevrimiçi kayıt açılamadı. Yeniden deneyebilir veya aynı surenin kendi MP3 kaydını seçebilirsiniz.<br><a href="https://aliaksoy.wordpress.com/kuran-meali-dinle/" target="_blank" rel="noopener noreferrer">Kaynak kataloğu</a><a href="https://www.seslikuranmeali.com/turkce-kuran-meali/" target="_blank" rel="noopener noreferrer">Alternatif dinleme sayfası</a></div>
+                        <input id="seek" class="range" type="range" min="0" max="1000" value="0" step="1" aria-label="Dinleme konumu" disabled>
+                        <div class="time-row">
+                            <span id="elapsed">00:00</span>
+                            <span id="duration">--:--</span>
+                        </div>
+                        <div class="controls">
+                            <button class="transport" id="prev" title="Önceki sure" aria-label="Önceki sure"><svg class="icon"><use href="#i-prev"/></svg></button>
+                            <button class="transport skip" id="back" title="15 saniye geri" aria-label="15 saniye geri" disabled><svg class="icon"><use href="#i-back"/></svg><small>15</small></button>
+                            <button id="play" class="bigplay" aria-label="Oynat" title="Oynat"><svg class="icon"><use href="#i-play"/></svg></button>
+                            <button class="transport skip" id="forward" title="15 saniye ileri" aria-label="15 saniye ileri" disabled><svg class="icon"><use href="#i-forward"/></svg><small>15</small></button>
+                            <button class="transport" id="next" title="Sonraki sure" aria-label="Sonraki sure"><svg class="icon"><use href="#i-next"/></svg></button>
+                        </div>
+                        <div class="player-options">
+                            <div class="volume">
+                                <button id="mute" title="Sesi kapat" aria-label="Sesi kapat"><svg class="icon"><use href="#i-volume"/></svg></button>
+                                <input id="volume" class="range" type="range" min="0" max="1" value="1" step=".02" aria-label="Ses seviyesi">
+                            </div>
+                            <select id="rate" class="setting-select" aria-label="Oynatma hızı" title="Oynatma hızı">
+                                <option value=".75">0,75×</option>
+                                <option value="1">1×</option>
+                                <option value="1.25">1,25×</option>
+                                <option value="1.5">1,5×</option>
+                                <option value="2">2×</option>
+                            </select>
+                            <select id="sleep" class="setting-select" aria-label="Uyku zamanlayıcısı" title="Uyku zamanlayıcısı">
+                                <option value="0">Zamanlayıcı</option>
+                                <option value="15">15 dk</option>
+                                <option value="30">30 dk</option>
+                                <option value="45">45 dk</option>
+                                <option value="60">60 dk</option>
+                            </select>
+                        </div>
+                        <div id="sleepLabel" class="status" hidden></div>
+                        <div class="switch-row">
+                            <span>Sonraki sureye otomatik geç</span>
+                            <label class="switch"><input type="checkbox" id="autonext" aria-label="Sonraki sureye otomatik geç"><span></span></label>
+                        </div>
+                        <div class="player-extras">
+                            <button class="secondary" id="bookmark" disabled><svg class="icon"><use href="#i-bookmark"/></svg>Yer imi ekle</button>
+                            <button class="secondary" id="restart"><svg class="icon"><use href="#i-repeat"/></svg>Baştan dinle</button>
+                        </div>
+                        <div class="player-extras">
+                            <button class="secondary" id="showMarks"><svg class="icon"><use href="#i-bookmark"/></svg><span>Yer imlerim</span></button>
+                            <button class="secondary" id="localBtn" title="Seçili surenin size ait MP3 kaydını aç"><svg class="icon"><use href="#i-book"/></svg>MP3 dosyası aç</button>
+                            <input type="file" id="local" accept="audio/mpeg,.mp3" hidden>
+                        </div>
+                        <div id="marks" class="marks" hidden>
+                            <h3>Kaydedilen dinleme noktaları</h3>
+                            <div id="marksList"></div>
+                        </div>
+                        <div id="media" hidden></div>
+                    </section>
+                    <section class="panel resume-card">
+                        <div class="resume-icon">
+                            <svg class="icon">
+                                <use href="#i-clock"/>
+                            </svg>
+                        </div>
+                        <div class="resume-copy">
+                            <small>Kaldığın yer</small>
+                            <strong id="resumeText">Henüz dinleme yok</strong>
+                        </div>
+                        <button class="resume-go" id="resume" title="Kaldığım yerden devam et" aria-label="Kaldığım yerden devam et" disabled><svg class="icon"><use href="#i-play"/></svg></button>
+                    </section>
+                    <section class="panel progresscard" aria-labelledby="progressHeading">
+                        <div class="progress-title">
+                            <h2 id="progressHeading">Dinleme ilerlemesi</h2>
+                            <p>114 sure üzerinden genel takip</p>
+                        </div>
+                        <div class="progress-overview">
+                            <div class="progress-ring" aria-hidden="true">
+                                <svg viewBox="0 0 100 100">
+                                    <circle class="progress-ring-bg" cx="50" cy="50" r="43"/>
+                                    <circle id="progressRing" class="progress-ring-value" cx="50" cy="50" r="43" pathLength="100" stroke-dasharray="0 100" style="visibility:hidden"/>
+                                </svg>
+                                <div class="progress-ring-text"><strong id="progressNote">%0</strong><small>tamamlandı</small></div>
+                            </div>
+                            <div class="progress-summary">
+                                <strong id="progressText">0 / 114</strong>
+                                <p>Sure tamamlandı</p>
+                                <p class="progress-remaining" id="progressRemaining">114 sure kaldı</p>
+                            </div>
+                        </div>
+                        <div class="progressbar" role="progressbar" aria-label="Tamamlanan sure sayısı" aria-valuemin="0" aria-valuemax="114" aria-valuenow="0" aria-valuetext="0 / 114 sure tamamlandı (%0)" id="progressBar">
+                            <span id="progressFill" style="width:0%"></span><span id="progressPartialFill" class="progress-partial" style="width:0%"></span>
+                        </div>
+                        <div class="progress-stats" aria-label="Sure durumlarına göre liste kısayolları">
+                            <button type="button" class="progress-stat" data-progress-filter="completed"><strong id="progressCompleted">0</strong><span class="progress-stat-label">Tamamlanan</span></button>
+                            <button type="button" class="progress-stat" data-progress-filter="inprogress"><strong id="progressPartial">0</strong><span class="progress-stat-label">Yarım kalan</span></button>
+                            <button type="button" class="progress-stat" data-progress-filter="notstarted"><strong id="progressNotStarted">114</strong><span class="progress-stat-label">Başlanmayan</span></button>
+                        </div>
+                        <p class="progress-hint">İlgili sureleri görmek için bir duruma dokunun.</p>
+                        <div class="progress-latest" id="progressLatest" hidden>
+                            <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
+                            <div><small>Son kayıtlı tamamlanma</small><strong id="progressLatestName"></strong><time id="progressLatestDate"></time></div>
+                        </div>
+                    </section>
+                </aside>
+            </div>
+            <noscript>
+                <div class="offline-note">Dinleme arayüzü için JavaScript etkin olmalıdır. <a href="https://aliaksoy.wordpress.com/kuran-meali-dinle/">Ses kaynağı kataloğunu açın.</a></div>
+            </noscript>
+            <footer class="footer">
+                <span>Kur’an-ı Kerim · Türkçe meal · Mak. Müh. Fatih Yılmaz </span>
+                <span><button id="footerInfo">Ses kaynakları ve kullanım</button> &nbsp; · &nbsp; <span id="storageNote">İlerleme bu tarayıcıda saklanır.</span></span>
+            </footer>
+        </main>
+        <nav class="mini-player" id="miniPlayer" aria-label="Hızlı dinleme kontrolleri" hidden>
+            <button type="button" class="mini-title" id="miniOpen" aria-label="Tam oynatıcıyı aç"><strong id="miniTitle">Fâtiha Suresi</strong><small id="miniStatus">Oynatıcıyı aç</small></button>
+            <button type="button" class="mini-action" id="miniPlay" aria-label="Oynat"><svg class="icon"><use href="#i-play"/></svg></button>
+            <button type="button" class="mini-action" id="miniLibrary" aria-label="Surelere git"><svg class="icon"><use href="#i-list"/></svg></button>
+        </nav>
+        <dialog class="dialog" id="about">
+            <h2>Ses kaynağı ve kullanım</h2>
+            <p><strong>Meal:</strong> Prof. Dr. Hamdi Döndüren<br><strong>Seslendiren:</strong> Ahmet Deniz<br><strong>Eser:</strong> Evrensel Çağrı Kur’an-ı Kerim, Meali ve Fıkhi Tefsiri.</p>
+            <p>Bu sayfa, gönderilen Vakit HTML dosyasındaki Türkçe MP3 kaynağını kullanır. Arapça ses kaydı veya yapay seslendirme içermez. MP3 dosyaları HTML içine gömülmemiştir; çevrimiçi dinlemek için internet gerekir.</p>
+            <p>Ses bağlantıları <a href="https://aliaksoy.wordpress.com/kuran-meali-dinle/" target="_blank" rel="noopener noreferrer">yayınlanan sure kataloğuna</a> ve <a href="https://archive.org/details/Prof.Dr.Hamdi_DoNDuREN-Turkce_Meal" target="_blank" rel="noopener noreferrer">Internet Archive arşivine</a> dayanır. Yûsuf ve İsrâ için katalogdaki bağlantılar RAR dosyasıdır; sayfa önce arşivdeki MP3 kaydını bulmayı dener. Bu ortamda MP3 akışları canlı doğrulanamamıştır. Kaynak kullanılamazsa seçili surenin kendi MP3 dosyanızı açabilir veya alternatif dinleme sayfasına gidebilirsiniz.</p>
+            <p>Her kullanıcının favorileri, dinleme konumu, tamamlanan sureleri, tamamlanma tarihleri, yer imleri ve dinleme ayarları ayrı ayrı bu tarayıcıda saklanır. Misafir kayıtları yalnızca açık sayfa boyunca geçerlidir. Kullanıcılar şifresiz yerel profillerdir; başka cihazlarla otomatik eşitlenmez. Ayarlar bölümündeki Yedekle ve Yedeği geri yükle düğmeleriyle tüm kullanıcıların kayıtlarını ve ayarlarını başka bir cihaza taşıyabilirsiniz. Misafir verileri yedeğe alınabilir ancak geri yüklendiğinde yine yalnızca açık sayfa boyunca geçerlidir. Dosya taşınırsa veya tarayıcı verileri silinirse yedeklenmemiş kayıtlar görünmeyebilir. Yerel MP3 dosyaları saklanmaz; tekrar seçmeniz gerekir.</p>
+            <p>Android’de güncel Chrome veya Samsung Internet tarayıcısında açmanız önerilir. Ekran kilidi ve arka plan dinleme, tarayıcının ve cihazın pil/arka plan kısıtlamalarına bağlıdır. Kalıcı kayıt için aynı tarayıcıda aynı adresi kullanın; dosya önizleme uygulamalarında kayıt veya ses oynatma çalışmayabilir.</p>
+            <form method="dialog">
+                <button class="primary">Kapat</button>
+            </form>
+        </dialog>
+        <dialog class="dialog" id="settingsDialog" aria-labelledby="settingsTitle">
+            <h2 id="settingsTitle">Ayarlar</h2>
+            <p><strong>Sure sıralaması</strong></p>
+            <p>Sure listesi ve oynatma sırası için tercih ettiğiniz sıralamayı seçin.</p>
+            <div class="profile-list settings-order-list" role="group" aria-label="Sure sıralaması">
+                <button class="profile-choice" type="button" data-order="mushaf" aria-pressed="true"><svg class="icon"><use href="#i-book"/></svg><span>Mushaf Sırası<small>Fâtiha, Bakara, Âl-i İmrân…</small></span><svg class="icon order-check" aria-hidden="true"><use href="#i-check"/></svg></button>
+                <button class="profile-choice" type="button" data-order="nuzul" aria-pressed="false"><svg class="icon"><use href="#i-list"/></svg><span>Nüzul (İniş) Sırası<small>Alak, Kalem, Müzzemmil…</small></span><svg class="icon order-check" aria-hidden="true"><use href="#i-check"/></svg></button>
+            </div>
+            <p>Sure numaraları seçilen sıraya göre gösterilir. Nüzul sırasında Mushaf numarası ayrıca belirtilir. <a href="https://kuranmeali.info/nuzul/" target="_blank" rel="noopener noreferrer">Nüzul sırası kaynağı</a>.</p>
+            <p id="orderStorageNote"></p>
+            <section class="backup-section" aria-labelledby="backupTitle">
+                <p id="backupTitle"><strong>Yedekleme ve geri yükleme</strong></p>
+                <p>Tüm kullanıcıları, dinleme kayıtlarını ve ayarları tek bir dosyada saklayın. Başka bir telefonda veya bilgisayarda aynı kayıtlarla devam edin.</p>
+                <div class="backup-buttons">
+                    <button class="profile-choice" id="backupExport" type="button"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span>Yedekle<small>Tüm kullanıcıları tarih ve saat içeren JSON dosyasına kaydet</small></span></button>
+                    <button class="profile-choice" id="backupImport" type="button"><svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg><span>Yedeği geri yükle<small>Daha önce kaydedilmiş yedek dosyasını seç</small></span></button>
+                    <input type="file" id="backupFile" accept=".json,application/json" aria-label="Yedek dosyasını seç" hidden>
+                </div>
+                <p>Yedek dosyası kişisel kayıtlar içerir. Güvenli bir yerde saklayın. MP3 ses dosyaları ve geçici uyku zamanlayıcısı yedeğe dahil değildir.</p>
+                <div class="backup-preview" id="backupPreview" hidden>
+                    <p><strong>Geri yükleme onayı</strong></p>
+                    <p id="backupSummary"></p>
+                    <p>Bu cihazdaki mevcut kullanıcılar ve kayıtlar yedekteki verilerle değiştirilecektir. Yedekte bulunmayan kullanıcılar kaldırılır. İsterseniz önce yukarıdaki Yedekle düğmesiyle mevcut kayıtlarınızı saklayabilirsiniz.</p>
+                    <div class="reset-actions">
+                        <button class="secondary" id="backupCancel" type="button">Vazgeç</button>
+                        <button class="primary" id="backupConfirm" type="button">Geri yükle</button>
+                    </div>
+                </div>
+                <p class="status" id="backupStatus" role="status" aria-live="polite" hidden></p>
+            </section>
+            <form method="dialog" class="reset-actions">
+                <button class="primary">Kapat</button>
+            </form>
+        </dialog>
+        <dialog class="dialog" id="resetDialog" aria-labelledby="resetTitle">
+            <h2 id="resetTitle">Ayarları sıfırla</h2>
+            <p id="resetScope">Seçili kullanıcının kaldığı yer, tamamlanan sureleri ve tarihleri, favorileri ve yer imleri silinecek. Dinleme ayarları başlangıç değerlerine dönecek. Diğer kullanıcıların kayıtları ve kullanıcı adları korunacak.</p>
+            <p><strong>Bu işlem geri alınamaz. Devam etmek istiyor musunuz?</strong></p>
+            <form method="dialog" class="reset-actions">
+                <button class="secondary" value="cancel" autofocus>Vazgeç</button>
+                <button class="primary" type="button" id="confirmReset">Tüm kayıtları sıfırla</button>
+            </form>
+        </dialog>
+        <dialog class="dialog" id="bookmarkDialog" aria-labelledby="bookmarkTitle">
+            <h2 id="bookmarkTitle">Yer imi ekle</h2>
+            <p id="bookmarkPoint"></p>
+            <form id="bookmarkForm">
+                <label for="bookmarkDescription">Açıklama <small>(isteğe bağlı)</small></label>
+                <textarea id="bookmarkDescription" maxlength="300" rows="3" placeholder="Örn. Sabır ve tevekkül ile ilgili bölüm…" aria-describedby="bookmarkHint" autofocus></textarea>
+                <p class="bookmark-hint" id="bookmarkHint">Açıklama yazmadan da kaydedebilirsiniz. En fazla 300 karakter.</p>
+                <div class="reset-actions">
+                    <button class="secondary" type="button" id="cancelBookmark">Vazgeç</button>
+                    <button class="primary" type="submit">Yer imini kaydet</button>
+                </div>
+            </form>
+        </dialog>
+        <dialog class="dialog" id="profileDialog" aria-labelledby="profileTitle" aria-describedby="profileIntro">
+            <h2 id="profileTitle" tabindex="-1" autofocus>Kullanıcı seçimi</h2>
+            <p id="profileIntro">Dinlemeye başlamak için kullanıcı adınızı yazın.</p>
+            <div id="profileList" class="profile-list" aria-label="Kayıtlı kullanıcılar" hidden></div>
+            <form id="profileForm">
+                <label for="profileInput" id="profileInputLabel">Kullanıcı adı</label>
+                <input type="text" id="profileInput" enterkeyhint="done" maxlength="40" placeholder="Kullanıcı adınızı yazın…" autocomplete="off" required>
+                <p id="profileError" role="alert" hidden></p>
+                <button class="primary" type="submit" id="createProfile">Kullanıcı oluştur ve devam et</button>
+            </form>
+            <p id="legacyNotice" hidden>Önceki dinleme kayıtlarınız ilk oluşturulan kullanıcıya aktarılacaktır.</p>
+            <button class="profile-choice" id="guestChoice" type="button"><svg class="icon"><use href="#i-user"/></svg><span>Misafir olarak devam et</span></button>
+            <p>Misafir dinleme kayıtları sayfa kapatıldığında veya yenilendiğinde kaybolur.</p>
+            <button class="secondary" id="profileCancel" type="button" hidden>Vazgeç</button>
+        </dialog>
+        <dialog class="dialog" id="deleteProfileDialog" aria-labelledby="deleteProfileTitle" aria-describedby="deleteProfileWarning">
+            <h2 id="deleteProfileTitle">Kullanıcıyı sil</h2>
+            <p><strong id="deleteProfileName"></strong> adlı kullanıcıyı silmek istiyor musunuz?</p>
+            <p id="deleteProfileWarning">Bu kullanıcıya ait kaldığın yer, favoriler, yer imleri, tamamlanan sureler, tarihleri ve dinleme ayarları kalıcı olarak silinecektir. Diğer kullanıcıların kayıtları etkilenmez.</p>
+            <p><strong>Bu işlem geri alınamaz.</strong></p>
+            <p id="deleteProfileError" role="alert" hidden></p>
+            <form method="dialog" class="reset-actions">
+                <button class="secondary" value="cancel" autofocus>Vazgeç</button>
+                <button class="primary" type="button" id="confirmDeleteProfile">Kullanıcıyı sil</button>
+            </form>
+        </dialog>
+        <div id="toast" class="toast" role="status" hidden></div>
+        <script>
+            'use strict';
+            const names = [
+                "Fâtiha",
+                "Bakara",
+                "Âl-i İmrân",
+                "Nisâ",
+                "Mâide",
+                "En’âm",
+                "A’râf",
+                "Enfâl",
+                "Tevbe",
+                "Yûnus",
+                "Hûd",
+                "Yûsuf",
+                "Ra’d",
+                "İbrâhim",
+                "Hicr",
+                "Nahl",
+                "İsrâ",
+                "Kehf",
+                "Meryem",
+                "Tâhâ",
+                "Enbiyâ",
+                "Hac",
+                "Mü’minûn",
+                "Nûr",
+                "Furkân",
+                "Şuarâ",
+                "Neml",
+                "Kasas",
+                "Ankebût",
+                "Rûm",
+                "Lokmân",
+                "Secde",
+                "Ahzâb",
+                "Sebe’",
+                "Fâtır",
+                "Yâsîn",
+                "Sâffât",
+                "Sâd",
+                "Zümer",
+                "Mü’min",
+                "Fussilet",
+                "Şûrâ",
+                "Zuhruf",
+                "Duhân",
+                "Câsiye",
+                "Ahkâf",
+                "Muhammed",
+                "Fetih",
+                "Hucurât",
+                "Kâf",
+                "Zâriyât",
+                "Tûr",
+                "Necm",
+                "Kamer",
+                "Rahmân",
+                "Vâkıa",
+                "Hadîd",
+                "Mücâdele",
+                "Haşr",
+                "Mümtehine",
+                "Saf",
+                "Cum’a",
+                "Münâfikûn",
+                "Tegâbün",
+                "Talâk",
+                "Tahrîm",
+                "Mülk",
+                "Kalem",
+                "Hâkka",
+                "Meâric",
+                "Nûh",
+                "Cin",
+                "Müzzemmil",
+                "Müddessir",
+                "Kıyâme",
+                "İnsân",
+                "Mürselât",
+                "Nebe’",
+                "Nâziât",
+                "Abese",
+                "Tekvîr",
+                "İnfitâr",
+                "Mutaffifîn",
+                "İnşikâk",
+                "Bürûc",
+                "Târık",
+                "A’lâ",
+                "Gâşiye",
+                "Fecr",
+                "Beled",
+                "Şems",
+                "Leyl",
+                "Duhâ",
+                "İnşirâh",
+                "Tîn",
+                "Alak",
+                "Kadir",
+                "Beyyine",
+                "Zilzâl",
+                "Âdiyât",
+                "Kâria",
+                "Tekâsür",
+                "Asr",
+                "Hümeze",
+                "Fîl",
+                "Kureyş",
+                "Mâûn",
+                "Kevser",
+                "Kâfirûn",
+                "Nasr",
+                "Tebbet",
+                "İhlâs",
+                "Felak",
+                "Nâs"
+            ], counts = [
+                7,
+                286,
+                200,
+                176,
+                120,
+                165,
+                206,
+                75,
+                129,
+                109,
+                123,
+                111,
+                43,
+                52,
+                99,
+                128,
+                111,
+                110,
+                98,
+                135,
+                112,
+                78,
+                118,
+                64,
+                77,
+                227,
+                93,
+                88,
+                69,
+                60,
+                34,
+                30,
+                73,
+                54,
+                45,
+                83,
+                182,
+                88,
+                75,
+                85,
+                54,
+                53,
+                89,
+                59,
+                37,
+                35,
+                38,
+                29,
+                18,
+                45,
+                60,
+                49,
+                62,
+                55,
+                78,
+                96,
+                29,
+                22,
+                24,
+                13,
+                14,
+                11,
+                11,
+                18,
+                12,
+                12,
+                30,
+                52,
+                52,
+                44,
+                28,
+                28,
+                20,
+                56,
+                40,
+                31,
+                50,
+                40,
+                46,
+                42,
+                29,
+                19,
+                36,
+                25,
+                22,
+                17,
+                19,
+                26,
+                30,
+                20,
+                15,
+                21,
+                11,
+                8,
+                8,
+                19,
+                5,
+                8,
+                8,
+                11,
+                11,
+                8,
+                3,
+                9,
+                5,
+                4,
+                7,
+                3,
+                6,
+                3,
+                5,
+                4,
+                5,
+                6
+            ];
+            // Filenames from Vakit and the published catalog. 12 and 17 are discovered from archive metadata; the numbered filenames are only fallback candidates.
+            const slugs = 'fatiha|bakara|aliimran|nisa|maide|enam|araf|enfal|tevbe|yunus|hud|yusuf|rad|ibrahim|hicr|nahl|isra|kehf|meryem|taha|enbiya|hac|muminun|nur|furkan|suara|neml|kasas|ankebut|rum|lokman|secde|ahzab|sebe|fatir|yasin|saffat|sad|zumer|mumin|fussilet|sura|zuhruf|duhan|casiye|ahkaf|muhammed|fetih|hucurat|kaf|zariyat|tur|necm|kamer|rahman|vakia|hadid|mucadele|hasr|mumtehine|saf|cuma|munafikun|tegabun|talak|tahrim|mulk|kalem|hakka|mearic|nuh|cin|muzzemmil|muddessir|kiyamet|insan|murselat|nebe|naziat|abese|tekvir|infitar|mutaffifin|insikak|buruc|tarik|ala|gasiye|fecr|beled|sems|leyl|duha|insirah|tin|alak|kadr|beyyine|zilzal|adiyat|karia|tekasur|asr|humeze|fil|kureys|maun|kevser|kafirun|nasr|tebbet|ihlas|felak|nas'.split('|');
+            const ID = 'Prof.Dr.Hamdi_DoNDuREN-Turkce_Meal', base = 'https://archive.org/download/' + ID + '/', mirror = 'https://ia331314.us.archive.org/3/items/' + ID + '/', key = 'quran_turkce_meal_1';
+            const $ = id => document.getElementById(id), icon = name => `<svg class="icon" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+            const validN = n => Number.isInteger(n) && n >= 1 && n <= 114, validPos = p => p && validN(p.n) && Number.isFinite(p.seconds) && p.seconds >= 0;
+            // Nuzul sirasi: https://kuranmeali.info/nuzul/ (degerler kalici Mushaf numaralaridir).
+            const mushafOrder = Array.from({ length: 114 }, (_, i) => i + 1);
+            const nuzulOrder = [
+                96, 68, 73, 74, 1, 111, 81, 87, 92, 89, 93, 94, 103, 100, 108,
+                102, 107, 109, 105, 113, 114, 112, 53, 80, 97, 91, 85, 95, 106, 101,
+                75, 104, 77, 50, 90, 86, 54, 38, 7, 72, 36, 25, 35, 19, 20,
+                56, 26, 27, 28, 17, 10, 11, 12, 15, 6, 37, 31, 34, 39, 40,
+                41, 42, 43, 44, 45, 46, 51, 88, 18, 16, 71, 14, 21, 23, 32,
+                52, 67, 69, 70, 78, 79, 82, 84, 30, 29, 83, 2, 8, 3, 33,
+                60, 4, 99, 57, 47, 13, 55, 76, 65, 98, 59, 24, 22, 63, 58,
+                49, 66, 64, 61, 62, 48, 5, 9, 110
+            ];
+            const profilesKey = key + '_profiles_v1';
+            function readStored(storageKey, fallback) {
+                try {
+                    return JSON.parse(localStorage.getItem(storageKey) || 'null') ?? fallback;
+                }
+                catch (e) { return fallback; }
+            }
+            const storedProfiles = readStored(profilesKey, {});
+            // Geri yuklenen, henuz bir profile aktarilmamis eski kayitlar da korunur.
+            let legacyData = storedProfiles.pendingLegacyData ?? readStored(key, {});
+            const profiles = Array.isArray(storedProfiles.profiles) ? storedProfiles.profiles.filter(p => p && typeof p.name === 'string' && p.name.trim() && p.data && typeof p.data === 'object') : [];
+            // Eski tek kullanicili kayitlar ilk adli profile bir kez aktarilir.
+            let legacyMigrated = storedProfiles.legacyMigrated === true || profiles.length > 0;
+            let activeProfile = null; // null: secim bekleniyor; -1: misafir; digerleri: profil indeksi.
+            let guestData = {};
+            function stateFrom(data = {}) {
+                const state = {
+                    // Kaldigin yerin tamamlanma durumunu genel tamamlananlar listesinden ayir.
+                    pos: validPos(data.pos) ? {
+                        ...data.pos,
+                        finished: typeof data.pos.finished === 'boolean' ? data.pos.finished : Array.isArray(data.done) && data.done.includes(data.pos.n)
+                    } : null,
+                    favs: new Set(Array.isArray(data.favs) ? data.favs.filter(validN) : []),
+                    done: new Set(Array.isArray(data.done) ? data.done.filter(validN) : []),
+                    doneDates: {},
+                    surahProgress: {},
+                    marks: Array.isArray(data.marks) ? data.marks.filter(validPos).slice(0, 200) : [],
+                    theme: data.theme === 'dark' ? 'dark' : 'light',
+                    rate: [.75, 1, 1.25, 1.5, 2].includes(data.rate) ? data.rate : 1,
+                    volume: Number.isFinite(data.volume) ? Math.max(0, Math.min(1, data.volume)) : 1,
+                    auto: data.auto !== false,
+                    order: data.order === 'nuzul' ? 'nuzul' : 'mushaf',
+                    muted: data.muted === true
+                };
+                // Eski kayitlari koru; bilinmeyen tamamlanma tarihlerini uydurma.
+                if (data.doneDates && typeof data.doneDates === 'object') {
+                    for (const n of state.done) {
+                        const value = data.doneDates[n];
+                        if (typeof value === 'string' && Number.isFinite(Date.parse(value)))
+                            state.doneDates[n] = new Date(value).toISOString();
+                    }
+                }
+                // Sure konumlari Mushaf numarasina gore, profil icinde ayri ayri saklanir.
+                if (data.surahProgress && typeof data.surahProgress === 'object') {
+                    for (const [id, p] of Object.entries(data.surahProgress)) {
+                        const n = Number(id);
+                        if (!validN(n) || !p || !Number.isFinite(p.seconds) || p.seconds < 0)
+                            continue;
+                        state.surahProgress[n] = {
+                            seconds: p.seconds,
+                            duration: Number.isFinite(p.duration) && p.duration > 0 ? p.duration : null,
+                            finished: p.finished === true
+                        };
+                    }
+                }
+                // Eski surumde yalnizca son konum kayitliydi; bilinmeyen sureyi uydurma.
+                if (state.pos && !state.surahProgress[state.pos.n]) {
+                    state.surahProgress[state.pos.n] = {
+                        seconds: state.pos.seconds,
+                        duration: null,
+                        finished: state.pos.finished
+                    };
+                }
+                return state;
+            }
+            let s = stateFrom();
+            let selected = s.pos?.n || currentOrder()[0], filter = 'all', session = null, generation = 0, toastTimer = 0, saveTime = 0, sleepUntil = 0, metaPromise = null, metadata = new Map(), localUrl = null;
+            // Yer imi dinleme oturumu asil ilerlemeyi degistirmez.
+            let bookmarkPlayback = false;
+            const mobileLayout = matchMedia('(max-width: 680px), (max-width: 950px) and (pointer: coarse)');
+            let seekPreview = false, mediaPositionAt = 0, viewportWidth = 0, viewportMaxHeight = 0;
+            function showSection(id) {
+                const el = $(id);
+                el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+            }
+            function syncMini() {
+                const enabled = activeProfile !== null && mobileLayout.matches;
+                document.documentElement.classList.toggle('mini-enabled', enabled);
+                $('miniPlayer').hidden = !enabled;
+            }
+            function syncViewport() {
+                const vv = window.visualViewport;
+                const h = vv ? vv.height : window.innerHeight;
+                document.documentElement.style.setProperty('--dialog-height', Math.max(100, h - 24) + 'px');
+                const focused = document.activeElement;
+                const typing = focused && focused.matches('input:not([type=range]):not([type=checkbox]):not([type=file]), textarea');
+                const w = document.documentElement.clientWidth;
+                if (Math.abs(w - viewportWidth) > 40) { viewportWidth = w; viewportMaxHeight = h; }
+                else viewportMaxHeight = Math.max(viewportMaxHeight, h);
+                document.documentElement.classList.toggle('keyboard-open', !!typing && (!vv || viewportMaxHeight - h > 100));
+            }
+            if (mobileLayout.addEventListener) mobileLayout.addEventListener('change', syncMini);
+            else mobileLayout.addListener(syncMini);
+            window.addEventListener('resize', syncViewport);
+            if (window.visualViewport) window.visualViewport.addEventListener('resize', syncViewport);
+            document.addEventListener('focusin', syncViewport);
+            document.addEventListener('focusout', () => setTimeout(syncViewport, 0));
+            $('miniOpen').onclick = () => showSection('player');
+            $('miniLibrary').onclick = () => showSection('library');
+            $('miniPlay').onclick = () => togglePlay();
+            function storeProfiles() {
+                try {
+                    localStorage.setItem(profilesKey, JSON.stringify({ profiles, legacyMigrated }));
+                    if (activeProfile !== null && activeProfile !== -1)
+                        $('storageNote').textContent = 'İlerleme seçili kullanıcı için bu tarayıcıda saklanır.';
+                    return true;
+                }
+                catch (e) {
+                    $('storageNote').textContent = 'Tarayıcı kalıcı kayda izin vermiyor.';
+                    return false;
+                }
+            }
+            function persist() {
+                if (activeProfile === null)
+                    return;
+                const snapshot = JSON.parse(JSON.stringify({ ...s, favs: [...s.favs], done: [...s.done] }));
+                if (activeProfile === -1) {
+                    guestData = snapshot;
+                    return;
+                }
+                profiles[activeProfile].data = snapshot;
+                storeProfiles();
+            }
+            function fmt(t) {
+                if (!Number.isFinite(t) || t < 0)
+                    return '--:--';
+                t = Math.floor(t);
+                const h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), sec = String(t % 60).padStart(2, '0');
+                return (h ? String(h) + ':' : '') + String(m).padStart(2, '0') + ':' + sec;
+            }
+            function normal(t) {
+                return String(t).toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i').replace(/[^a-z0-9\s]/g, '').replace(/\s+/g, ' ').trim();
+            }
+            function note(text) {
+                $('toast').textContent = text;
+                $('toast').hidden = false;
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => $('toast').hidden = true, 2500);
+            }
+            function status(text, error = false) {
+                $('status').textContent = text;
+                $('status').classList.toggle('error', error);
+                $('errorTools').hidden = !error;
+                $('miniStatus').textContent = text;
+            }
+            function toggleFav(n) {
+                if (s.favs.has(n)) {
+                    s.favs.delete(n);
+                    note('Favorilerden çıkarıldı.');
+                }
+                else {
+                    s.favs.add(n);
+                    note('Favorilere eklendi.');
+                }
+                persist();
+                renderList();
+                renderTrack();
+            }
+            function isPlaying() {
+                return !!(session?.audio && !session.audio.paused && !session.audio.ended);
+            }
+            function completionDate(n) {
+                const value = s.doneDates[n];
+                if (!value)
+                    return '<span class="completion-date">Tarih kayıtlı değil</span>';
+                const date = new Date(value);
+                const day = date.toLocaleDateString('tr-TR', {
+                    day: '2-digit',
+                    month: '2-digit',
+                    year: 'numeric'
+                });
+                const time = date.toLocaleTimeString('tr-TR', {
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    hour12: false
+                });
+                return `<time class="completion-date" datetime="${value}"><strong>${day}</strong><small>${time}</small></time>`;
+            }
+            function currentOrder() {
+                return s.order === 'nuzul' ? nuzulOrder : mushafOrder;
+            }
+            function orderNumber(n) {
+                return currentOrder().indexOf(n) + 1;
+            }
+            function adjacentSurah(n, direction) {
+                const order = currentOrder(), index = order.indexOf(n);
+                return index < 0 ? undefined : order[index + direction];
+            }
+            function stepSurah(direction) {
+                const n = adjacentSurah(selected, direction);
+                if (validN(n)) start(n, null, null, bookmarkPlayback);
+            }
+            function savedSurahOffset(n) {
+                const p = s.surahProgress[n];
+                return p && !p.finished ? p.seconds : 0;
+            }
+            function surahProgressInfo(n, preview = null) {
+                const p = preview ?? s.surahProgress[n];
+                const completed = preview ? preview.seconds >= preview.duration : s.done.has(n);
+                const unknown = !completed && p && p.seconds > 0 && !p.duration;
+                const percent = completed ? 100 : p?.duration ? Math.max(0, Math.min(99.9, p.seconds / p.duration * 100)) : 0;
+                const label = unknown ? fmt(p.seconds) : '%' + Math.floor(percent);
+                const description = completed ? 'Tamamlandı (%100)' : unknown ? 'Kaldığı yer: ' + label + ' · Toplam süre henüz bilinmiyor' : 'Dinleme ilerlemesi: ' + label;
+                return { percent, label, description, unknown };
+            }
+            function surahProgressHTML(n) {
+                const p = surahProgressInfo(n);
+                return `<span class="surah-list-progress" title="${p.description}"><span class="surah-progress-track" role="progressbar" aria-label="${names[n - 1]} Suresi dinleme ilerlemesi" aria-valuemin="0" aria-valuemax="100" ${p.unknown ? '' : `aria-valuenow="${Math.floor(p.percent)}"`} aria-valuetext="${p.description}"><span class="surah-progress-fill" style="width:${p.percent}%"></span></span><span class="surah-progress-label" aria-hidden="true">${p.label}</span></span>`;
+            }
+            function paintSurahProgress(n, preview = null) {
+                // Dinleme sirasinda yalnizca ilgili cubugu guncelle; listeyi yeniden olusturma.
+                const row = $('surahs').querySelector(`[data-n="${n}"] .surah-list-progress`);
+                if (!row) return;
+                const p = surahProgressInfo(n, preview), track = row.querySelector('.surah-progress-track');
+                row.title = p.description;
+                track.querySelector('.surah-progress-fill').style.width = p.percent + '%';
+                if (p.unknown) track.removeAttribute('aria-valuenow');
+                else track.setAttribute('aria-valuenow', String(Math.floor(p.percent)));
+                track.setAttribute('aria-valuetext', p.description);
+                row.querySelector('.surah-progress-label').textContent = p.label;
+            }
+            function listeningStatus(n) {
+                if (s.done.has(n)) return 'completed';
+                return s.surahProgress[n]?.seconds > 0 ? 'inprogress' : 'notstarted';
+            }
+            function renderList() {
+                $('orderHeading').innerHTML = s.order === 'nuzul' ? 'NÜZUL NO. &nbsp; SURE ADI' : 'NO. &nbsp; SURE ADI';
+                $('library').classList.toggle('completed-list', filter === 'completed');
+                let q = normal($('search').value);
+                const keep = $('surahs').scrollTop;
+                let out = [];
+                for (const n of currentOrder()) {
+                    const number = orderNumber(n);
+                    if ((filter === 'favorites' && !s.favs.has(n)) || (['completed', 'inprogress', 'notstarted'].includes(filter) && listeningStatus(n) !== filter))
+                        continue;
+                    let hay = normal(names[n - 1] + ' ' + slugs[n - 1] + ' suresi ' + (n === 40 ? 'gafir' : '') + ' ' + (n === 94 ? 'insirah serh' : '') + ' ' + (n === 111 ? 'mesed' : '') + ' ' + (n === 97 ? 'kadr' : ''));
+                    if (q && !(/^\d+$/.test(q) ? number === Number(q) : hay.includes(q)))
+                        continue;
+                    let active = n === selected, fav = s.favs.has(n);
+                    out.push(`<div class="surah ${active ? 'active' : ''}" data-n="${n}"><button class="surah-main" data-play="${n}" aria-label="${names[n - 1]} Suresini ${active && isPlaying() ? 'duraklat' : 'dinle'}" ${active ? 'aria-current="true"' : ''}><span class="number">${number}</span><span class="surah-name"><strong>${names[n - 1]} Suresi</strong><small>${counts[n - 1]} ayet ${s.order === 'nuzul' ? '· Mushaf: ' + n + ' ' : ''}${s.done.has(n) ? '<span class="complete">· Tamamlandı</span>' : ''}</small>${surahProgressHTML(n)}</span>${filter === 'completed' ? completionDate(n) : ''}<span class="row-play">${icon(active && isPlaying() ? 'pause' : 'play')}</span></button><button class="fav ${fav ? 'on' : ''}" data-fav="${n}" aria-label="${names[n - 1]}: ${fav ? 'favoriden çıkar' : 'favoriye ekle'}" aria-pressed="${fav}">${icon('heart')}</button></div>`);
+                }
+                const emptyStates = {
+                    favorites: ['Henüz favori sure yok', 'Surelerin yanındaki kalbe dokunarak ekleyebilirsiniz.'],
+                    completed: ['Henüz tamamlanan sure yok', 'Bir sure sona erdiğinde burada görünür.'],
+                    inprogress: ['Yarım kalan sure yok', 'Dinlemeye başladığınız ancak tamamlamadığınız sureler burada görünür.'],
+                    notstarted: ['Başlanmayan sure yok', 'Tüm surelere en az bir kez başladınız.']
+                };
+                const empty = q ? ['Sonuç bulunamadı', 'Farklı bir sure adı veya numarası deneyin.'] : (emptyStates[filter] || ['Sure bulunamadı', '']);
+                $('surahs').innerHTML = out.join('') || `<div class="empty">${icon(filter === 'favorites' ? 'heart' : 'book')}<strong>${empty[0]}</strong><p>${empty[1]}</p></div>`;
+                $('surahs').scrollTop = keep;
+                $('count').textContent = out.length + ' sure';
+                $('clearSearch').hidden = !$('search').value;
+                document.querySelectorAll('.tab').forEach(b => b.setAttribute('aria-pressed', b.dataset.filter === filter));
+            }
+            function renderTrack() {
+                const n = selected;
+                $('trackTitle').textContent = names[n - 1] + ' Suresi';
+                $('miniTitle').textContent = $('trackTitle').textContent;
+                $('trackSubtitle').textContent = (s.order === 'nuzul' ? 'Nüzul: ' + orderNumber(n) + ' · Mushaf: ' + n : n + '. sure') + ' · ' + counts[n - 1] + ' ayet';
+                $('prev').disabled = !validN(adjacentSurah(n, -1));
+                $('next').disabled = !validN(adjacentSurah(n, 1));
+                const f = s.favs.has(n);
+                $('trackFav').classList.toggle('on', f);
+                $('trackFav').setAttribute('aria-pressed', f);
+                $('trackFav').title = f ? 'Favoriden çıkar' : 'Favoriye ekle';
+                $('trackFav').setAttribute('aria-label', $('trackFav').title);
+                updateControls();
+                if ('mediaSession' in navigator) {
+                    try {
+                        navigator.mediaSession.metadata = new MediaMetadata({
+                            title: names[n - 1] + ' Suresi',
+                            artist: 'Ahmet Deniz',
+                            album: 'Hamdi Döndüren · Türkçe Meal'
+                        });
+                    }
+                    catch (e) { }
+                }
+            }
+            function updateControls() {
+                const a = session?.audio, ready = !!(session?.ready && a), active = isPlaying();
+                const pending = !!(session?.desired && !ready && !session.local);
+                const buttonLabel = pending ? 'Yüklemeyi iptal et' : active ? 'Duraklat' : 'Oynat';
+                for (const id of ['play', 'miniPlay']) {
+                    $(id).innerHTML = icon(active || pending ? 'pause' : 'play');
+                    $(id).title = buttonLabel;
+                    $(id).setAttribute('aria-label', buttonLabel);
+                }
+                $('player').classList.toggle('playing', active);
+                $('playerHeading').innerHTML = '<span class="status-dot"></span>' + (active ? 'Şu an dinleniyor' : 'Şu an seçili');
+                for (const id of ['seek', 'back', 'forward', 'bookmark'])
+                    $(id).disabled = !ready;
+                if ('mediaSession' in navigator) {
+                    try {
+                        navigator.mediaSession.playbackState = active ? 'playing' : a ? 'paused' : 'none';
+                    }
+                    catch (e) { }
+                }
+            }
+            function renderSaved() {
+                const p = s.pos;
+                $('resumeText').textContent = p ? names[p.n - 1] + ' · ' + fmt(p.seconds) : 'Henüz dinleme yok';
+                $('resume').disabled = !p;
+                $('heroStart').querySelector('span').textContent = p ? 'Kaldığın yerden devam et' : 'Dinlemeye başla';
+                const total = names.length, completed = s.done.size;
+                const partial = mushafOrder.filter(n => listeningStatus(n) === 'inprogress').length;
+                const remaining = total - completed, notStarted = remaining - partial;
+                const percent = completed / total * 100;
+                const percentLabel = '%' + percent.toLocaleString('tr-TR', { maximumFractionDigits: 1 });
+                $('progressText').textContent = completed + ' / ' + total;
+                $('progressNote').textContent = percentLabel;
+                $('progressRemaining').textContent = remaining ? remaining + ' sure kaldı' : 'Tüm sureler tamamlandı';
+                $('progressCompleted').textContent = completed;
+                $('progressPartial').textContent = partial;
+                $('progressNotStarted').textContent = notStarted;
+                $('progressRing').setAttribute('stroke-dasharray', percent + ' 100');
+                $('progressRing').style.visibility = completed ? 'visible' : 'hidden';
+                $('progressFill').style.width = percent + '%';
+                $('progressPartialFill').style.width = (partial / total * 100) + '%';
+                $('progressBar').setAttribute('aria-valuenow', completed);
+                $('progressBar').setAttribute('aria-valuemax', total);
+                $('progressBar').setAttribute('aria-valuetext', completed + ' / ' + total + ' sure tamamlandı (' + percentLabel + '); ' + partial + ' yarım kalan, ' + notStarted + ' başlanmayan sure');
+                let latest = null;
+                for (const n of s.done) {
+                    const date = s.doneDates[n];
+                    if (date && (!latest || Date.parse(date) > Date.parse(latest.date))) latest = { n, date };
+                }
+                $('progressLatest').hidden = !latest;
+                if (latest) {
+                    $('progressLatestName').textContent = names[latest.n - 1] + ' Suresi';
+                    $('progressLatestDate').dateTime = latest.date;
+                    $('progressLatestDate').textContent = new Date(latest.date).toLocaleString('tr-TR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+                }
+            }
+            function paintTime() {
+                const a = session?.audio;
+                const duration = a && Number.isFinite(a.duration) ? a.duration : NaN;
+                const t = session?.ready && a ? a.currentTime : session?.offset ?? (s.pos?.n === selected ? s.pos.seconds : savedSurahOffset(selected));
+                if (!seekPreview) {
+                    $('elapsed').textContent = fmt(t);
+                    const v = duration > 0 ? Math.min(1000, Math.max(0, t / duration * 1000)) : 0;
+                    $('seek').value = String(Math.round(v));
+                    $('seek').style.setProperty('--p', v / 10 + '%');
+                }
+                $('duration').textContent = fmt(duration);
+                if ('mediaSession' in navigator && navigator.mediaSession.setPositionState && Date.now() - mediaPositionAt >= 1000) {
+                    try {
+                        if (session?.ready && Number.isFinite(duration) && duration > 0) {
+                            navigator.mediaSession.setPositionState({ duration, position: Math.max(0, Math.min(duration, a.currentTime)), playbackRate: a.playbackRate });
+                        } else navigator.mediaSession.setPositionState();
+                        mediaPositionAt = Date.now();
+                    } catch (e) { }
+                }
+            }
+            function savePosition(force = false, manualSeek = false) {
+                const x = session, a = x?.audio;
+                if (!x || !x.ready || (!x.started && !manualSeek) || !a || !Number.isFinite(a.currentTime))
+                    return;
+                const seconds = Math.max(0, Math.floor(a.currentTime));
+                x.offset = seconds;
+                if (bookmarkPlayback)
+                    return;
+                const hasDuration = Number.isFinite(a.duration) && a.duration > 0;
+                const finished = (hasDuration && a.currentTime >= a.duration) || (!manualSeek && a.ended);
+                // Tamamlanma durumu normal dinleme konumuyla birlikte ileri ve geri guncellenir.
+                const previousListeningStatus = listeningStatus(x.n);
+                const completionChanged = finished ? manualSeek && !s.done.has(x.n) : hasDuration && s.done.has(x.n);
+                if (completionChanged) {
+                    if (finished) {
+                        s.done.add(x.n);
+                        s.doneDates[x.n] = new Date().toISOString();
+                    } else {
+                        s.done.delete(x.n);
+                        delete s.doneDates[x.n];
+                    }
+                }
+                s.pos = { n: x.n, seconds, finished };
+                s.surahProgress[x.n] = {
+                    seconds: Math.max(0, a.currentTime),
+                    duration: hasDuration ? a.duration : (s.surahProgress[x.n]?.duration ?? null),
+                    finished
+                };
+                const listeningStatusChanged = previousListeningStatus !== listeningStatus(x.n);
+                if (completionChanged || (listeningStatusChanged && ['inprogress', 'notstarted'].includes(filter))) renderList();
+                else if (!seekPreview) paintSurahProgress(x.n);
+                if (force || completionChanged || listeningStatusChanged || Date.now() - saveTime > 2000) {
+                    persist();
+                    saveTime = Date.now();
+                    renderSaved();
+                }
+            }
+            function clearSession(save = true) {
+                if (save) savePosition(true);
+                const old = session;
+                session = null;
+                ++generation;
+                seekPreview = false;
+                mediaPositionAt = 0;
+                if (old) {
+                    clearTimeout(old.timer);
+                    if (old.audio) {
+                        old.audio.pause();
+                        old.audio.removeAttribute('src');
+                        old.audio.load();
+                        old.audio.remove();
+                    }
+                }
+                if (localUrl) {
+                    URL.revokeObjectURL(localUrl);
+                    localUrl = null;
+                }
+            }
+            function filename(n) {
+                return String(n).padStart(3, '0') + slugs[n - 1] + '.mp3';
+            }
+            function links(n) {
+                const names = [...(metadata.has(n) ? [metadata.get(n)] : []), filename(n)];
+                return [...new Set(names.flatMap(f => [base + encodeURIComponent(f), mirror + encodeURIComponent(f)]))];
+            }
+            async function discover() {
+                if (metaPromise)
+                    return metaPromise;
+                metaPromise = (async () => {
+                    try {
+                        const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 7000);
+                        try {
+                            let r = await fetch('https://archive.org/metadata/' + ID, { signal: ctl.signal, credentials: 'omit' });
+                            if (!r.ok)
+                                throw Error('metadata');
+                            const j = await r.json();
+                            if (j.metadata?.identifier !== ID || !Array.isArray(j.files))
+                                return;
+                            for (const f of [...j.files].sort((a, b) => Number(b.source === 'original') - Number(a.source === 'original'))) {
+                                const m = /^(\d{3})[^\d/\\][^/\\]*\.mp3$/i.exec(f.name || '');
+                                const n = Number(m?.[1]);
+                                if (validN(n) && !metadata.has(n))
+                                    metadata.set(n, f.name);
+                            }
+                        }
+                        finally {
+                            clearTimeout(t);
+                        }
+                    }
+                    catch (e) { }
+                    finally {
+                        metaPromise = null;
+                    }
+                })();
+                return metaPromise;
+            }
+            function start(n, offset = null, localFile = null, fromBookmark = false) {
+                if (activeProfile === null || !validN(n))
+                    return;
+                clearSession();
+                bookmarkPlayback = fromBookmark;
+                selected = n;
+                const x = {
+                    n,
+                    offset: Math.max(0, offset ?? (fromBookmark ? 0 : savedSurahOffset(n))),
+                    audio: null,
+                    ready: false,
+                    started: false,
+                    desired: true,
+                    attempt: -1,
+                    timer: 0,
+                    urls: [],
+                    local: !!localFile,
+                    discovered: false,
+                    blocked: false
+                };
+                session = x;
+                const token = generation;
+                renderTrack();
+                renderList();
+                paintTime();
+                status('Ses kaydı hazırlanıyor…');
+                if (localFile) {
+                    localUrl = URL.createObjectURL(localFile);
+                    x.urls = [localUrl];
+                    attempt(x, token);
+                    return;
+                }
+                x.urls = links(n);
+                if ((n === 12 || n === 17) && !metadata.has(n)) {
+                    x.discovered = true;
+                    status('Arşivde ses kaydı aranıyor…');
+                    discover().then(() => {
+                        if (session !== x || generation !== token)
+                            return;
+                        x.urls = links(n);
+                        attempt(x, token);
+                    });
+                }
+                else
+                    attempt(x, token);
+            }
+            function attempt(x, token) {
+                if (session !== x || generation !== token)
+                    return;
+                clearTimeout(x.timer);
+                if (x.audio) {
+                    x.audio.pause();
+                    x.audio.removeAttribute('src');
+                    x.audio.load();
+                    x.audio.remove();
+                }
+                x.audio = null;
+                x.ready = false;
+                x.started = false;
+                x.blocked = false;
+                if (++x.attempt >= x.urls.length) {
+                    if (!x.local && !x.discovered) {
+                        x.discovered = true;
+                        status('Alternatif arşiv bağlantısı aranıyor…');
+                        discover().then(() => {
+                            if (session !== x || generation !== token)
+                                return;
+                            const newUrls = links(x.n).filter(u => !x.urls.includes(u));
+                            x.urls.push(...newUrls);
+                            if (newUrls.length) {
+                                x.attempt--;
+                                attempt(x, token);
+                            }
+                            else
+                                failEnd(x);
+                        });
+                        return;
+                    }
+                    failEnd(x);
+                    return;
+                }
+                const a = new Audio();
+                a.preload = 'auto';
+                a.setAttribute('playsinline', '');
+                a.volume = s.volume;
+                a.muted = s.muted;
+                a.defaultPlaybackRate = s.rate;
+                a.playbackRate = s.rate;
+                $('media').appendChild(a);
+                x.audio = a;
+                const active = () => session === x && generation === token && x.audio === a;
+                let failed = false, target = x.offset, meta = false;
+                function failedOnce() {
+                    if (!active() || failed)
+                        return;
+                    failed = true;
+                    savePosition(true);
+                    attempt(x, token);
+                }
+                function ready() {
+                    if (!active() || !meta || a.seeking || x.ready)
+                        return;
+                    if (Math.abs(a.currentTime - target) > 1 && target > 0)
+                        return;
+                    x.ready = true;
+                    clearTimeout(x.timer);
+                    paintTime();
+                    updateControls();
+                    if (x.desired && !a.paused) {
+                        status(x.local ? 'Yerel MP3 oynatılıyor.' : 'Türkçe meal oynatılıyor.');
+                    }
+                    else
+                        status(x.blocked ? 'Tarayıcı otomatik oynatmayı engelledi. Oynat düğmesine basın.' : 'Hazır. Oynat düğmesine basın.');
+                }
+                a.addEventListener('loadedmetadata', () => {
+                    if (!active())
+                        return;
+                    meta = true;
+                    target = Number.isFinite(a.duration) ? Math.min(x.offset, Math.max(0, a.duration - .05)) : x.offset;
+                    a.playbackRate = s.rate;
+                    if (Math.abs(a.currentTime - target) > .05) {
+                        try {
+                            a.currentTime = target;
+                        }
+                        catch (e) {
+                            failedOnce();
+                            return;
+                        }
+                    }
+                    ready();
+                    if (x.desired && a.paused)
+                        requestPlay(x, a);
+                });
+                a.addEventListener('seeked', () => {
+                    if (!active())
+                        return;
+                    ready();
+                    paintTime();
+                    savePosition(true);
+                });
+                a.addEventListener('timeupdate', () => {
+                    if (!active())
+                        return;
+                    tickSleep();
+                    ready();
+                    paintTime();
+                    savePosition();
+                });
+                a.addEventListener('playing', () => {
+                    if (!active())
+                        return;
+                    x.started = true;
+                    tickSleep();
+                    if (!x.desired) { a.pause(); return; }
+                    x.blocked = false;
+                    ready();
+                    status(x.local ? 'Yerel MP3 oynatılıyor.' : 'Türkçe meal oynatılıyor.');
+                    updateControls();
+                    renderList();
+                    savePosition(true);
+                });
+                a.addEventListener('pause', () => {
+                    if (!active())
+                        return;
+                    if (!a.ended && x.started) x.desired = false;
+                    savePosition(true);
+                    if (!a.ended && x.ready && !x.blocked)
+                        status('Duraklatıldı.');
+                    updateControls();
+                    renderList();
+                });
+                a.addEventListener('waiting', () => {
+                    if (active() && x.desired)
+                        status('Ses yükleniyor…');
+                });
+                a.addEventListener('error', failedOnce);
+                a.addEventListener('ended', () => {
+                    if (!active())
+                        return;
+                    clearTimeout(x.timer);
+                    s.done.add(x.n);
+                    s.doneDates[x.n] = new Date().toISOString();
+                    if (!bookmarkPlayback) {
+                        s.pos = { n: x.n, seconds: Math.floor(a.duration || a.currentTime || 0), finished: true };
+                        s.surahProgress[x.n] = {
+                            seconds: Number.isFinite(a.duration) ? a.duration : Math.max(0, a.currentTime || 0),
+                            duration: Number.isFinite(a.duration) && a.duration > 0 ? a.duration : null,
+                            finished: true
+                        };
+                    }
+                    persist();
+                    renderSaved();
+                    renderList();
+                    const mayContinue = x.desired && (!sleepUntil || Date.now() < sleepUntil);
+                    tickSleep();
+                    const next = adjacentSurah(x.n, 1);
+                    if (s.auto && mayContinue && validN(next))
+                        start(next, null, null, bookmarkPlayback);
+                    else {
+                        x.desired = false;
+                        status(!validN(next) && s.auto ? names[x.n - 1] + ' Suresi tamamlandı.' : 'Sure tamamlandı.');
+                        updateControls();
+                        paintTime();
+                    }
+                });
+                a.src = x.urls[x.attempt];
+                status(x.attempt ? 'Alternatif ses bağlantısı yükleniyor…' : 'Ses kaydı yükleniyor…');
+                x.timer = setTimeout(() => {
+                    if (active() && !x.ready)
+                        failedOnce();
+                }, 35000);
+                if (target > 0) {
+                    try {
+                        a.currentTime = target;
+                    }
+                    catch (e) { }
+                }
+                if (x.desired)
+                    requestPlay(x, a);
+                paintTime();
+                updateControls();
+            }
+            function failEnd(x) {
+                if (session !== x)
+                    return;
+                clearTimeout(x.timer);
+                x.ready = false;
+                x.desired = false;
+                status('Ses kaydı açılamadı. İnterneti kontrol edin ve tekrar oynatın.', true);
+                updateControls();
+                paintTime();
+            }
+            function requestPlay(x, a) {
+                if (session !== x || x.audio !== a)
+                    return;
+                x.desired = true;
+                x.blocked = false;
+                try {
+                    const p = a.play();
+                    if (p && p.catch)
+                        p.catch(e => {
+                            if (session !== x || x.audio !== a || e.name === 'AbortError')
+                                return;
+                            if (!x.desired) return;
+                            if (e.name === 'NotAllowedError') {
+                                x.desired = false;
+                                x.blocked = true;
+                                status('Otomatik oynatma engellendi. Oynat düğmesine basın.');
+                                updateControls();
+                            }
+                            else if (a.error) { /* media error event handles source fallback */ }
+                            else {
+                                x.desired = false;
+                                status('Ses başlatılamadı. Tekrar deneyin.', true);
+                                updateControls();
+                            }
+                        });
+                }
+                catch (e) {
+                    x.desired = false;
+                    status('Ses başlatılamadı. Tekrar deneyin.', true);
+                    updateControls();
+                }
+                updateControls();
+            }
+            function togglePlay() {
+                if (activeProfile === null)
+                    return;
+                const x = session, a = x?.audio;
+                if (x && x.desired && !x.ready && !x.local) {
+                    clearSession();
+                    status('Yükleme iptal edildi.');
+                    updateControls();
+                    return;
+                }
+                if (a && (!a.paused || (x.local && x.desired && !x.ready)) && !a.ended) {
+                    x.desired = false;
+                    a.pause();
+                    updateControls();
+                    return;
+                }
+                if (a && !a.error && !a.ended) {
+                    requestPlay(x, a);
+                    return;
+                }
+                const offset = x && x.n === selected && !a?.ended ? x.offset : !x && !bookmarkPlayback ? savedSurahOffset(selected) : 0;
+                start(selected, offset, null, bookmarkPlayback);
+            }
+            function choose(n) {
+                if (!bookmarkPlayback && n === selected && session?.audio && !session.audio.ended) {
+                    togglePlay();
+                }
+                else {
+                    start(n);
+                }
+                // Mobilde liste konumu korunur; sabit mini oynatici ile ses kontrol edilir.
+                if (mobileLayout.matches && document.activeElement === $('search')) $('search').blur();
+            }
+            function resume() {
+                const p = s.pos;
+                if (!p) {
+                    start(currentOrder()[0], 0);
+                    return;
+                }
+                if (!p.finished && !bookmarkPlayback && session?.n === p.n && session.ready && !session.audio.ended) {
+                    if (session.audio.paused)
+                        requestPlay(session, session.audio);
+                    return;
+                }
+                start(p.n, p.finished ? 0 : p.seconds);
+            }
+            function seekTo(t) {
+                const a = session?.audio;
+                if (session?.ready && a && Number.isFinite(a.duration)) {
+                    try {
+                        const wasCompleted = s.done.has(session.n);
+                        a.currentTime = Math.max(0, Math.min(a.duration, t));
+                        paintTime();
+                        savePosition(true, true);
+                        if (!bookmarkPlayback && a.paused && wasCompleted !== s.done.has(session.n))
+                            status(s.done.has(session.n) ? 'Sure tamamlandı.' : 'Duraklatıldı.');
+                    }
+                    catch (e) { }
+                }
+            }
+            function renderMarks() {
+                const el = $('marksList');
+                el.innerHTML = s.marks.length ? s.marks.map((m, i) => `<div class="mark-row"><button data-mark="${i}">${names[m.n - 1]} Suresi<small>${fmt(m.seconds)}</small></button><button data-remove="${i}" aria-label="Yer imini sil">${icon('close')}</button></div>`).join('') : '<p>Henüz yer imi eklenmedi.</p>';
+                // Aciklamalari HTML olarak degil, guvenli duz metin olarak goster.
+                el.querySelectorAll('[data-mark]').forEach(button => {
+                    const description = s.marks[Number(button.dataset.mark)].description;
+                    if (typeof description === 'string' && description.trim()) {
+                        const text = document.createElement('span');
+                        text.className = 'mark-description';
+                        text.textContent = description;
+                        button.appendChild(text);
+                    }
+                });
+                $('showMarks').querySelector('span').textContent = 'Yer imlerim' + (s.marks.length ? ' (' + s.marks.length + ')' : '');
+            }
+            function applyTheme() {
+                document.documentElement.dataset.theme = s.theme;
+                document.querySelector('meta[name=theme-color]').content = s.theme === 'dark' ? '#101e1b' : '#103e34';
+                $('theme').innerHTML = icon(s.theme === 'dark' ? 'sun' : 'moon');
+                $('theme').title = s.theme === 'dark' ? 'Gündüz modu' : 'Gece modu';
+                $('theme').setAttribute('aria-label', $('theme').title);
+            }
+            function applyVolume() {
+                if (session?.audio) {
+                    session.audio.volume = s.volume;
+                    session.audio.muted = s.muted;
+                }
+                $('volume').value = s.volume;
+                $('volume').style.setProperty('--p', (s.volume * 100) + '%');
+                $('mute').innerHTML = icon(s.muted || s.volume === 0 ? 'muted' : 'volume');
+                $('mute').setAttribute('aria-label', s.muted ? 'Sesi aç' : 'Sesi kapat');
+            }
+            $('theme').onclick = () => {
+                s.theme = s.theme === 'dark' ? 'light' : 'dark';
+                applyTheme();
+                persist();
+            };
+            function refreshProfileView() {
+                bookmarkPlayback = false;
+                selected = s.pos?.n || currentOrder()[0];
+                filter = 'all';
+                saveTime = 0;
+                sleepUntil = 0;
+                pendingBookmark = null;
+                $('sleep').value = '0';
+                $('search').value = '';
+                $('surahs').scrollTop = 0;
+                $('marks').hidden = true;
+                $('local').value = '';
+                $('rate').value = String(s.rate);
+                $('autonext').checked = s.auto;
+                clearTimeout(toastTimer);
+                $('toast').hidden = true;
+                applyTheme();
+                applyVolume();
+                tickSleep();
+                renderList();
+                renderTrack();
+                renderSaved();
+                renderMarks();
+                paintTime();
+                status('Dinlemek için oynat düğmesine basın.');
+            }
+            function profileLabel() {
+                return activeProfile === null ? 'Kullanıcı seç' : activeProfile === -1 ? 'Misafir kullanıcı' : profiles[activeProfile].name;
+            }
+            function updateProfileButton() {
+                const name = profileLabel();
+                $('profileName').textContent = name;
+                $('profileButton').title = 'Kullanıcı seçimi: ' + name;
+                $('profileButton').setAttribute('aria-label', 'Kullanıcı seçimi: ' + name);
+                syncMini();
+                $('storageNote').textContent = activeProfile === -1 ? 'Misafir kayıtları kalıcı olarak saklanmaz.' : 'İlerleme seçili kullanıcı için bu tarayıcıda saklanır.';
+            }
+            function selectProfile(index) {
+                if (index !== -1 && !profiles[index])
+                    return;
+                if (activeProfile === index) {
+                    $('profileDialog').close();
+                    return;
+                }
+                // Eski oturumu, profil degismeden once durdur ve kaydet.
+                clearSession();
+                persist();
+                activeProfile = index;
+                s = stateFrom(index === -1 ? guestData : profiles[index].data);
+                updateProfileButton();
+                refreshProfileView();
+                persist();
+                $('profileDialog').close();
+                if (index !== -1 && !storeProfiles()) note('Kalıcı kayıt kullanılamıyor. Tarayıcıda açmayı deneyin.');
+            }
+            function openProfiles() {
+                const list = $('profileList');
+                list.textContent = '';
+                list.hidden = !profiles.length;
+                $('profileTitle').textContent = profiles.length ? 'Kullanıcı seçimi' : 'Hoş geldiniz';
+                $('profileIntro').textContent = profiles.length ? 'Bir kullanıcı seçin, yeni kullanıcı oluşturun veya çöp kutusu simgesiyle bir kullanıcıyı silin.' : 'Dinlemeye başlamak için kullanıcı adınızı yazın veya misafir olarak devam edin.';
+                $('profileInputLabel').textContent = profiles.length ? 'Yeni kullanıcı adı' : 'Kullanıcı adı';
+                $('profileInput').value = '';
+                $('profileError').hidden = true;
+                $('profileInput').removeAttribute('aria-invalid');
+                $('profileCancel').hidden = activeProfile === null;
+                $('legacyNotice').hidden = legacyMigrated || !Object.keys(legacyData).length;
+                $('guestChoice').setAttribute('aria-pressed', String(activeProfile === -1));
+                profiles.forEach((p, index) => {
+                    const b = document.createElement('button');
+                    b.type = 'button';
+                    b.className = 'profile-choice';
+                    b.setAttribute('aria-pressed', String(activeProfile === index));
+                    b.innerHTML = icon('user');
+                    const label = document.createElement('span');
+                    label.textContent = p.name;
+                    b.appendChild(label);
+                    if (activeProfile === index) {
+                        const badge = document.createElement('small');
+                        badge.textContent = 'Seçili';
+                        b.appendChild(badge);
+                    }
+                    b.onclick = () => selectProfile(index);
+                    const row = document.createElement('div');
+                    row.className = 'profile-row';
+                    const remove = document.createElement('button');
+                    remove.type = 'button';
+                    remove.className = 'profile-delete';
+                    remove.title = p.name + ' kullanıcısını sil';
+                    remove.setAttribute('aria-label', remove.title);
+                    remove.innerHTML = icon('trash');
+                    remove.onclick = () => openDeleteProfile(p);
+                    row.append(b, remove);
+                    list.appendChild(row);
+                });
+                if (!$('profileDialog').open)
+                    $('profileDialog').showModal();
+                if (profiles.length)
+                    (list.querySelector('[aria-pressed="true"]') || list.querySelector('button')).focus();
+                else if (mobileLayout.matches)
+                    $('profileTitle').focus();
+                else
+                    $('profileInput').focus();
+            }
+            let pendingDeleteProfile = null;
+            function openDeleteProfile(profile) {
+                if (!profiles.includes(profile))
+                    return;
+                pendingDeleteProfile = profile;
+                $('deleteProfileName').textContent = profile.name;
+                $('deleteProfileError').hidden = true;
+                $('deleteProfileDialog').showModal();
+            }
+            function deleteProfile() {
+                const index = profiles.indexOf(pendingDeleteProfile);
+                if (index < 0) {
+                    $('deleteProfileDialog').close();
+                    return;
+                }
+                const previousActive = activeProfile;
+                const previousMigration = legacyMigrated;
+                const deletingActive = activeProfile === index;
+                // Silinen aktif oturumun sonradan tekrar kayit yazmasini engelle.
+                if (deletingActive)
+                    clearSession();
+                const removed = profiles.splice(index, 1)[0];
+                if (deletingActive)
+                    activeProfile = null;
+                else if (activeProfile !== null && activeProfile > index)
+                    activeProfile--;
+                // Son kullanici silinse de eski tek kullanicili kayitlar geri gelmesin.
+                legacyMigrated = true;
+                if (!storeProfiles()) {
+                    profiles.splice(index, 0, removed);
+                    activeProfile = previousActive;
+                    legacyMigrated = previousMigration;
+                    if (deletingActive) {
+                        updateControls();
+                        renderList();
+                        paintTime();
+                        status('Dinleme durduruldu. Oynat düğmesine basın.');
+                    }
+                    $('deleteProfileError').textContent = 'Kullanıcı silinemedi. Tarayıcının yerel depolama iznini kontrol edin.';
+                    $('deleteProfileError').hidden = false;
+                    return;
+                }
+                if (deletingActive) {
+                    s = stateFrom();
+                    updateProfileButton();
+                    refreshProfileView();
+                }
+                $('deleteProfileDialog').close();
+                openProfiles();
+                note('Kullanıcı ve kayıtları silindi.');
+            }
+            $('confirmDeleteProfile').onclick = deleteProfile;
+            $('deleteProfileDialog').addEventListener('close', () => {
+                if (!$('deleteProfileDialog').open)
+                    pendingDeleteProfile = null;
+            });
+            function profileError(message) {
+                $('profileError').textContent = message;
+                $('profileError').hidden = false;
+                $('profileInput').setAttribute('aria-invalid', 'true');
+                $('profileInput').focus();
+            }
+            const comparableName = value => value.trim().replace(/\s+/g, ' ').normalize('NFC').toLocaleLowerCase('tr');
+            $('profileForm').onsubmit = e => {
+                e.preventDefault();
+                const name = $('profileInput').value.trim().replace(/\s+/g, ' ').normalize('NFC');
+                if (!name || name.length > 40) {
+                    profileError('Lütfen 1–40 karakter arasında bir kullanıcı adı yazın.');
+                    return;
+                }
+                const normalized = comparableName(name);
+                if (['misafir', 'misafir kullanıcı', 'misafir kullanici'].includes(normalized)) {
+                    profileError('Misafir seçeneği için aşağıdaki düğmeyi kullanın.');
+                    return;
+                }
+                if (profiles.some(p => comparableName(p.name) === normalized)) {
+                    profileError('Bu kullanıcı zaten mevcut. Lütfen listeden seçin.');
+                    return;
+                }
+                profiles.push({ name, data: legacyMigrated ? {} : legacyData });
+                legacyMigrated = true;
+                selectProfile(profiles.length - 1);
+            };
+            $('profileInput').oninput = () => {
+                $('profileError').hidden = true;
+                $('profileInput').removeAttribute('aria-invalid');
+            };
+            $('profileButton').onclick = openProfiles;
+            $('guestChoice').onclick = () => selectProfile(-1);
+            $('profileCancel').onclick = () => $('profileDialog').close();
+            $('profileDialog').addEventListener('cancel', e => {
+                if (activeProfile === null)
+                    e.preventDefault();
+            });
+            function resetSettings() {
+                // Yalnizca secili kullanici sifirlanir; diger profillere dokunulmaz.
+                if (activeProfile === null)
+                    return;
+                clearSession();
+                s = stateFrom();
+                refreshProfileView();
+                persist();
+                $('resetDialog').close();
+                note('Seçili kullanıcının kayıtları ve ayarları sıfırlandı.');
+            }
+            $('resetSettings').onclick = () => {
+                $('resetScope').textContent = profileLabel() + ' için kaldığı yer, tamamlanan sureler ve tarihleri, favoriler ve yer imleri silinecek. Dinleme ayarları başlangıç değerlerine dönecek. Diğer kullanıcıların kayıtları ve kullanıcı adları korunacak.';
+                $('resetDialog').showModal();
+            };
+            $('confirmReset').onclick = resetSettings;
+            function syncOrderSettings() {
+                document.querySelectorAll('#settingsDialog [data-order]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.order === s.order)));
+                $('orderStorageNote').textContent = activeProfile === -1 ? 'Misafir: Bu tercih yalnızca açık sayfa boyunca geçerlidir.' : 'Bu tercih seçili kullanıcı için bu tarayıcıda saklanır.';
+            }
+            // Tasinarak kullanilabilen, tum profilleri kapsayan surumlu yedek formati.
+            const backupFormat = 'quran_turkce_meal_backup';
+            const backupVersion = 1;
+            const backupMaxBytes = 32 * 1024 * 1024;
+            let pendingBackup = null, backupReadVersion = 0;
+            const backupRecord = v => v !== null && typeof v === 'object' && !Array.isArray(v);
+            const backupOwn = (v, k) => Object.prototype.hasOwnProperty.call(v, k);
+            const backupDate = v => typeof v === 'string' && Number.isFinite(Date.parse(v));
+            const backupSeconds = v => Number.isFinite(v) && v >= 0;
+            function validBackupState(data) {
+                if (!backupRecord(data)) return false;
+                const optional = (k, test) => !backupOwn(data, k) || test(data[k]);
+                const position = p => backupRecord(p) && validPos(p) &&
+                    (!backupOwn(p, 'finished') || typeof p.finished === 'boolean');
+                const idList = a => Array.isArray(a) && a.every(validN);
+                const surahMap = (v, test) => backupRecord(v) && Object.entries(v).every(([n, p]) =>
+                    validN(Number(n)) && String(Number(n)) === n && test(p));
+                return optional('pos', p => p === null || position(p)) &&
+                    optional('favs', idList) && optional('done', idList) &&
+                    optional('doneDates', v => surahMap(v, backupDate)) &&
+                    optional('surahProgress', v => surahMap(v, p => backupRecord(p) && backupSeconds(p.seconds) &&
+                        (!backupOwn(p, 'duration') || p.duration === null || (Number.isFinite(p.duration) && p.duration > 0)) &&
+                        (!backupOwn(p, 'finished') || typeof p.finished === 'boolean'))) &&
+                    optional('marks', a => Array.isArray(a) && a.every(p => position(p) &&
+                        (!backupOwn(p, 'description') || typeof p.description === 'string'))) &&
+                    optional('theme', v => v === 'light' || v === 'dark') &&
+                    optional('rate', v => [.75, 1, 1.25, 1.5, 2].includes(v)) &&
+                    optional('volume', v => Number.isFinite(v) && v >= 0 && v <= 1) &&
+                    optional('auto', v => typeof v === 'boolean') &&
+                    optional('muted', v => typeof v === 'boolean') &&
+                    optional('order', v => v === 'mushaf' || v === 'nuzul');
+            }
+            function validateBackup(data) {
+                if (!backupRecord(data) || data.format !== backupFormat || data.version !== backupVersion ||
+                    !backupDate(data.createdAt) || !Array.isArray(data.profiles) ||
+                    typeof data.legacyMigrated !== 'boolean' || !validBackupState(data.guestData) ||
+                    (data.legacyMigrated ? data.legacyData !== null : !validBackupState(data.legacyData)) ||
+                    (!data.legacyMigrated && data.profiles.length > 0))
+                    throw new Error('Geçerli ve desteklenen bir Kur’an-ı Kerim yedek dosyası seçin.');
+                const seen = new Set();
+                for (const profile of data.profiles) {
+                    if (!backupRecord(profile) || typeof profile.name !== 'string' || !profile.name.trim() ||
+                        profile.name.length > 40 || !validBackupState(profile.data))
+                        throw new Error('Yedekte geçersiz kullanıcı veya dinleme kaydı bulundu.');
+                    const normalized = comparableName(profile.name);
+                    if (seen.has(normalized) || ['misafir', 'misafir kullanıcı', 'misafir kullanici'].includes(normalized))
+                        throw new Error('Yedekte geçersiz veya yinelenen kullanıcı adı bulundu.');
+                    seen.add(normalized);
+                }
+                if (data.activeProfile !== null && data.activeProfile !== -1 &&
+                    !(Number.isInteger(data.activeProfile) && data.activeProfile >= 0 && data.activeProfile < data.profiles.length))
+                    throw new Error('Yedekteki seçili kullanıcı bilgisi geçersiz.');
+                return data;
+            }
+            function backupStatus(text, error = false) {
+                const el = $('backupStatus');
+                el.textContent = text;
+                el.hidden = !text;
+                el.classList.toggle('error', error);
+            }
+            function resetBackupPreview() {
+                pendingBackup = null;
+                ++backupReadVersion;
+                $('backupPreview').hidden = true;
+                $('backupFile').value = '';
+                $('backupImport').disabled = false;
+                backupStatus('');
+            }
+            function exportBackup() {
+                try {
+                    // O an dinlenen surenin en son konumu da dosyaya yazilir.
+                    savePosition(true);
+                    persist();
+                    const now = new Date(), two = n => String(n).padStart(2, '0');
+                    const data = validateBackup({
+                        format: backupFormat, version: backupVersion, createdAt: now.toISOString(),
+                        profiles, legacyMigrated, legacyData: legacyMigrated ? null : legacyData,
+                        activeProfile, guestData
+                    });
+                    const filename = 'Kuran-i_Kerim_Yedek_' + now.getFullYear() + '-' + two(now.getMonth() + 1) + '-' +
+                        two(now.getDate()) + '_' + two(now.getHours()) + '-' + two(now.getMinutes()) + '-' + two(now.getSeconds()) + '.json';
+                    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json;charset=utf-8' });
+                    if (blob.size > backupMaxBytes) throw new Error('Yedek dosyası izin verilen boyutu aşıyor.');
+                    const url = URL.createObjectURL(blob), a = document.createElement('a');
+                    a.href = url;
+                    a.download = filename;
+                    a.hidden = true;
+                    document.body.appendChild(a);
+                    try { a.click(); }
+                    finally { a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000); }
+                    backupStatus(profiles.length + ' kayıtlı kullanıcı için yedek hazırlandı. Dosyanın İndirilenler klasörüne kaydedildiğini kontrol edin.');
+                } catch (e) {
+                    backupStatus('Yedek oluşturulamadı. ' + (e.message || 'Lütfen tekrar deneyin.'), true);
+                }
+            }
+            async function readBackupFile(file) {
+                resetBackupPreview();
+                if (!file) return;
+                const token = backupReadVersion;
+                $('backupImport').disabled = true;
+                backupStatus('Yedek dosyası kontrol ediliyor…');
+                try {
+                    if (file.size > backupMaxBytes) throw new Error('Yedek dosyası izin verilen boyutu aşıyor.');
+                    const content = await file.text();
+                    if (token !== backupReadVersion || !$('settingsDialog').open) return;
+                    let parsed;
+                    try { parsed = JSON.parse(content.replace(/^\uFEFF/, '')); }
+                    catch (e) { throw new Error('Dosya okunamadı veya JSON biçimi geçersiz.'); }
+                    pendingBackup = validateBackup(parsed);
+                    $('backupSummary').textContent = new Date(pendingBackup.createdAt).toLocaleString('tr-TR') +
+                        ' tarihli yedek · ' + pendingBackup.profiles.length + ' kayıtlı kullanıcı.';
+                    $('backupPreview').hidden = false;
+                    backupStatus('Dosya doğrulandı. Onay vermeden hiçbir kayıt değiştirilmez.');
+                } catch (e) {
+                    if (token !== backupReadVersion || !$('settingsDialog').open) return;
+                    pendingBackup = null;
+                    $('backupPreview').hidden = true;
+                    backupStatus('Yedek yüklenemedi. ' + (e.message || 'Lütfen tekrar deneyin.') + ' Mevcut kayıtlar korunuyor.', true);
+                } finally {
+                    if (token === backupReadVersion) $('backupImport').disabled = false;
+                }
+            }
+            function restoreBackup() {
+                if (!pendingBackup) return;
+                const data = pendingBackup;
+                // Once tek bir localStorage anahtarina yaz: kota/izin hatasinda mevcut veriler ve oturum korunur.
+                // Eski, henuz aktarilmamis kayitlar ayni anahtarda tutularak parcali geri yukleme engellenir.
+                const restored = { profiles: data.profiles, legacyMigrated: data.legacyMigrated };
+                if (!data.legacyMigrated) restored.pendingLegacyData = data.legacyData;
+                try {
+                    localStorage.setItem(profilesKey, JSON.stringify(restored));
+                } catch (e) {
+                    backupStatus('Geri yükleme yapılamadı. Tarayıcının depolama iznini veya boş alanını kontrol edin. Mevcut kayıtlar korunuyor.', true);
+                    return;
+                }
+                // Eski ses oturumunun geri yuklenen profillere tekrar yazmasini engelle.
+                clearSession(false);
+                profiles.length = 0;
+                for (const profile of data.profiles) profiles.push(profile);
+                legacyMigrated = data.legacyMigrated;
+                legacyData = data.legacyData || {};
+                guestData = data.guestData;
+                activeProfile = data.activeProfile;
+                s = stateFrom(activeProfile === -1 ? guestData : activeProfile === null ? {} : profiles[activeProfile].data);
+                updateProfileButton();
+                refreshProfileView();
+                resetBackupPreview();
+                $('settingsDialog').close();
+                if (activeProfile === null) openProfiles();
+                note(profiles.length + ' kayıtlı kullanıcı ve yedekteki tüm kayıtlar geri yüklendi.');
+            }
+            $('backupExport').onclick = exportBackup;
+            $('backupImport').onclick = () => { $('backupFile').value = ''; $('backupFile').click(); };
+            $('backupFile').onchange = () => { const file = $('backupFile').files[0]; readBackupFile(file); };
+            $('backupCancel').onclick = resetBackupPreview;
+            $('backupConfirm').onclick = restoreBackup;
+            $('settingsDialog').addEventListener('close', resetBackupPreview);
+            $('settingsButton').onclick = () => {
+                if (activeProfile === null) return;
+                syncOrderSettings();
+                $('settingsDialog').showModal();
+            };
+            document.querySelectorAll('#settingsDialog [data-order]').forEach(b => b.onclick = () => {
+                if (activeProfile === null || s.order === b.dataset.order) return;
+                s.order = b.dataset.order === 'nuzul' ? 'nuzul' : 'mushaf';
+                // Devam eden ses kaydina ve kayitli dinleme konumuna dokunma.
+                if (!session && !s.pos) selected = currentOrder()[0];
+                persist();
+                syncOrderSettings();
+                $('surahs').scrollTop = 0;
+                renderList();
+                renderTrack();
+                paintTime();
+            });
+            $('info').onclick = $('footerInfo').onclick = () => $('about').showModal();
+            $('search').oninput = () => {
+                $('surahs').scrollTop = 0;
+                renderList();
+            };
+            $('clearSearch').onclick = () => {
+                $('search').value = '';
+                renderList();
+                $('search').focus();
+            };
+            document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
+                filter = b.dataset.filter;
+                $('surahs').scrollTop = 0;
+                renderList();
+            });
+            document.querySelectorAll('[data-progress-filter]').forEach(b => b.onclick = () => {
+                filter = b.dataset.progressFilter;
+                $('search').value = '';
+                $('surahs').scrollTop = 0;
+                renderList();
+                showSection('library');
+            });
+            $('surahs').onclick = e => {
+                let b = e.target.closest('button');
+                if (!b)
+                    return;
+                if (mobileLayout.matches && document.activeElement === $('search')) $('search').blur();
+                if (b.dataset.fav)
+                    toggleFav(Number(b.dataset.fav));
+                else if (b.dataset.play)
+                    choose(Number(b.dataset.play));
+            };
+            $('trackFav').onclick = () => toggleFav(selected);
+            $('play').onclick = togglePlay;
+            $('heroStart').onclick = () => {
+                resume();
+                showSection('player');
+            };
+            $('resume').onclick = () => { resume(); if (mobileLayout.matches) showSection('player'); };
+            $('prev').onclick = () => stepSurah(-1);
+            $('next').onclick = () => stepSurah(1);
+            $('back').onclick = () => seekTo(session.audio.currentTime - 15);
+            $('forward').onclick = () => seekTo(session.audio.currentTime + 15);
+            $('seek').oninput = () => {
+                const a = session?.audio;
+                if (!session?.ready || !a || !Number.isFinite(a.duration)) return;
+                seekPreview = true;
+                const fraction = Number($('seek').value) / 1000;
+                $('elapsed').textContent = fmt(fraction * a.duration);
+                $('seek').style.setProperty('--p', fraction * 100 + '%');
+                if (!bookmarkPlayback && a.duration > 0)
+                    paintSurahProgress(session.n, { seconds: fraction * a.duration, duration: a.duration });
+            };
+            $('seek').onchange = () => {
+                const a = session?.audio, fraction = Number($('seek').value) / 1000;
+                seekPreview = false;
+                if (session?.ready && a && Number.isFinite(a.duration)) seekTo(fraction * a.duration);
+                paintTime();
+            };
+            $('seek').addEventListener('pointercancel', () => {
+                seekPreview = false;
+                paintTime();
+                if (session && !bookmarkPlayback) paintSurahProgress(session.n);
+            });
+            $('restart').onclick = () => {
+                if (session?.local && session.ready) {
+                    seekTo(0);
+                    requestPlay(session, session.audio);
+                }
+                else
+                    start(selected, 0, null, bookmarkPlayback);
+            };
+            $('rate').onchange = () => {
+                s.rate = Number($('rate').value);
+                if (session?.audio)
+                    session.audio.playbackRate = s.rate;
+                persist();
+            };
+            $('autonext').onchange = () => {
+                s.auto = $('autonext').checked;
+                persist();
+            };
+            $('volume').oninput = () => {
+                s.volume = Number($('volume').value);
+                s.muted = false;
+                applyVolume();
+            };
+            $('volume').onchange = persist;
+            $('mute').onclick = () => {
+                s.muted = !s.muted;
+                if (!s.muted && s.volume === 0)
+                    s.volume = .7;
+                applyVolume();
+                persist();
+            };
+            $('sleep').onchange = () => {
+                const m = Number($('sleep').value);
+                sleepUntil = m ? Date.now() + m * 60000 : 0;
+                tickSleep();
+                note(m ? m + ' dakika sonra dinleme duraklatılacak.' : 'Zamanlayıcı kapatıldı.');
+            };
+            function tickSleep() {
+                if (!sleepUntil) {
+                    $('sleepLabel').hidden = true;
+                    return;
+                }
+                const left = sleepUntil - Date.now();
+                if (left <= 0) {
+                    sleepUntil = 0;
+                    $('sleep').value = '0';
+                    if (session) {
+                        session.desired = false;
+                        session.audio?.pause();
+                    }
+                    updateControls();
+                    $('sleepLabel').hidden = true;
+                    note('Uyku zamanlayıcısı: Dinleme duraklatıldı.');
+                }
+                else {
+                    $('sleepLabel').hidden = false;
+                    $('sleepLabel').textContent = 'Zamanlayıcı: ' + fmt(Math.ceil(left / 1000)) + ' kaldı';
+                }
+            }
+            setInterval(tickSleep, 1000);
+            let pendingBookmark = null;
+            $('bookmark').onclick = () => {
+                if (!session?.ready)
+                    return;
+                const p = { n: selected, seconds: Math.floor(session.audio.currentTime) };
+                if (s.marks.some(m => m.n === p.n && m.seconds === p.seconds)) {
+                    note('Bu konum zaten kayıtlı.');
+                    return;
+                }
+                if (s.marks.length >= 200) {
+                    note('Yer imi sınırı dolu.');
+                    return;
+                }
+                // Aciklama yazilirken ses ilerlese bile ilk secilen konumu kaydet.
+                pendingBookmark = p;
+                $('bookmarkPoint').textContent = names[p.n - 1] + ' Suresi · ' + fmt(p.seconds);
+                $('bookmarkDescription').value = '';
+                $('bookmarkDialog').showModal();
+            };
+            $('bookmarkForm').onsubmit = e => {
+                e.preventDefault();
+                if (!pendingBookmark)
+                    return;
+                const p = pendingBookmark;
+                const description = $('bookmarkDescription').value.trim();
+                if (description)
+                    p.description = description;
+                s.marks.unshift(p);
+                pendingBookmark = null;
+                $('bookmarkDialog').close();
+                persist();
+                renderMarks();
+                $('marks').hidden = false;
+                note('Dinleme noktası kaydedildi.');
+            };
+            $('cancelBookmark').onclick = () => $('bookmarkDialog').close();
+            $('bookmarkDialog').addEventListener('close', () => {
+                pendingBookmark = null;
+            });
+            $('showMarks').onclick = () => {
+                $('marks').hidden = !$('marks').hidden;
+            };
+            $('marksList').onclick = e => {
+                const b = e.target.closest('button');
+                if (!b)
+                    return;
+                if (b.dataset.mark !== undefined) {
+                    const p = s.marks[Number(b.dataset.mark)];
+                    if (p)
+                        start(p.n, p.seconds, null, true);
+                }
+                else if (b.dataset.remove !== undefined) {
+                    s.marks.splice(Number(b.dataset.remove), 1);
+                    persist();
+                    renderMarks();
+                }
+            };
+            $('localBtn').onclick = () => $('local').click();
+            $('local').onchange = () => {
+                const f = $('local').files[0];
+                $('local').value = '';
+                if (f) {
+                    if (!/\.mp3$/i.test(f.name) && f.type !== 'audio/mpeg') {
+                        note('Lütfen bir MP3 dosyası seçin.');
+                        return;
+                    }
+                    start(selected, null, f, bookmarkPlayback);
+                }
+            };
+            window.addEventListener('pagehide', () => { savePosition(true); persist(); });
+            document.addEventListener('visibilitychange', () => {
+                if (document.hidden) { savePosition(true); persist(); }
+                tickSleep();
+            });
+            document.addEventListener('keydown', e => {
+                if (e.code === 'Space' && !e.altKey && !e.ctrlKey && !e.metaKey && !e.repeat && !$('about').open && !$('settingsDialog').open && !$('resetDialog').open && !$('bookmarkDialog').open && !$('profileDialog').open && !e.target.closest('button,input,select,textarea,a')) {
+                    e.preventDefault();
+                    togglePlay();
+                }
+            });
+            if ('mediaSession' in navigator) {
+                for (const [act, fn] of Object.entries({
+                    play: () => {
+                        if (!isPlaying())
+                            togglePlay();
+                    },
+                    pause: () => {
+                        if (session) {
+                            session.desired = false;
+                            session.audio?.pause();
+                        }
+                    },
+                    previoustrack: () => stepSurah(-1),
+                    nexttrack: () => stepSurah(1),
+                    seekbackward: d => seekTo((session?.audio?.currentTime || 0) - (d.seekOffset || 15)),
+                    seekforward: d => seekTo((session?.audio?.currentTime || 0) + (d.seekOffset || 15)),
+                    seekto: d => seekTo(d.seekTime)
+                })) {
+                    try {
+                        navigator.mediaSession.setActionHandler(act, fn);
+                    }
+                    catch (e) { }
+                }
+            }
+            $('rate').value = String(s.rate);
+            $('autonext').checked = s.auto;
+            applyTheme();
+            applyVolume();
+            renderList();
+            renderTrack();
+            renderSaved();
+            renderMarks();
+            paintTime();
+            syncViewport();
+            openProfiles();
+        </script>
+    </body>
+</html>
