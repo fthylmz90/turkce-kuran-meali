@@ -1330,6 +1330,7 @@
                 padding: 4px 0;
             }
 
+            .mark-row button[data-edit],
             .mark-row button:last-child {
                 color: var(--muted);
                 padding: 4px;
@@ -1872,7 +1873,7 @@
                 .completed-list .completion-date::before { content: 'Tarih:'; }
                 .completed-list .row-play { grid-column: 3; grid-row: 1/3; }
                 .mark-row button { min-height: 48px; }
-                .mark-row button:last-child { width: 48px; flex: none; }
+                .mark-row button[data-edit], .mark-row button:last-child { width: 48px; flex: none; }
                 .footer button, .error-tools a { display: inline-flex; align-items: center; min-height: 48px; }
                 .dialog { width: calc(100% - 24px); max-width: 510px; padding: 16px; border-radius: 16px; }
                 .dialog p { font-size: 14px; }
@@ -2113,6 +2114,9 @@
             </symbol>
             <symbol id="i-bookmark" viewBox="0 0 24 24">
                 <path d="M6 4h12v16l-6-4-6 4Z"/>
+            </symbol>
+            <symbol id="i-edit" viewBox="0 0 24 24">
+                <path d="m15 5 4 4M4 20l4-1 12-12-4-4L4 15Z"/>
             </symbol>
             <symbol id="i-check" viewBox="0 0 24 24">
                 <path d="m5 12 4 4L19 6"/>
@@ -2467,7 +2471,7 @@
             <h2 id="bookmarkTitle">Yer imi ekle</h2>
             <p id="bookmarkPoint"></p>
             <form id="bookmarkForm">
-                <label for="bookmarkDescription">Açıklama <small>(isteğe bağlı)</small></label>
+                <label for="bookmarkDescription"><span id="bookmarkDescriptionLabel">Açıklama</span> <small>(isteğe bağlı)</small></label>
                 <textarea id="bookmarkDescription" maxlength="300" rows="3" placeholder="Örn. Sabır ve tevekkül ile ilgili bölüm…" aria-describedby="bookmarkHint" autofocus></textarea>
                 <p class="bookmark-hint" id="bookmarkHint">Açıklama yazmadan da kaydedebilirsiniz. En fazla 300 karakter.</p>
                 <div class="reset-actions">
@@ -3529,7 +3533,7 @@
             }
             function renderMarks() {
                 const el = $('marksList');
-                el.innerHTML = s.marks.length ? s.marks.map((m, i) => `<div class="mark-row"><button data-mark="${i}">${names[m.n - 1]} Suresi<small>${fmt(m.seconds)}</small></button><button data-remove="${i}" aria-label="Yer imini sil">${icon('close')}</button></div>`).join('') : '<p>Henüz yer imi eklenmedi.</p>';
+                el.innerHTML = s.marks.length ? s.marks.map((m, i) => `<div class="mark-row"><button data-mark="${i}">${names[m.n - 1]} Suresi<small>${fmt(m.seconds)}</small></button><button type="button" data-edit="${i}" title="Yer imini yeniden adlandır" aria-label="Yer imini yeniden adlandır">${icon('edit')}</button><button data-remove="${i}" aria-label="Yer imini sil">${icon('close')}</button></div>`).join('') : '<p>Henüz yer imi eklenmedi.</p>';
                 // Aciklamalari HTML olarak degil, guvenli duz metin olarak goster.
                 el.querySelectorAll('[data-mark]').forEach(button => {
                     const description = s.marks[Number(button.dataset.mark)].description;
@@ -4094,26 +4098,36 @@
                     return;
                 }
                 // Aciklama yazilirken ses ilerlese bile ilk secilen konumu kaydet.
-                pendingBookmark = p;
-                $('bookmarkPoint').textContent = names[p.n - 1] + ' Suresi · ' + fmt(p.seconds);
-                $('bookmarkDescription').value = '';
-                $('bookmarkDialog').showModal();
+                openBookmarkDialog(p, false);
             };
+            function openBookmarkDialog(p, editing) {
+                pendingBookmark = p;
+                $('bookmarkTitle').textContent = editing ? 'Yer imini yeniden adlandır' : 'Yer imi ekle';
+                $('bookmarkDescriptionLabel').textContent = editing ? 'Yer imi adı' : 'Açıklama';
+                $('bookmarkHint').textContent = editing ? 'Yeni adı yazın. En fazla 300 karakter.' : 'Açıklama yazmadan da kaydedebilirsiniz. En fazla 300 karakter.';
+                $('bookmarkPoint').textContent = names[p.n - 1] + ' Suresi · ' + fmt(p.seconds);
+                $('bookmarkDescription').value = editing && typeof p.description === 'string' ? p.description : '';
+                $('bookmarkDialog').showModal();
+            }
             $('bookmarkForm').onsubmit = e => {
                 e.preventDefault();
                 if (!pendingBookmark)
                     return;
                 const p = pendingBookmark;
+                const editing = s.marks.includes(p);
                 const description = $('bookmarkDescription').value.trim();
                 if (description)
                     p.description = description;
-                s.marks.unshift(p);
+                else if (editing)
+                    delete p.description;
+                if (!editing)
+                    s.marks.unshift(p);
                 pendingBookmark = null;
                 $('bookmarkDialog').close();
                 persist();
                 renderMarks();
                 $('marks').hidden = false;
-                note('Dinleme noktası kaydedildi.');
+                note(editing ? 'Yer imi yeniden adlandırıldı.' : 'Dinleme noktası kaydedildi.');
             };
             $('cancelBookmark').onclick = () => $('bookmarkDialog').close();
             $('bookmarkDialog').addEventListener('close', () => {
@@ -4130,6 +4144,11 @@
                     const p = s.marks[Number(b.dataset.mark)];
                     if (p)
                         start(p.n, p.seconds, null, true);
+                }
+                else if (b.dataset.edit !== undefined) {
+                    const p = s.marks[Number(b.dataset.edit)];
+                    if (p)
+                        openBookmarkDialog(p, true);
                 }
                 else if (b.dataset.remove !== undefined) {
                     s.marks.splice(Number(b.dataset.remove), 1);
