@@ -2758,6 +2758,7 @@
                 49, 66, 64, 61, 62, 48, 5, 9, 110
             ];
             const profilesKey = key + '_profiles_v1';
+            const activeProfileKey = key + '_active_profile_v1';
             function readStored(storageKey, fallback) {
                 try {
                     return JSON.parse(localStorage.getItem(storageKey) || 'null') ?? fallback;
@@ -2770,7 +2771,9 @@
             const profiles = Array.isArray(storedProfiles.profiles) ? storedProfiles.profiles.filter(p => p && typeof p.name === 'string' && p.name.trim() && p.data && typeof p.data === 'object') : [];
             // Eski tek kullanicili kayitlar ilk adli profile bir kez aktarilir.
             let legacyMigrated = storedProfiles.legacyMigrated === true || profiles.length > 0;
-            let activeProfile = null; // null: secim bekleniyor; -1: misafir; digerleri: profil indeksi.
+            const rememberedProfile = readStored(activeProfileKey, null);
+            const rememberedIndex = profiles.findIndex(p => p.name === rememberedProfile);
+            let activeProfile = rememberedIndex < 0 ? null : rememberedIndex; // null: secim bekleniyor; -1: misafir; digerleri: profil indeksi.
             let guestData = {};
             function stateFrom(data = {}) {
                 const state = {
@@ -2822,7 +2825,7 @@
                 }
                 return state;
             }
-            let s = stateFrom();
+            let s = stateFrom(activeProfile === null ? {} : profiles[activeProfile].data);
             let selected = s.pos?.n || currentOrder()[0], filter = 'all', session = null, generation = 0, toastTimer = 0, saveTime = 0, sleepUntil = 0, metaPromise = null, metadata = new Map(), localUrl = null;
             // Yer imi dinleme oturumu asil ilerlemeyi degistirmez.
             let bookmarkPlayback = false;
@@ -3605,6 +3608,15 @@
                 syncMini();
                 $('storageNote').textContent = activeProfile === -1 ? 'Misafir kayıtları kalıcı olarak saklanmaz.' : 'İlerleme seçili kullanıcı için bu tarayıcıda saklanır.';
             }
+            function rememberProfile() {
+                try {
+                    if (activeProfile === null || activeProfile === -1)
+                        localStorage.removeItem(activeProfileKey);
+                    else
+                        localStorage.setItem(activeProfileKey, JSON.stringify(profiles[activeProfile].name));
+                }
+                catch (e) { }
+            }
             function selectProfile(index) {
                 if (index !== -1 && !profiles[index])
                     return;
@@ -3622,6 +3634,7 @@
                 persist();
                 $('profileDialog').close();
                 if (index !== -1 && !storeProfiles()) note('Kalıcı kayıt kullanılamıyor. Tarayıcıda açmayı deneyin.');
+                rememberProfile();
             }
             function openProfiles() {
                 const list = $('profileList');
@@ -3715,6 +3728,7 @@
                     return;
                 }
                 if (deletingActive) {
+                    rememberProfile();
                     s = stateFrom();
                     updateProfileButton();
                     refreshProfileView();
@@ -3929,6 +3943,7 @@
                 legacyData = data.legacyData || {};
                 guestData = data.guestData;
                 activeProfile = data.activeProfile;
+                rememberProfile();
                 s = stateFrom(activeProfile === -1 ? guestData : activeProfile === null ? {} : profiles[activeProfile].data);
                 updateProfileButton();
                 refreshProfileView();
@@ -4213,7 +4228,8 @@
             renderMarks();
             paintTime();
             syncViewport();
-            openProfiles();
+            if (activeProfile === null) openProfiles();
+            else updateProfileButton();
         </script>
     </body>
 </html>
