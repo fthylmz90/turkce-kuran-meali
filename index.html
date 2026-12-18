@@ -7,22 +7,66 @@
         <title>Kur’an-ı Kerim | Türkçe Meal Dinle</title>
         <style>
             :root {
+                --hero1: #275f49;
+                --hero2: #164b3c;
+                --hero3: #0d332a;
+                --heroText: #fff9e9;
+                --heroMuted: #d1e0d5;
+                --heroAccent: #e6cb92;
+                --button: #ead3a3;
+                --buttonHover: #f4e2b7;
+                --buttonText: #183e32;
+                --play: #16634d;
+                --playHover: #0d4d3b;
+                --playText: #fff9e9;
+                --success: #42b97f;
+                --error: #aa4c36;
+                --danger: #a74332;
+                --dangerHover: #893528;
+                --dangerText: #ffffff;
+                --paper: #f5e4b9;
+                --paperEdge: #c9a96f;
+                --wood: #ba9a5e;
+                --woodDark: #75532c;
+
                 color-scheme: light;
                 --bg: #f5f4ee;
                 --panel: #fffefa;
                 --text: #15392f;
-                --muted: #64756d;
+                --muted: #5c6b63;
                 --line: #e3e5db;
                 --green: #14634e;
                 --green2: #0d4538;
                 --soft: #e7f0e8;
-                --gold: #b58b4a;
+                --gold: #ad8547;
                 --goldlight: #f3e9d5;
                 --shadow: 0 12px 36px #173b2c0b;
                 --radius: 22px;
             }
 
             html[data-theme=dark] {
+                --hero1: #244b3d;
+                --hero2: #15372c;
+                --hero3: #0b241d;
+                --heroText: #f5efdc;
+                --heroMuted: #bfd2c4;
+                --heroAccent: #d7bd83;
+                --button: #d6bd8b;
+                --buttonHover: #e5cea1;
+                --buttonText: #183e32;
+                --play: #276b51;
+                --playHover: #1c523f;
+                --playText: #fff9e9;
+                --success: #72c49c;
+                --error: #efaf97;
+                --danger: #a74332;
+                --dangerHover: #893528;
+                --dangerText: #ffffff;
+                --paper: #e6d4ae;
+                --paperEdge: #b99b66;
+                --wood: #a78b57;
+                --woodDark: #6e4f31;
+
                 color-scheme: dark;
                 --bg: #101e1b;
                 --panel: #182b26;
@@ -135,11 +179,11 @@
                 width: 46px;
                 height: 46px;
                 border-radius: 14px;
-                background: #123f34;
-                color: #e8cc91;
+                background: var(--hero2);
+                color: var(--heroAccent);
                 display: grid;
                 place-items: center;
-                box-shadow: inset 0 0 0 1px #dabb7640;
+                box-shadow: inset 0 0 0 1px var(--heroAccent);
             }
 
             .logo svg {
@@ -203,9 +247,9 @@
                 display: grid;
                 grid-template-columns: minmax(0,1.4fr) minmax(0,1fr);
                 align-items: center;
-                background: radial-gradient(ellipse at 83% 35%,#2b6851 0%,#164b3c 37%,#0d332a 81%);
-                color: #fff9e9;
-                box-shadow: 0 18px 40px #143f3220;
+                background: radial-gradient(ellipse at 83% 35%,var(--hero1) 0%,var(--hero2) 37%,var(--hero3) 81%);
+                color: var(--heroText);
+                box-shadow: 0 18px 40px #0002;
             }
 
             .hero::before {
@@ -214,8 +258,9 @@
                 inset: 0;
                 z-index: -1;
                 opacity: .13;
-                background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke='%23e6c98b' stroke-width='.7'%3E%3Cpath d='M50 0 62 29 91 9 71 38 100 50 71 62 91 91 62 71 50 100 38 71 9 91 29 62 0 50 29 38 9 9 38 29Z'/%3E%3Cpath d='M50 20 80 50 50 80 20 50Z'/%3E%3C/g%3E%3C/svg%3E");
-                mask-image: linear-gradient(90deg,transparent 15%,#000 100%);
+                background: var(--heroAccent);
+                -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke='%23e6c98b' stroke-width='.7'%3E%3Cpath d='M50 0 62 29 91 9 71 38 100 50 71 62 91 91 62 71 50 100 38 71 9 91 29 62 0 50 29 38 9 9 38 29Z'/%3E%3Cpath d='M50 20 80 50 50 80 20 50Z'/%3E%3C/g%3E%3C/svg%3E");
+                mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke='%23e6c98b' stroke-width='.7'%3E%3Cpath d='M50 0 62 29 91 9 71 38 100 50 71 62 91 91 62 71 50 100 38 71 9 91 29 62 0 50 29 38 9 9 38 29Z'/%3E%3Cpath d='M50 20 80 50 50 80 20 50Z'/%3E%3C/g%3E%3C/svg%3E");
             }
 
             .hero-copy {
@@ -232,7 +277,7 @@
                 font-weight: 750;
                 letter-spacing: .16em;
                 text-transform: uppercase;
-                color: #e6cb92;
+                color: var(--heroAccent);
             }
 
             .kicker:before {
@@ -249,7 +294,7 @@
             }
 
             .hero p {
-                color: #d1e0d5;
+                color: var(--heroMuted);
                 max-width: 450px;
                 font-size: 14px;
                 line-height: 1.7;
@@ -276,13 +321,13 @@
             }
 
             .primary {
-                background: #ead3a3;
-                color: #183e32;
+                background: var(--button);
+                color: var(--buttonText);
                 box-shadow: 0 5px 16px #0002;
             }
 
             .primary:hover {
-                background: #f4e2b7;
+                background: var(--buttonHover);
             }
 
             .primary svg,.secondary svg {
@@ -292,7 +337,7 @@
 
             .hero-meta {
                 font-size: 12px;
-                color: #e2dbbd;
+                color: var(--heroAccent);
             }
 
             .hero-art {
@@ -665,9 +710,9 @@
             }
 
             .surah.active .row-play {
-                background: #155b47;
-                color: #fff;
-                border-color: #155b47;
+                background: var(--play);
+                color: var(--playText);
+                border-color: var(--play);
             }
 
             .surah .fav {
@@ -745,8 +790,8 @@
             }
 
             .playing .status-dot {
-                background: #42b97f;
-                box-shadow: 0 0 0 3px #42b97f20;
+                background: var(--success);
+                box-shadow: 0 0 0 3px color-mix(in srgb,var(--success) 16%,transparent);
             }
 
             .player-fav {
@@ -766,8 +811,8 @@
 
             .album {
                 margin: 15px 0 17px;
-                background: radial-gradient(ellipse at 50% 15%,#32634e,#123d31 65%,#0e3229);
-                border: 1px solid #bc9a5b60;
+                background: radial-gradient(ellipse at 50% 15%,var(--hero1),var(--hero2) 65%,var(--hero3));
+                border: 1px solid var(--heroAccent);
                 border-radius: 16px;
                 position: relative;
                 isolation: isolate;
@@ -777,7 +822,7 @@
                 align-items: center;
                 justify-content: center;
                 text-align: center;
-                color: #f7e8c6;
+                color: var(--heroText);
                 padding: 14px;
             }
 
@@ -786,7 +831,7 @@
                 position: absolute;
                 width: 160px;
                 height: 160px;
-                border: 1px solid #e6c88c33;
+                border: 1px solid color-mix(in srgb,var(--heroAccent) 22%,transparent);
                 transform: rotate(45deg);
                 border-radius: 24px;
                 z-index: -1;
@@ -806,11 +851,11 @@
                 height: 64px;
                 width: 64px;
                 margin: 0 auto 8px;
-                border: 1px solid #cfb47a;
+                border: 1px solid var(--heroAccent);
                 border-radius: 22px 22px 6px 6px;
                 display: grid;
                 place-items: center;
-                box-shadow: inset 0 0 0 4px #ddc49112;
+                box-shadow: inset 0 0 0 4px color-mix(in srgb,var(--heroAccent) 8%,transparent);
             }
 
             .album .medallion svg {
@@ -825,7 +870,7 @@
 
             .album small {
                 display: block;
-                color: #d4c5a0;
+                color: var(--heroAccent);
                 font-size: 10px;
                 letter-spacing: .13em;
                 margin-top: 5px;
@@ -851,11 +896,11 @@
             }
 
             .status.error {
-                color: #aa4c36;
+                color: var(--error);
             }
 
             html[data-theme=dark] .status.error {
-                color: #efaf97;
+                color: var(--error);
             }
 
             .range {
@@ -966,14 +1011,14 @@
                 display: grid;
                 place-items: center;
                 border-radius: 50%;
-                color: #fff9e9;
-                background: #16634d;
-                box-shadow: 0 8px 20px #155b4730;
+                color: var(--playText);
+                background: var(--play);
+                box-shadow: 0 8px 20px #0003;
                 flex: none;
             }
 
             .bigplay:hover {
-                background: #0d4d3b;
+                background: var(--playHover);
             }
 
             .bigplay svg {
@@ -1071,13 +1116,13 @@
                 width: 16px;
                 height: 16px;
                 border-radius: 50%;
-                background: #fff;
+                background: var(--playText);
                 box-shadow: 0 1px 3px #0002;
                 transition: .15s;
             }
 
             .switch input:checked+span {
-                background: #17654e;
+                background: var(--play);
             }
 
             .switch input:checked+span:after {
@@ -1243,8 +1288,8 @@
                 bottom: 20px;
                 left: 50%;
                 transform: translateX(-50%);
-                background: #103e34;
-                color: #fff9e9;
+                background: var(--hero2);
+                color: var(--heroText);
                 padding: 11px 17px;
                 border-radius: 12px;
                 font-size: 13px;
@@ -1265,7 +1310,7 @@
             }
 
             .dialog::backdrop {
-                background: #061b15a0;
+                background: color-mix(in srgb,var(--hero3) 65%,transparent);
                 backdrop-filter: blur(3px);
             }
 
@@ -1722,15 +1767,15 @@
                 place-items: center;
                 border: 1px solid var(--line);
                 border-radius: 12px;
-                color: #aa4c36;
+                color: var(--error);
                 background: var(--panel);
             }
             .profile-delete:hover { border-color: currentColor; background: var(--goldlight); }
             .profile-delete svg { width: 18px; height: 18px; }
-            html[data-theme=dark] .profile-delete, html[data-theme=dark] #deleteProfileError { color: #efaf97; }
-            #deleteProfileError { color: #aa4c36; }
-            #confirmDeleteProfile { background: #a74332; color: #fff; }
-            #confirmDeleteProfile:hover { background: #893528; }
+            html[data-theme=dark] .profile-delete, html[data-theme=dark] #deleteProfileError { color: var(--error); }
+            #deleteProfileError { color: var(--error); }
+            #confirmDeleteProfile { background: var(--danger); color: var(--dangerText); }
+            #confirmDeleteProfile:hover { background: var(--dangerHover); }
             #deleteProfileName { overflow-wrap: anywhere; }
             #profileForm { border-top: 1px solid var(--line); padding-top: 13px; margin-top: 15px; }
             #profileForm label { display: block; font-weight: 650; font-size: 13px; margin-bottom: 7px; }
@@ -1743,8 +1788,8 @@
                 color: var(--text);
             }
             #profileForm .primary { width: 100%; }
-            #profileError { color: #aa4c36; font-size: 12px; margin: 6px 0 0; }
-            html[data-theme=dark] #profileError { color: #efaf97; }
+            #profileError { color: var(--error); font-size: 12px; margin: 6px 0 0; }
+            html[data-theme=dark] #profileError { color: var(--error); }
             #guestChoice { margin-top: 14px; }
             #profileCancel { width: 100%; margin-top: 10px; }
             @media(max-width:850px) {
@@ -1887,13 +1932,13 @@
                 #player, #library { scroll-margin-top: 8px; }
                 html.mini-enabled { scroll-padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
                 html.mini-enabled body { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
-                .mini-player:not([hidden]) { display: flex; position: fixed; bottom: 0; left: 0; right: 0; align-items: center; gap: 7px; background: var(--panel); color: var(--text); border-top: 1px solid var(--line); box-shadow: 0 -4px 18px #173b2c18; z-index: 8; padding: 8px max(12px, env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left)); }
+                .mini-player:not([hidden]) { display: flex; position: fixed; bottom: 0; left: 0; right: 0; align-items: center; gap: 7px; background: var(--panel); color: var(--text); border-top: 1px solid var(--line); box-shadow: 0 -4px 18px #0002; z-index: 8; padding: 8px max(12px, env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left)); }
                 .mini-player .mini-title { min-width: 0; flex: 1; text-align: left; padding: 3px 0; min-height: 48px; }
                 .mini-title strong, .mini-title small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
                 .mini-title strong { font-size: 14px; }
                 .mini-title small { font-size: 11px; color: var(--muted); }
                 .mini-player .mini-action { width: 48px; height: 48px; flex: 0 0 48px; display: grid; place-items: center; border-radius: 12px; background: var(--soft); color: var(--green); }
-                #miniPlay { background: #16634d; color: #fff9e9; }
+                #miniPlay { background: var(--play); color: var(--playText); }
                 #miniPlay svg { fill: currentColor; }
                 html.mini-enabled .toast { bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
                 html.keyboard-open .mini-player { display: none; }
@@ -2037,7 +2082,48 @@
             #settingsDialog .backup-preview p { margin: 6px 0; color: var(--text); }
             #settingsDialog #backupStatus { margin: 8px 0 0; min-height: 0; }
             #settingsDialog #backupSummary { overflow-wrap: anywhere; }
-        </style>
+        
+            /* Tema secimi ve profil adini duzenleme */
+            .profile-edit { width:44px; flex:0 0 44px; display:grid; place-items:center; border:1px solid var(--line); border-radius:12px; color:var(--green); background:var(--panel); }
+            .profile-edit:hover { border-color:var(--green); background:var(--soft); }
+            .profile-edit svg { width:18px; height:18px; }
+            #renameProfileInput { width:100%; padding:11px 13px; border:1px solid var(--line); border-radius:10px; background:var(--bg); color:var(--text); }
+            #renameProfileError { color:var(--error); }
+            #renameProfileForm label { display:block; font-weight:650; margin:12px 0 7px; }
+            #themeDialog { width:min(680px,calc(100% - 24px)); max-width:680px; }
+            .theme-modes { display:flex; gap:8px; margin:12px 0 16px; }
+            .theme-modes button { flex:1; min-height:44px; display:flex; align-items:center; justify-content:center; gap:7px; border:1px solid var(--line); border-radius:11px; color:var(--muted); }
+            .theme-modes button[aria-pressed=true] { border-color:var(--green); background:var(--soft); color:var(--green); font-weight:700; }
+            .theme-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+            .theme-choice { display:flex; flex-direction:column; align-items:stretch; gap:8px; padding:10px; text-align:left; border:1px solid var(--line); border-radius:13px; background:var(--bg); min-width:0; }
+            .theme-choice[aria-pressed=true] { border-color:var(--green); box-shadow:inset 0 0 0 1px var(--green); }
+            .theme-choice-title { display:flex; gap:4px; align-items:center; justify-content:space-between; font-size:13px; font-weight:700; }
+            .theme-choice-title svg { width:16px; height:16px; color:var(--green); visibility:hidden; }
+            .theme-choice[aria-pressed=true] .theme-choice-title svg { visibility:visible; }
+            .theme-choice small { color:var(--muted); font-size:11px; line-height:1.35; }
+            .theme-preview { display:grid; grid-template-columns:1fr 1fr; gap:4px; }
+            .theme-sample { display:flex; align-items:center; gap:3px; height:32px; padding:5px; border:1px solid var(--line); border-radius:7px; overflow:hidden; }
+            .theme-sample i { display:block; flex:1; height:100%; border-radius:3px; border:1px solid #8883; }
+            #customThemeButton { margin-top:14px; }
+            #customBase { max-width:none; width:100%; min-height:44px; flex:1 1 100%; }
+            .icon-btn:hover, .secondary:hover, .theme-choice:hover { color:var(--green2); }
+            .custom-mode-controls { margin:8px 0; }
+            #customEditor { margin-top:13px; border-top:1px solid var(--line); padding-top:10px; }
+            .custom-colors { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }
+            .color-field { display:flex; align-items:center; gap:7px; min-width:0; padding:7px; border:1px solid var(--line); border-radius:9px; background:var(--bg); }
+            .color-field input[type=color] { width:39px; min-width:39px; height:36px; min-height:36px; padding:2px; border:1px solid var(--line); background:var(--panel); border-radius:7px; cursor:pointer; }
+            .color-field span { min-width:0; font-size:11px; font-weight:600; line-height:1.3; }
+            .color-field small { display:block; color:var(--muted); font-size:10px; font-weight:400; font-variant-numeric:tabular-nums; }
+            .custom-tools { display:flex; gap:8px; flex-wrap:wrap; margin:10px 0; }
+            .custom-tools .secondary { flex:1 1 150px; }
+            #themeDialog .reset-actions { position:sticky; bottom:-16px; background:var(--panel); padding:8px 0; border-top:1px solid var(--line); z-index:1; }
+            #settingsDialog .reset-section { border-top:1px solid var(--line); margin-top:16px; padding-top:12px; }
+            #resetSettings { color:var(--error); }
+            #confirmReset { background:var(--danger); color:var(--dangerText); }
+            #confirmReset:hover { background:var(--dangerHover); }
+            @media(max-width:680px),(max-width:950px) and (pointer:coarse) { .profile-edit { width:48px; flex-basis:48px; } .theme-choice { padding:8px; } #themeDialog .reset-actions { bottom:-16px; } }
+            @media(max-width:360px) { .custom-colors { grid-template-columns:1fr; } .theme-choice-title { font-size:12px; } .theme-choice small { font-size:10px; } .profile-choice small { display:none; } }
+</style>
     </head>
     <body>
         <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
@@ -2081,6 +2167,7 @@
                 <circle cx="12" cy="12" r="4.2"/>
                 <path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/>
             </symbol>
+            <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1.5a2 2 0 0 0 1.4-3.4 1.5 1.5 0 0 1 1-2.6H18a3 3 0 0 0 3-3c0-5-4-9-9-9Z"/><circle cx="7.5" cy="10" r=".8"/><circle cx="11" cy="7" r=".8"/><circle cx="15" cy="7.5" r=".8"/><circle cx="6.8" cy="14" r=".8"/></symbol>
             <symbol id="i-reset" viewBox="0 0 24 24">
                 <path d="M3 11a9 9 0 1 1 2.6 7.1M3 4v7h7"/>
             </symbol>
@@ -2150,7 +2237,7 @@
                 <div class="header-actions">
                     <span class="header-note"><svg class="icon" style="width:17px;height:17px"><use href="#i-headphones"/></svg> Dinleme kütüphanesi</span>
                     <button class="icon-btn" id="theme" title="Gece modu" aria-label="Gece modu"><svg class="icon"><use href="#i-moon"/></svg></button>
-                    <button class="icon-btn" id="resetSettings" title="Ayarları sıfırla" aria-label="Ayarları sıfırla"><svg class="icon"><use href="#i-reset"/></svg></button>
+                    <button class="icon-btn" id="themesButton" title="Renk temaları" aria-label="Renk temaları" aria-haspopup="dialog" aria-controls="themeDialog"><svg class="icon"><use href="#i-palette"/></svg></button>
                     <button class="icon-btn profile-button" id="profileButton" title="Kullanıcı seç" aria-label="Kullanıcı seç"><svg class="icon"><use href="#i-user"/></svg><span id="profileName">Kullanıcı seç</span></button>
                     <button class="icon-btn" id="settingsButton" title="Ayarlar" aria-label="Ayarlar" aria-haspopup="dialog" aria-controls="settingsDialog"><svg class="icon"><use href="#i-settings"/></svg></button>
                     <button class="icon-btn info-button" id="info" title="Kaynak ve kullanım bilgisi" aria-label="Kaynak ve kullanım bilgisi"><svg class="icon"><use href="#i-info"/></svg></button>
@@ -2172,29 +2259,29 @@
                     <svg viewBox="0 0 460 300" xmlns="http://www.w3.org/2000/svg">
                         <defs>
                             <linearGradient id="arch" x1="0" y1="0" x2="0" y2="1">
-                                <stop stop-color="#e6c88d"/>
-                                <stop offset="1" stop-color="#b58d4c" stop-opacity=".15"/>
+                                <stop stop-color="var(--heroAccent)"/>
+                                <stop offset="1" stop-color="var(--heroAccent)" stop-opacity=".15"/>
                             </linearGradient>
                             <linearGradient id="pageL" x1="0" y1="0" x2="1" y2=".2">
-                                <stop stop-color="#f5e4b9"/>
-                                <stop offset=".85" stop-color="#fff4d4"/>
-                                <stop offset="1" stop-color="#c9a96f"/>
+                                <stop stop-color="var(--paper)"/>
+                                <stop offset=".85" stop-color="var(--paper)"/>
+                                <stop offset="1" stop-color="var(--paperEdge)"/>
                             </linearGradient>
                             <linearGradient id="pageR" x1="0" y1=".1" x2="1" y2="0">
-                                <stop stop-color="#c8a56c"/>
-                                <stop offset=".17" stop-color="#fff4d4"/>
-                                <stop offset="1" stop-color="#f0deb0"/>
+                                <stop stop-color="var(--paperEdge)"/>
+                                <stop offset=".17" stop-color="var(--paper)"/>
+                                <stop offset="1" stop-color="var(--paper)"/>
                             </linearGradient>
                             <linearGradient id="wood" x1="0" y1="0" x2=".7" y2="1">
-                                <stop stop-color="#ba9a5e"/>
-                                <stop offset="1" stop-color="#75532c"/>
+                                <stop stop-color="var(--wood)"/>
+                                <stop offset="1" stop-color="var(--woodDark)"/>
                             </linearGradient>
                             <radialGradient id="glow">
-                                <stop stop-color="#eacc86" stop-opacity=".3"/>
-                                <stop offset="1" stop-color="#eacc86" stop-opacity="0"/>
+                                <stop stop-color="var(--heroAccent)" stop-opacity=".3"/>
+                                <stop offset="1" stop-color="var(--heroAccent)" stop-opacity="0"/>
                             </radialGradient>
                             <pattern id="ornament" width="23" height="23" patternUnits="userSpaceOnUse">
-                                <path d="M11.5 0 23 11.5 11.5 23 0 11.5Z M0 0 23 23M23 0 0 23" fill="none" stroke="#d8b978" stroke-width=".6" opacity=".38"/>
+                                <path d="M11.5 0 23 11.5 11.5 23 0 11.5Z M0 0 23 23M23 0 0 23" fill="none" stroke="var(--heroAccent)" stroke-width=".6" opacity=".38"/>
                             </pattern>
                         </defs>
                         <ellipse cx="230" cy="152" rx="190" ry="142" fill="url(#glow)"/>
@@ -2203,44 +2290,44 @@
                             <path d="M86 270V126Q86 92 120 74Q180 54 230 17Q280 54 340 74Q374 92 374 126V270" stroke-width=".8"/>
                             <path d="M100 270V132Q100 101 132 87Q182 68 230 33Q278 68 328 87Q360 101 360 132V270" stroke-width=".6" stroke-dasharray="2 4"/>
                         </g>
-                        <g fill="#e6cc92" opacity=".85">
+                        <g fill="var(--heroAccent)" opacity=".85">
                             <path d="m230 39 3 9 9 3-9 3-3 9-3-9-9-3 9-3Z"/>
                             <path d="m123 95 2.5 6.5 6.5 2.5-6.5 2.5-2.5 6.5-2.5-6.5-6.5-2.5 6.5-2.5ZM337 95l2.5 6.5 6.5 2.5-6.5 2.5-2.5 6.5-2.5-6.5-6.5-2.5 6.5-2.5Z"/>
                             <circle cx="158" cy="74" r="1.4"/>
                             <circle cx="302" cy="74" r="1.4"/>
                         </g>
-                        <g opacity=".72" fill="none" stroke="#d7b77a">
+                        <g opacity=".72" fill="none" stroke="var(--heroAccent)">
                             <path d="M112 73v62m236-62v62"/>
-                            <path d="M105 135h14l4 10-4 21h-14l-4-21ZM341 135h14l4 10-4 21h-14l-4-21Z" fill="#c9a76b" fill-opacity=".12"/>
+                            <path d="M105 135h14l4 10-4 21h-14l-4-21ZM341 135h14l4 10-4 21h-14l-4-21Z" fill="var(--heroAccent)" fill-opacity=".12"/>
                             <path d="M105 145h14m-7-10v31m229-21h14m-7-10v31"/>
                             <path d="M99 170h26m210 0h26" opacity=".7"/>
                         </g>
-                        <ellipse cx="230" cy="266" rx="143" ry="16" fill="#051c15" opacity=".42"/>
+                        <ellipse cx="230" cy="266" rx="143" ry="16" fill="var(--hero3)" opacity=".42"/>
                         <!-- carved wooden rehal -->
-                        <path d="M122 228l42-16 169 51-39 15Z" fill="url(#wood)" stroke="#e0c185" stroke-width="1.1"/>
-                        <path d="m122 228 172 50v8l-172-50Z" fill="#684725"/>
-                        <path d="M338 228l-42-16-169 51 39 15Z" fill="url(#wood)" stroke="#e0c185" stroke-width="1.1"/>
-                        <path d="m338 228-172 50v8l172-50Z" fill="#76532c"/>
-                        <path d="M140 229l24-9 150 44-19 8M320 229l-24-9-150 44 19 8" stroke="#f0d59b" fill="none" opacity=".6"/>
+                        <path d="M122 228l42-16 169 51-39 15Z" fill="url(#wood)" stroke="var(--heroAccent)" stroke-width="1.1"/>
+                        <path d="m122 228 172 50v8l-172-50Z" fill="var(--woodDark)"/>
+                        <path d="M338 228l-42-16-169 51 39 15Z" fill="url(#wood)" stroke="var(--heroAccent)" stroke-width="1.1"/>
+                        <path d="m338 228-172 50v8l172-50Z" fill="var(--woodDark)"/>
+                        <path d="M140 229l24-9 150 44-19 8M320 229l-24-9-150 44 19 8" stroke="var(--heroAccent)" fill="none" opacity=".6"/>
                         <!-- open Quran, gilded cover and page borders -->
-                        <path d="M96 131Q166 109 230 153Q294 109 364 131L388 214Q308 209 230 253Q152 209 72 214Z" fill="#102f27" stroke="#d1ad63" stroke-width="2.6"/>
-                        <path d="M100 125Q169 107 230 149Q291 107 360 125L380 208Q308 203 230 246Q152 203 80 208Z" fill="#d7bf88" stroke="#f0dbad" stroke-width="1.3"/>
-                        <path d="M101 120Q173 101 230 146V241Q153 198 83 204Z" fill="url(#pageL)" stroke="#a98b53" stroke-width="1"/>
-                        <path d="M359 120Q287 101 230 146V241Q307 198 377 204Z" fill="url(#pageR)" stroke="#a98b53" stroke-width="1"/>
-                        <path d="M112 132Q170 118 219 152V222Q157 190 97 194Z" fill="none" stroke="#a58448" stroke-width="1.6"/>
-                        <path d="M348 132Q290 118 241 152V222Q303 190 363 194Z" fill="none" stroke="#a58448" stroke-width="1.6"/>
-                        <path d="M118 138Q168 127 213 156V212Q157 184 104 187Z M342 138Q292 127 247 156V212Q303 184 356 187Z" fill="none" stroke="#bba065" stroke-width=".6"/>
-                        <g fill="#a78649" opacity=".82">
+                        <path d="M96 131Q166 109 230 153Q294 109 364 131L388 214Q308 209 230 253Q152 209 72 214Z" fill="var(--hero3)" stroke="var(--heroAccent)" stroke-width="2.6"/>
+                        <path d="M100 125Q169 107 230 149Q291 107 360 125L380 208Q308 203 230 246Q152 203 80 208Z" fill="var(--paperEdge)" stroke="var(--paper)" stroke-width="1.3"/>
+                        <path d="M101 120Q173 101 230 146V241Q153 198 83 204Z" fill="url(#pageL)" stroke="var(--paperEdge)" stroke-width="1"/>
+                        <path d="M359 120Q287 101 230 146V241Q307 198 377 204Z" fill="url(#pageR)" stroke="var(--paperEdge)" stroke-width="1"/>
+                        <path d="M112 132Q170 118 219 152V222Q157 190 97 194Z" fill="none" stroke="var(--paperEdge)" stroke-width="1.6"/>
+                        <path d="M348 132Q290 118 241 152V222Q303 190 363 194Z" fill="none" stroke="var(--paperEdge)" stroke-width="1.6"/>
+                        <path d="M118 138Q168 127 213 156V212Q157 184 104 187Z M342 138Q292 127 247 156V212Q303 184 356 187Z" fill="none" stroke="var(--paperEdge)" stroke-width=".6"/>
+                        <g fill="var(--paperEdge)" opacity=".82">
                             <path d="m166 141 9 9-5 11-10-3-6-11Zm128 0-9 9 5 11 10-3 6-11Z"/>
-                            <circle cx="166" cy="151" r="3" fill="#f8e8bd"/>
-                            <circle cx="294" cy="151" r="3" fill="#f8e8bd"/>
+                            <circle cx="166" cy="151" r="3" fill="var(--paper)"/>
+                            <circle cx="294" cy="151" r="3" fill="var(--paper)"/>
                         </g>
-                        <g fill="none" stroke="#a88c56" opacity=".65" stroke-width="1.2">
+                        <g fill="none" stroke="var(--paperEdge)" opacity=".65" stroke-width="1.2">
                             <path d="M117 161Q167 157 207 181M114 169Q165 165 207 190M111 177Q161 174 207 198M343 161Q293 157 253 181M346 169Q295 165 253 190M349 177Q299 174 253 198"/>
                         </g>
-                        <path d="M230 147v94" stroke="#9e7b44" stroke-width="1.8"/>
-                        <path d="M227 242q3 3 6 0l-2 28-4 5Z" fill="#a33e34"/>
-                        <g fill="none" stroke="#d7b77a" opacity=".35">
+                        <path d="M230 147v94" stroke="var(--paperEdge)" stroke-width="1.8"/>
+                        <path d="M227 242q3 3 6 0l-2 28-4 5Z" fill="var(--danger)"/>
+                        <g fill="none" stroke="var(--heroAccent)" opacity=".35">
                             <path d="M57 284h346M85 290h290"/>
                             <path d="M24 270l14-14 14 14-14 14ZM408 270l14-14 14 14-14 14Z"/>
                         </g>
@@ -2418,7 +2505,7 @@
             <p><strong>Meal:</strong> Prof. Dr. Hamdi Döndüren<br><strong>Seslendiren:</strong> Ahmet Deniz<br><strong>Eser:</strong> Evrensel Çağrı Kur’an-ı Kerim, Meali ve Fıkhi Tefsiri.</p>
             <p>Bu sayfa, gönderilen Vakit HTML dosyasındaki Türkçe MP3 kaynağını kullanır. Arapça ses kaydı veya yapay seslendirme içermez. MP3 dosyaları HTML içine gömülmemiştir; çevrimiçi dinlemek için internet gerekir.</p>
             <p>Ses bağlantıları <a href="https://aliaksoy.wordpress.com/kuran-meali-dinle/" target="_blank" rel="noopener noreferrer">yayınlanan sure kataloğuna</a> ve <a href="https://archive.org/details/Prof.Dr.Hamdi_DoNDuREN-Turkce_Meal" target="_blank" rel="noopener noreferrer">Internet Archive arşivine</a> dayanır. Yûsuf ve İsrâ için katalogdaki bağlantılar RAR dosyasıdır; sayfa önce arşivdeki MP3 kaydını bulmayı dener. Bu ortamda MP3 akışları canlı doğrulanamamıştır. Kaynak kullanılamazsa seçili surenin kendi MP3 dosyanızı açabilir veya alternatif dinleme sayfasına gidebilirsiniz.</p>
-            <p>Her kullanıcının favorileri, dinleme konumu, tamamlanan sureleri, tamamlanma tarihleri, yer imleri ve dinleme ayarları ayrı ayrı bu tarayıcıda saklanır. Misafir kayıtları yalnızca açık sayfa boyunca geçerlidir. Kullanıcılar şifresiz yerel profillerdir; başka cihazlarla otomatik eşitlenmez. Ayarlar bölümündeki Yedekle ve Yedeği geri yükle düğmeleriyle tüm kullanıcıların kayıtlarını ve ayarlarını başka bir cihaza taşıyabilirsiniz. Misafir verileri yedeğe alınabilir ancak geri yüklendiğinde yine yalnızca açık sayfa boyunca geçerlidir. Dosya taşınırsa veya tarayıcı verileri silinirse yedeklenmemiş kayıtlar görünmeyebilir. Yerel MP3 dosyaları saklanmaz; tekrar seçmeniz gerekir.</p>
+            <p>Her kullanıcının favorileri, dinleme konumu, tamamlanan sureleri, tamamlanma tarihleri, yer imleri ve dinleme ayarları ayrı ayrı bu tarayıcıda saklanır. Misafir kayıtları yalnızca açık sayfa boyunca geçerlidir. Kullanıcılar şifresiz yerel profillerdir; başka cihazlarla otomatik eşitlenmez. Ayarlar bölümündeki Yedekle ve Yedeği geri yükle düğmeleriyle tüm kullanıcıların kayıtlarını ve ayarlarını başka bir cihaza taşıyabilirsiniz. Misafir verileri yedeğe alınabilir ancak geri yüklendiğinde yine yalnızca açık sayfa boyunca geçerlidir. Dosya taşınırsa veya tarayıcı verileri silinirse yedeklenmemiş kayıtlar görünmeyebilir. Renk teması ve gece/gündüz için özel renkler de profil bazında saklanır ve yedeğe dahil edilir. Yerel MP3 dosyaları saklanmaz; tekrar seçmeniz gerekir.</p>
             <p>Android’de güncel Chrome veya Samsung Internet tarayıcısında açmanız önerilir. Ekran kilidi ve arka plan dinleme, tarayıcının ve cihazın pil/arka plan kısıtlamalarına bağlıdır. Kalıcı kayıt için aynı tarayıcıda aynı adresi kullanın; dosya önizleme uygulamalarında kayıt veya ses oynatma çalışmayabilir.</p>
             <form method="dialog">
                 <button class="primary">Kapat</button>
@@ -2454,9 +2541,34 @@
                 </div>
                 <p class="status" id="backupStatus" role="status" aria-live="polite" hidden></p>
             </section>
+            <section class="reset-section" aria-labelledby="resetSectionTitle">
+                <p id="resetSectionTitle"><strong>Sıfırlama</strong></p>
+                <button class="profile-choice" id="resetSettings" type="button"><svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg><span>Ayarları ve kayıtları sıfırla<small>Yalnızca seçili kullanıcı · onay gerektirir</small></span></button>
+            </section>
             <form method="dialog" class="reset-actions">
                 <button class="primary">Kapat</button>
             </form>
+        </dialog>
+        <dialog class="dialog" id="themeDialog" aria-labelledby="themeTitle">
+            <h2 id="themeTitle">Renk temaları</h2>
+            <p>Size en huzurlu gelen renkleri seçin. Her temanın gündüz ve gece görünümü vardır. Seçiminiz kullanıcı profilinize kaydedilir.</p>
+            <div class="theme-modes" role="group" aria-label="Görünüm modu">
+                <button type="button" data-mode="light" aria-pressed="true"><svg class="icon"><use href="#i-sun"/></svg>Gündüz</button>
+                <button type="button" data-mode="dark" aria-pressed="false"><svg class="icon"><use href="#i-moon"/></svg>Gece</button>
+            </div>
+            <div class="theme-grid" id="themeGrid" role="group" aria-label="Hazır temalar"></div>
+            <button class="profile-choice" id="customThemeButton" type="button" aria-pressed="false"><svg class="icon"><use href="#i-palette"/></svg><span>Kendi temam<small>Gündüz ve gece renklerini ayrı ayrı belirleyin</small></span><svg class="icon" id="customCheck"><use href="#i-check"/></svg></button>
+            <section id="customEditor" hidden aria-labelledby="customTitle">
+                <p id="customTitle"><strong>Özel renkler</strong></p>
+                <div class="theme-modes custom-mode-controls" role="group" aria-label="Düzenlenecek renk modu">
+                    <button type="button" data-mode="light" aria-pressed="true"><svg class="icon"><use href="#i-sun"/></svg>Gündüz renkleri</button>
+                    <button type="button" data-mode="dark" aria-pressed="false"><svg class="icon"><use href="#i-moon"/></svg>Gece renkleri</button>
+                </div><p id="customModeNote"></p>
+                <div class="custom-tools"><select id="customBase" class="setting-select" aria-label="Özel renkler için başlangıç teması"></select><button type="button" class="secondary" id="customFromPreset">Bu modu seçilen temadan al</button><button type="button" class="secondary" id="customResetMode">Bu modu varsayılana döndür</button></div>
+                <p>Renk kutusuna dokunarak dilediğiniz rengi seçebilirsiniz. Değişiklikler anında uygulanır. Okunabilirlik için yazı ve zemin arasında yeterli kontrast bırakın.</p>
+                <div id="customColors" class="custom-colors"></div>
+            </section>
+            <form method="dialog" class="reset-actions"><button class="primary">Kapat</button></form>
         </dialog>
         <dialog class="dialog" id="resetDialog" aria-labelledby="resetTitle">
             <h2 id="resetTitle">Ayarları sıfırla</h2>
@@ -2494,6 +2606,16 @@
             <button class="profile-choice" id="guestChoice" type="button"><svg class="icon"><use href="#i-user"/></svg><span>Misafir olarak devam et</span></button>
             <p>Misafir dinleme kayıtları sayfa kapatıldığında veya yenilendiğinde kaybolur.</p>
             <button class="secondary" id="profileCancel" type="button" hidden>Vazgeç</button>
+        </dialog>
+        <dialog class="dialog" id="renameProfileDialog" aria-labelledby="renameProfileTitle">
+            <h2 id="renameProfileTitle">Kullanıcı adını düzenle</h2>
+            <p>Yalnızca kullanıcı adı değişir. Dinleme ilerlemesi, tamamlanma tarihleri, favoriler, yer imleri ve ayarlar aynen korunur.</p>
+            <form id="renameProfileForm">
+                <label for="renameProfileInput">Yeni kullanıcı adı</label>
+                <input type="text" id="renameProfileInput" maxlength="40" enterkeyhint="done" autocomplete="off" required>
+                <p id="renameProfileError" role="alert" hidden></p>
+                <div class="reset-actions"><button class="secondary" type="button" id="cancelRenameProfile">Vazgeç</button><button class="primary" type="submit">Adı kaydet</button></div>
+            </form>
         </dialog>
         <dialog class="dialog" id="deleteProfileDialog" aria-labelledby="deleteProfileTitle" aria-describedby="deleteProfileWarning">
             <h2 id="deleteProfileTitle">Kullanıcıyı sil</h2>
@@ -2775,6 +2897,29 @@
             const rememberedIndex = profiles.findIndex(p => p.name === rememberedProfile);
             let activeProfile = rememberedIndex < 0 ? null : rememberedIndex; // null: secim bekleniyor; -1: misafir; digerleri: profil indeksi.
             let guestData = {};
+            // Palet ve gece/gunduz ayari birbirinden bagimsiz, profil bazinda saklanir.
+            const themeFields = [["bg", "Sayfa arka planı"], ["panel", "Kart ve pencere zemini"], ["text", "Ana yazı"], ["muted", "İkincil yazı"], ["line", "Kenarlık ve çizgiler"], ["green", "Ana vurgu / ilerleme"], ["green2", "İkincil vurgu"], ["soft", "Seçili öğe zemini"], ["gold", "İkinci vurgu / favoriler"], ["goldlight", "İkinci vurgu zemini"], ["hero1", "Kapak açık geçişi"], ["hero2", "Kapak orta geçişi"], ["hero3", "Kapak koyu geçişi"], ["heroText", "Kapak ana yazısı"], ["heroMuted", "Kapak açıklaması"], ["heroAccent", "Kapak süsleme ve başlık"], ["button", "Ana düğme zemini"], ["buttonHover", "Ana düğme üzerine gelince"], ["buttonText", "Ana düğme yazısı"], ["play", "Oynatma düğmesi"], ["playHover", "Oynatma düğmesi üzerine gelince"], ["playText", "Oynatma simgesi"], ["success", "Oynatılıyor göstergesi"], ["error", "Uyarı ve hata yazısı"], ["danger", "Silme düğmesi"], ["dangerHover", "Silme düğmesi üzerine gelince"], ["dangerText", "Silme düğmesi yazısı"], ["paper", "Kitap sayfası"], ["paperEdge", "Kitap sayfası kenarı"], ["wood", "Rahle açık rengi"], ["woodDark", "Rahle koyu rengi"]];
+            const themePresets = {"emerald":{"name":"Zümrüt Huzuru","description":"Yeşil ve altın · klasik","light":{"bg":"#f5f4ee","panel":"#fffefa","text":"#15392f","muted":"#5c6b63","line":"#e3e5db","green":"#14634e","green2":"#0d4538","soft":"#e7f0e8","gold":"#ad8547","goldlight":"#f3e9d5","hero1":"#275f49","hero2":"#164b3c","hero3":"#0d332a","heroText":"#fff9e9","heroMuted":"#d1e0d5","heroAccent":"#e6cb92","button":"#ead3a3","buttonHover":"#f4e2b7","buttonText":"#183e32","play":"#16634d","playHover":"#0d4d3b","playText":"#fff9e9","success":"#42b97f","error":"#aa4c36","danger":"#a74332","dangerHover":"#893528","dangerText":"#ffffff","paper":"#f5e4b9","paperEdge":"#c9a96f","wood":"#ba9a5e","woodDark":"#75532c"},"dark":{"bg":"#101e1b","panel":"#182b26","text":"#edf3e9","muted":"#a8bcb1","line":"#30473e","green":"#a4d6b8","green2":"#85c8a4","soft":"#243f33","gold":"#d6b57a","goldlight":"#403827","hero1":"#244b3d","hero2":"#15372c","hero3":"#0b241d","heroText":"#f5efdc","heroMuted":"#bfd2c4","heroAccent":"#d7bd83","button":"#d6bd8b","buttonHover":"#e5cea1","buttonText":"#183e32","play":"#276b51","playHover":"#1c523f","playText":"#fff9e9","success":"#72c49c","error":"#efaf97","danger":"#a74332","dangerHover":"#893528","dangerText":"#ffffff","paper":"#e6d4ae","paperEdge":"#b99b66","wood":"#a78b57","woodDark":"#6e4f31"}},"ocean":{"name":"Okyanus Esintisi","description":"Deniz mavisi ve kum","light":{"bg":"#eef3f5","panel":"#f8fcfd","text":"#213b4a","muted":"#536d79","line":"#d5e2e7","green":"#28667b","green2":"#1e4f63","soft":"#e2eef2","gold":"#9b713f","goldlight":"#f2e9da","hero1":"#2f6072","hero2":"#25586f","hero3":"#16394c","heroText":"#f3f9fc","heroMuted":"#d4e6ee","heroAccent":"#ebd0a0","button":"#e8d1a7","buttonHover":"#f1e1bf","buttonText":"#203e50","play":"#27677d","playHover":"#1e4c62","playText":"#f4fafc","success":"#42b97f","error":"#aa4c36","danger":"#a74332","dangerHover":"#893528","dangerText":"#ffffff","paper":"#f5e4b9","paperEdge":"#c9a96f","wood":"#ba9a5e","woodDark":"#75532c"},"dark":{"bg":"#101c25","panel":"#192b36","text":"#e6f1f6","muted":"#a7c0cb","line":"#314955","green":"#91cadc","green2":"#72b3c9","soft":"#233e4b","gold":"#d6b883","goldlight":"#40382b","hero1":"#2b5265","hero2":"#1d394a","hero3":"#102733","heroText":"#f0f7fa","heroMuted":"#bcd2dc","heroAccent":"#d6bd8f","button":"#d3bc95","buttonHover":"#e2cda9","buttonText":"#203b4c","play":"#306b81","playHover":"#27596d","playText":"#f4fafc","success":"#72c49c","error":"#efaf97","danger":"#a74332","dangerHover":"#893528","dangerText":"#ffffff","paper":"#e6d4ae","paperEdge":"#b99b66","wood":"#a78b57","woodDark":"#6e4f31"}},"olive":{"name":"Zeytin Bahçesi","description":"Zeytin yeşili ve keten","light":{"bg":"#f2f3ea","panel":"#fbfaf3","text":"#323d29","muted":"#606c55","line":"#dce0d2","green":"#526b35","green2":"#3c5227","soft":"#e7ebd9","gold":"#98713e","goldlight":"#f1e7d5","hero1":"#4d5d39","hero2":"#485d35","hero3":"#2e4325","heroText":"#f7f5e6","heroMuted":"#e0e7d4","heroAccent":"#e7cf98","button":"#e7d4a3","buttonHover":"#f1e3be","buttonText":"#354429","play":"#536d36","playHover":"#40572b","playText":"#f9f8ec","success":"#42b97f","error":"#aa4c36","danger":"#a74332","dangerHover":"#893528","dangerText":"#ffffff","paper":"#f5e4b9","paperEdge":"#c9a96f","wood":"#ba9a5e","woodDark":"#75532c"},"dark":{"bg":"#1a2117","panel":"#252e20","text":"#e9eddc","muted":"#b4c0a8","line":"#3c4833","green":"#b5cd8b","green2":"#9bb776","soft":"#34412a","gold":"#d6b87c","goldlight":"#413a2a","hero1":"#415231","hero2":"#33452a","hero3":"#222e1c","heroText":"#f1efdb","heroMuted":"#ced9bf","heroAccent":"#d7bf8c","button":"#d9c393","buttonHover":"#e5d0a5","buttonText":"#303d24","play":"#536d36","playHover":"#40572b","playText":"#f9f8ec","success":"#72c49c","error":"#efaf97","danger":"#a74332","dangerHover":"#893528","dangerText":"#ffffff","paper":"#e6d4ae","paperEdge":"#b99b66","wood":"#a78b57","woodDark":"#6e4f31"}},"sand":{"name":"Kum & Kehribar","description":"Sıcak bej ve toprak","light":{"bg":"#f5efe4","panel":"#fffaf1","text":"#46392e","muted":"#736356","line":"#e8ddcb","green":"#805733","green2":"#684328","soft":"#f0e3d1","gold":"#a06c35","goldlight":"#f5e4cc","hero1":"#73583c","hero2":"#715135","hero3":"#4c3425","heroText":"#fff6e7","heroMuted":"#eedecb","heroAccent":"#f0d4a0","button":"#e9ce9e","buttonHover":"#f4e0bb","buttonText":"#49382b","play":"#865d37","playHover":"#674528","playText":"#fff8ed","success":"#42b97f","error":"#aa4c36","danger":"#a74332","dangerHover":"#893528","dangerText":"#ffffff","paper":"#f5e4b9","paperEdge":"#c9a96f","wood":"#ba9a5e","woodDark":"#75532c"},"dark":{"bg":"#241c17","panel":"#332920","text":"#f3e8d9","muted":"#c7b4a1","line":"#514134","green":"#e3bd91","green2":"#cfa67a","soft":"#463728","gold":"#e2b777","goldlight":"#4d3925","hero1":"#674a34","hero2":"#4a3527","hero3":"#302319","heroText":"#f6ead8","heroMuted":"#d9c4ac","heroAccent":"#e3bf88","button":"#ddbe8f","buttonHover":"#ebd0a6","buttonText":"#493323","play":"#895f3c","playHover":"#6f4c31","playText":"#fff8ed","success":"#72c49c","error":"#efaf97","danger":"#a74332","dangerHover":"#893528","dangerText":"#ffffff","paper":"#e6d4ae","paperEdge":"#b99b66","wood":"#a78b57","woodDark":"#6e4f31"}},"lavender":{"name":"Lavanta Sükûneti","description":"Lavanta ve yumuşak mor","light":{"bg":"#f2eff6","panel":"#fbf9fd","text":"#3f344e","muted":"#70637c","line":"#e5ddec","green":"#6b5686","green2":"#54416d","soft":"#ece5f4","gold":"#9a7058","goldlight":"#f2e6df","hero1":"#5b4d6e","hero2":"#5e4b78","hero3":"#423353","heroText":"#faf4ff","heroMuted":"#e9dff2","heroAccent":"#e7c6ad","button":"#e7cdbd","buttonHover":"#f3e1d5","buttonText":"#42334f","play":"#6d568b","playHover":"#55416d","playText":"#fdf8ff","success":"#42b97f","error":"#aa4c36","danger":"#a74332","dangerHover":"#893528","dangerText":"#ffffff","paper":"#f5e4b9","paperEdge":"#c9a96f","wood":"#ba9a5e","woodDark":"#75532c"},"dark":{"bg":"#201a2b","panel":"#2d2539","text":"#ede7f6","muted":"#bfb0ce","line":"#483c57","green":"#c3addf","green2":"#ab94cb","soft":"#3b304b","gold":"#deb8a1","goldlight":"#49382f","hero1":"#534268","hero2":"#392e50","hero3":"#272037","heroText":"#f3eafa","heroMuted":"#d6c8e5","heroAccent":"#e1baa4","button":"#dcc0af","buttonHover":"#ead3c5","buttonText":"#41324c","play":"#725b91","playHover":"#5c4877","playText":"#fdf8ff","success":"#72c49c","error":"#efaf97","danger":"#a74332","dangerHover":"#893528","dangerText":"#ffffff","paper":"#e6d4ae","paperEdge":"#b99b66","wood":"#a78b57","woodDark":"#6e4f31"}},"rose":{"name":"Gül Kurusu","description":"Pudra ve koyu gül","light":{"bg":"#f6f0ef","panel":"#fdf9f7","text":"#4c343b","muted":"#755e63","line":"#e9dcdd","green":"#895366","green2":"#6c3c4e","soft":"#f2e3e7","gold":"#9d7148","goldlight":"#f3e7d9","hero1":"#734c58","hero2":"#784857","hero3":"#512e3c","heroText":"#fff3f2","heroMuted":"#f0dce1","heroAccent":"#f0cbb0","button":"#ebcbb8","buttonHover":"#f6dfd0","buttonText":"#4c303a","play":"#8b5366","playHover":"#703e50","playText":"#fff8f7","success":"#42b97f","error":"#aa4c36","danger":"#a74332","dangerHover":"#893528","dangerText":"#ffffff","paper":"#f5e4b9","paperEdge":"#c9a96f","wood":"#ba9a5e","woodDark":"#75532c"},"dark":{"bg":"#271c22","panel":"#38272f","text":"#f5e7eb","muted":"#cdb1bb","line":"#56404a","green":"#e0a8ba","green2":"#c88b9f","soft":"#48313c","gold":"#e2b78b","goldlight":"#4d392b","hero1":"#684350","hero2":"#4d303e","hero3":"#331f29","heroText":"#f8e8ec","heroMuted":"#e0c3cc","heroAccent":"#e5bda2","button":"#e4c1ae","buttonHover":"#f0d4c5","buttonText":"#4b303a","play":"#8b5366","playHover":"#703e50","playText":"#fff8f7","success":"#72c49c","error":"#efaf97","danger":"#a74332","dangerHover":"#893528","dangerText":"#ffffff","paper":"#e6d4ae","paperEdge":"#b99b66","wood":"#a78b57","woodDark":"#6e4f31"}},"slate":{"name":"Gümüş Ufuk","description":"Duman grisi ve çelik mavisi","light":{"bg":"#eff1f3","panel":"#fafbfc","text":"#313b45","muted":"#5b6671","line":"#dce1e6","green":"#53697a","green2":"#405464","soft":"#e4e9ed","gold":"#96734c","goldlight":"#f0e7dc","hero1":"#4c5b65","hero2":"#485c6b","hero3":"#2d3c49","heroText":"#f3f6fa","heroMuted":"#dce4eb","heroAccent":"#e6cda9","button":"#e3d0b4","buttonHover":"#f0e2ce","buttonText":"#303e49","play":"#536b7e","playHover":"#405363","playText":"#f7fafd","success":"#42b97f","error":"#aa4c36","danger":"#a74332","dangerHover":"#893528","dangerText":"#ffffff","paper":"#f5e4b9","paperEdge":"#c9a96f","wood":"#ba9a5e","woodDark":"#75532c"},"dark":{"bg":"#171e25","panel":"#232d36","text":"#e9eef3","muted":"#b0bfca","line":"#394854","green":"#adc4d7","green2":"#92aabd","soft":"#31404b","gold":"#d6b58b","goldlight":"#41382e","hero1":"#3f4e5c","hero2":"#334350","hero3":"#202d37","heroText":"#f0f4f7","heroMuted":"#cdd8df","heroAccent":"#d9bd98","button":"#d7c3a8","buttonHover":"#e5d3bc","buttonText":"#303d47","play":"#526c81","playHover":"#405569","playText":"#f7fafd","success":"#72c49c","error":"#efaf97","danger":"#a74332","dangerHover":"#893528","dangerText":"#ffffff","paper":"#e6d4ae","paperEdge":"#b99b66","wood":"#a78b57","woodDark":"#6e4f31"}},"teal":{"name":"Turkuaz Vaha","description":"Petrol mavisi ve bakır","light":{"bg":"#edf4f2","panel":"#f9fcf9","text":"#25423f","muted":"#546c69","line":"#d8e6e1","green":"#28736d","green2":"#205a56","soft":"#e0efea","gold":"#a16c47","goldlight":"#f4e8dc","hero1":"#2b605b","hero2":"#26625e","hero3":"#19443f","heroText":"#f4fcf7","heroMuted":"#d4ebe4","heroAccent":"#ecc9a8","button":"#e8ccb0","buttonHover":"#f5e0ca","buttonText":"#25443f","play":"#28756d","playHover":"#205d56","playText":"#f6fff9","success":"#42b97f","error":"#aa4c36","danger":"#a74332","dangerHover":"#893528","dangerText":"#ffffff","paper":"#f5e4b9","paperEdge":"#c9a96f","wood":"#ba9a5e","woodDark":"#75532c"},"dark":{"bg":"#112421","panel":"#1b332f","text":"#e3f3ec","muted":"#a5c5bc","line":"#34534c","green":"#91d2c3","green2":"#76bcae","soft":"#28453e","gold":"#e2b28c","goldlight":"#49392c","hero1":"#2f5750","hero2":"#254740","hero3":"#16332d","heroText":"#eff9f3","heroMuted":"#c3dfd4","heroAccent":"#e3bc99","button":"#dcc0a5","buttonHover":"#ebd0b7","buttonText":"#25433d","play":"#307c72","playHover":"#24645b","playText":"#f6fff9","success":"#72c49c","error":"#efaf97","danger":"#a74332","dangerHover":"#893528","dangerText":"#ffffff","paper":"#e6d4ae","paperEdge":"#b99b66","wood":"#a78b57","woodDark":"#6e4f31"}}};
+            const defaultPalette = 'emerald';
+            const validColor = value => typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value);
+            const validPaletteId = value => typeof value === 'string' && (value === 'custom' || Object.prototype.hasOwnProperty.call(themePresets, value));
+            const colorRecord = v => v !== null && typeof v === 'object' && !Array.isArray(v);
+            function sanitizeCustom(value) {
+                if (!colorRecord(value)) return null;
+                const clean = {};
+                for (const mode of ['light','dark']) {
+                    clean[mode] = {...themePresets[defaultPalette][mode]};
+                    for (const [key] of themeFields) if (validColor(value[mode]?.[key])) clean[mode][key] = value[mode][key];
+                }
+                return clean;
+            }
+            function copyTheme(id) {
+                const preset = themePresets[id] || themePresets[defaultPalette];
+                return {light:{...preset.light}, dark:{...preset.dark}};
+            }
+            function activeColors() {
+                return s.palette === 'custom' && s.customColors ? s.customColors[s.theme] : (themePresets[s.palette] || themePresets[defaultPalette])[s.theme];
+            }
             function stateFrom(data = {}) {
                 const state = {
                     // Kaldigin yerin tamamlanma durumunu genel tamamlananlar listesinden ayir.
@@ -2788,12 +2933,15 @@
                     surahProgress: {},
                     marks: Array.isArray(data.marks) ? data.marks.filter(validPos).slice(0, 200) : [],
                     theme: data.theme === 'dark' ? 'dark' : 'light',
+                    palette: validPaletteId(data.palette) ? data.palette : defaultPalette,
+                    customColors: sanitizeCustom(data.customColors),
                     rate: [.75, 1, 1.25, 1.5, 2].includes(data.rate) ? data.rate : 1,
                     volume: Number.isFinite(data.volume) ? Math.max(0, Math.min(1, data.volume)) : 1,
                     auto: data.auto !== false,
                     order: data.order === 'nuzul' ? 'nuzul' : 'mushaf',
                     muted: data.muted === true
                 };
+                if (state.palette === 'custom' && !state.customColors) state.customColors = copyTheme(defaultPalette);
                 // Eski kayitlari koru; bilinmeyen tamamlanma tarihlerini uydurma.
                 if (data.doneDates && typeof data.doneDates === 'object') {
                     for (const n of state.done) {
@@ -3551,11 +3699,77 @@
             }
             function applyTheme() {
                 document.documentElement.dataset.theme = s.theme;
-                document.querySelector('meta[name=theme-color]').content = s.theme === 'dark' ? '#101e1b' : '#103e34';
+                document.documentElement.dataset.palette = s.palette;
+                const colors = activeColors();
+                for (const [key] of themeFields) document.documentElement.style.setProperty('--' + key, colors[key]);
+                document.querySelector('meta[name=theme-color]').content = s.theme === 'dark' ? colors.bg : colors.hero2;
                 $('theme').innerHTML = icon(s.theme === 'dark' ? 'sun' : 'moon');
                 $('theme').title = s.theme === 'dark' ? 'Gündüz modu' : 'Gece modu';
                 $('theme').setAttribute('aria-label', $('theme').title);
+                $('themesButton').title = 'Renk temaları: ' + (s.palette === 'custom' ? 'Kendi temam' : themePresets[s.palette].name);
+                $('themesButton').setAttribute('aria-label', $('themesButton').title);
             }
+            function setAppearanceMode(mode) {
+                if (activeProfile === null || !['light','dark'].includes(mode)) return;
+                s.theme = mode;
+                applyTheme();
+                persist();
+                if ($('themeDialog').open) renderThemeChoices();
+            }
+            function renderThemeChoices() {
+                const grid = $('themeGrid');
+                if (!grid.children.length) {
+                    for (const [id,preset] of Object.entries(themePresets)) {
+                        const button = document.createElement('button');
+                        button.type = 'button'; button.className = 'theme-choice'; button.dataset.palette = id;
+                        button.innerHTML = `<span class="theme-choice-title">${preset.name}${icon('check')}</span><span class="theme-preview">${['light','dark'].map(mode => `<span class="theme-sample" style="background:${preset[mode].panel}" title="${mode === 'light' ? 'Gündüz' : 'Gece'}">${['bg','hero2','green','gold'].map(key => `<i style="background:${preset[mode][key]}"></i>`).join('')}</span>`).join('')}</span><small>${preset.description}</small>`;
+                        button.onclick = () => { s.palette = id; applyTheme(); persist(); renderThemeChoices(); };
+                        grid.appendChild(button);
+                        const option = document.createElement('option'); option.value = id; option.textContent = preset.name; $('customBase').appendChild(option);
+                    }
+                }
+                grid.querySelectorAll('[data-palette]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.palette === s.palette)));
+                $('themeDialog').querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === s.theme)));
+                const custom = s.palette === 'custom';
+                $('customThemeButton').setAttribute('aria-pressed', String(custom));
+                $('customCheck').style.visibility = custom ? 'visible' : 'hidden';
+                $('customEditor').hidden = !custom;
+                if (custom) renderCustomColors();
+            }
+            function renderCustomColors() {
+                $('customModeNote').textContent = (s.theme === 'dark' ? 'Gece' : 'Gündüz') + ' modu düzenleniyor. Diğer modun renkleri değişmez.';
+                const box = $('customColors');
+                if (!box.children.length) for (const [key,label] of themeFields) {
+                    const field = document.createElement('label'); field.className = 'color-field';
+                    const input = document.createElement('input'); input.type = 'color'; input.dataset.color = key; input.setAttribute('aria-label', label);
+                    const text = document.createElement('span'); text.textContent = label;
+                    const hex = document.createElement('small'); text.appendChild(hex); field.append(input,text); box.appendChild(field);
+                    const update = () => { if (s.palette !== 'custom' || !validColor(input.value)) return; s.customColors[s.theme][key] = input.value; hex.textContent = input.value.toUpperCase(); applyTheme(); };
+                    input.addEventListener('input', update);
+                    input.addEventListener('change', () => { update(); persist(); });
+                }
+                box.querySelectorAll('[data-color]').forEach(input => { input.value = s.customColors[s.theme][input.dataset.color]; input.parentElement.querySelector('small').textContent = input.value.toUpperCase(); });
+            }
+            $('themesButton').onclick = () => {
+                if (activeProfile === null) return;
+                renderThemeChoices(); $('themeDialog').showModal();
+            };
+            $('themeDialog').querySelectorAll('[data-mode]').forEach(b => b.onclick = () => setAppearanceMode(b.dataset.mode));
+            $('customThemeButton').onclick = () => {
+                if (!s.customColors) { s.customColors = copyTheme(s.palette); $('customBase').value = s.palette; }
+                s.palette = 'custom'; applyTheme(); persist(); renderThemeChoices();
+            };
+            $('customFromPreset').onclick = () => {
+                if (s.palette !== 'custom') return;
+                s.customColors[s.theme] = {...themePresets[$('customBase').value][s.theme]};
+                applyTheme(); persist(); renderCustomColors();
+            };
+            $('customResetMode').onclick = () => {
+                if (s.palette !== 'custom') return;
+                s.customColors[s.theme] = {...themePresets[defaultPalette][s.theme]};
+                applyTheme(); persist(); renderCustomColors();
+            };
+            $('themeDialog').addEventListener('close', () => persist());
             function applyVolume() {
                 if (session?.audio) {
                     session.audio.volume = s.volume;
@@ -3567,9 +3781,7 @@
                 $('mute').setAttribute('aria-label', s.muted ? 'Sesi aç' : 'Sesi kapat');
             }
             $('theme').onclick = () => {
-                s.theme = s.theme === 'dark' ? 'light' : 'dark';
-                applyTheme();
-                persist();
+                setAppearanceMode(s.theme === 'dark' ? 'light' : 'dark');
             };
             function refreshProfileView() {
                 bookmarkPlayback = false;
@@ -3641,7 +3853,7 @@
                 list.textContent = '';
                 list.hidden = !profiles.length;
                 $('profileTitle').textContent = profiles.length ? 'Kullanıcı seçimi' : 'Hoş geldiniz';
-                $('profileIntro').textContent = profiles.length ? 'Bir kullanıcı seçin, yeni kullanıcı oluşturun veya çöp kutusu simgesiyle bir kullanıcıyı silin.' : 'Dinlemeye başlamak için kullanıcı adınızı yazın veya misafir olarak devam edin.';
+                $('profileIntro').textContent = profiles.length ? 'Bir kullanıcı seçin, kalem simgesiyle adını düzenleyin veya yeni kullanıcı oluşturun. Çöp kutusu kullanıcıyı ve kayıtlarını siler.' : 'Dinlemeye başlamak için kullanıcı adınızı yazın veya misafir olarak devam edin.';
                 $('profileInputLabel').textContent = profiles.length ? 'Yeni kullanıcı adı' : 'Kullanıcı adı';
                 $('profileInput').value = '';
                 $('profileError').hidden = true;
@@ -3673,7 +3885,11 @@
                     remove.setAttribute('aria-label', remove.title);
                     remove.innerHTML = icon('trash');
                     remove.onclick = () => openDeleteProfile(p);
-                    row.append(b, remove);
+                    const edit = document.createElement('button');
+                    edit.type = 'button'; edit.className = 'profile-edit';
+                    edit.title = p.name + ' kullanıcı adını düzenle'; edit.setAttribute('aria-label', edit.title);
+                    edit.innerHTML = icon('edit'); edit.onclick = () => openRenameProfile(p);
+                    row.append(b, edit, remove);
                     list.appendChild(row);
                 });
                 if (!$('profileDialog').open)
@@ -3685,6 +3901,50 @@
                 else
                     $('profileInput').focus();
             }
+            let pendingRenameProfile = null;
+            function openRenameProfile(profile) {
+                if (!profiles.includes(profile)) return;
+                pendingRenameProfile = profile;
+                $('renameProfileInput').value = profile.name;
+                $('renameProfileError').hidden = true;
+                $('renameProfileInput').removeAttribute('aria-invalid');
+                $('renameProfileDialog').showModal();
+                $('renameProfileInput').focus(); $('renameProfileInput').select();
+            }
+            function renameError(message) {
+                $('renameProfileError').textContent = message; $('renameProfileError').hidden = false;
+                $('renameProfileInput').setAttribute('aria-invalid','true'); $('renameProfileInput').focus();
+            }
+            $('renameProfileInput').oninput = () => { $('renameProfileError').hidden = true; $('renameProfileInput').removeAttribute('aria-invalid'); };
+            $('cancelRenameProfile').onclick = () => $('renameProfileDialog').close();
+            $('renameProfileDialog').addEventListener('close', () => { if (!$('renameProfileDialog').open) pendingRenameProfile = null; });
+            $('renameProfileForm').onsubmit = e => {
+                e.preventDefault();
+                const profile = pendingRenameProfile, index = profiles.indexOf(profile);
+                if (index < 0) return;
+                const name = $('renameProfileInput').value.trim().replace(/\s+/g,' ').normalize('NFC');
+                if (!name || name.length > 40) return renameError('Lütfen 1–40 karakter arasında bir kullanıcı adı yazın.');
+                const normalized = comparableName(name);
+                if (['misafir','misafir kullanıcı','misafir kullanici'].includes(normalized)) return renameError('Bu ad misafir kullanımı için ayrılmıştır.');
+                if (profiles.some(p => p !== profile && comparableName(p.name) === normalized)) return renameError('Bu kullanıcı adı zaten mevcut. Başka bir ad seçin.');
+                const oldName = profile.name;
+                if (oldName === name) { $('renameProfileDialog').close(); return; }
+                // Var olan profil nesnesini ve tum data alanlarini aynen koru; aktif ses oturumuna dokunma.
+                const isActive = activeProfile === index;
+                let oldRemembered;
+                try {
+                    if (isActive) { oldRemembered = localStorage.getItem(activeProfileKey); localStorage.setItem(activeProfileKey, JSON.stringify(name)); }
+                    profile.name = name;
+                    if (!storeProfiles()) throw new Error('storage');
+                } catch (err) {
+                    profile.name = oldName;
+                    if (isActive && oldRemembered !== undefined) { try { if (oldRemembered === null) localStorage.removeItem(activeProfileKey); else localStorage.setItem(activeProfileKey,oldRemembered); } catch (e) {} }
+                    return renameError('Kullanıcı adı kaydedilemedi. Mevcut kayıtlar korunuyor; tarayıcı depolama iznini kontrol edin.');
+                }
+                if (isActive) updateProfileButton();
+                $('renameProfileDialog').close(); openProfiles();
+                note('Kullanıcı adı güncellendi. Tüm kayıtlar korundu.');
+            };
             let pendingDeleteProfile = null;
             function openDeleteProfile(profile) {
                 if (!profiles.includes(profile))
@@ -3789,6 +4049,7 @@
                 refreshProfileView();
                 persist();
                 $('resetDialog').close();
+                if ($('settingsDialog').open) $('settingsDialog').close();
                 note('Seçili kullanıcının kayıtları ve ayarları sıfırlandı.');
             }
             $('resetSettings').onclick = () => {
@@ -3826,6 +4087,8 @@
                     optional('marks', a => Array.isArray(a) && a.every(p => position(p) &&
                         (!backupOwn(p, 'description') || typeof p.description === 'string'))) &&
                     optional('theme', v => v === 'light' || v === 'dark') &&
+                    optional('palette', validPaletteId) &&
+                    optional('customColors', v => v === null || (colorRecord(v) && ['light','dark'].every(mode => colorRecord(v[mode]) && themeFields.every(([key]) => validColor(v[mode][key]))))) &&
                     optional('rate', v => [.75, 1, 1.25, 1.5, 2].includes(v)) &&
                     optional('volume', v => Number.isFinite(v) && v >= 0 && v <= 1) &&
                     optional('auto', v => typeof v === 'boolean') &&
@@ -4189,7 +4452,7 @@
                 tickSleep();
             });
             document.addEventListener('keydown', e => {
-                if (e.code === 'Space' && !e.altKey && !e.ctrlKey && !e.metaKey && !e.repeat && !$('about').open && !$('settingsDialog').open && !$('resetDialog').open && !$('bookmarkDialog').open && !$('profileDialog').open && !e.target.closest('button,input,select,textarea,a')) {
+                if (e.code === 'Space' && !e.altKey && !e.ctrlKey && !e.metaKey && !e.repeat && !$('about').open && !$('settingsDialog').open && !$('resetDialog').open && !$('bookmarkDialog').open && !$('profileDialog').open && !$('themeDialog').open && !$('renameProfileDialog').open && !$('deleteProfileDialog').open && !e.target.closest('button,input,select,textarea,a')) {
                     e.preventDefault();
                     togglePlay();
                 }
